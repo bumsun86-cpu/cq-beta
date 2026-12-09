@@ -1,7 +1,7 @@
 // 인터넷 없이도 열리게 파일을 휴대폰에 저장해 둠. 새 버전이 올라가면 이 이름이 바뀌어 새로 받음.
-// 앱 버전 3.2.4. 새 버전은 받아 두고 기다렸다가, 화면의 '업데이트' 버튼을 누르면 적용.
-const V="quote-3.2.4-a54b019eb4",FILES=["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "lib/xlsx.full.min.js", "lib/html2canvas.min.js"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))))});
+// 앱 버전 3.2.5. 새 버전은 받아 두고 기다렸다가, 화면의 '업데이트' 버튼을 누르면 적용.
+const V="quote-3.2.5-2e009275f9",FILES=["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "lib/xlsx.full.min.js", "lib/html2canvas.min.js"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("message",e=>{if(e.data==="skip")self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;   // 이 앱 주소의 파일만 다룸
