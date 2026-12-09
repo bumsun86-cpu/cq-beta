@@ -627,6 +627,7 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
     <h2>백업 · 폰 바꿀 때</h2>
     <div class="mini">모든 자료(단가표·설정·저장 견적·사진)는 <b>이 폰 안에만</b> 있어요. 폰을 바꾸거나 잃어버리면 백업 파일이 있어야 되살릴 수 있어요. <b>일주일에 한 번</b> 백업해 두세요.</div>
     <div class="mini" id="lastBk" style="margin-top:6px"></div>
+    <div class="mini" id="bkStore" style="margin-top:4px"></div>
     <div class="btns bkBig">
       <button class="p" onclick="backupFile()">지금 백업하기</button>
       <label class="sm bkLoad">새 폰에서 불러오기 (백업 파일)<input type="file" id="bkFile" accept=".json,application/json,text/plain" style="display:none"></label>
@@ -637,7 +638,7 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
       <li><b>새 폰</b>: 사파리로 같은 주소를 열고 공유 → <b>홈 화면에 추가</b>. 그다음부터는 홈 화면 아이콘으로 열기.</li>
       <li>새 폰 앱에서 설정 → <b>'새 폰에서 불러오기'</b> → 저장해 둔 백업 파일 고르기. 끝!</li>
     </ol>
-    <div class="mini">백업 파일에는 사진까지 다 들어가요. 옛 폰 자료는 새 폰에서 잘 열리는 걸 확인한 다음에 지우세요.</div>
+    <div class="mini">백업 파일에는 사진까지 다 들어가요. 옛 폰 자료는 새 폰에서 잘 열리는 걸 확인한 다음에 지우세요. 백업 파일은 지우지 말고 <b>최근 것 3개 이상</b> 남겨 두세요. 하루 영업 끝나고 한 번 누르는 습관이 제일 안전해요.</div>
     </details>
     <div class="btns">
       <button class="sm" onclick="backup()">백업 글 복사</button>
@@ -996,7 +997,7 @@ let C=S;function syncC(){C=Q&&Q.ps?Object.assign({},S,Q.ps):S}
 const psDiff=()=>!!Q.ps&&PS_KEYS.some(k=>JSON.stringify(Q.ps[k])!==JSON.stringify(S[k]));   // 항목 순서와 상관없이 비교
 function unfreeze(){delete Q.ps;delete Q._rvGuess;Q.rv=RULE_VER;syncC();renderWins();render();toast("지금 단가로 다시 계산했어요")}
 /* ============ 앱 버전 · 업데이트 (배포판에서 서비스워커가 window.swReg 를 넣어 줌) ============ */
-const APP_VER="3.2.2";
+const APP_VER="3.2.4";
 const CREDIT="만든이: 전범선 · 문의: 카카오톡 ID sun12341";   /* 배포판에서만 채움 (만든이·문의). 손님 견적서에는 안 나감 */
 function showCredit(){document.querySelectorAll(".credit").forEach(el=>{el.textContent=CREDIT?CREDIT+(el.closest(".verCard")?"":" · 버전 "+APP_VER):"";el.style.display=CREDIT?"":"none"});const b=$("mkBtn");if(b)b.hidden=!CREDIT;const vh=document.querySelector(".verCard h2");if(vh)vh.textContent=CREDIT?"앱 버전 · 문의":"앱 버전"}
 function openMaker(){const id=(CREDIT.match(/카카오톡\s*ID\s*([A-Za-z0-9._-]+)/)||[])[1]||"";dlg(CREDIT.split(" · ").join("\n")+"\n버전 "+APP_VER+"\n\n쓰다가 불편한 점이나 원하는 기능이 있으면 카카오톡으로 편하게 알려 주세요.",{only:!id,no:"닫기",ok:id?"카카오톡 ID 복사":"닫기"}).then(async y=>{if(!y||!id)return;try{await navigator.clipboard.writeText(id);toast("ID를 복사했어요. 카카오톡 → 친구 추가 → ID로 찾기")}catch(e){dlg("아래 ID를 복사하세요",{text:id,only:true})}})}
@@ -1452,7 +1453,8 @@ $("savedList").addEventListener("click",async e=>{const b=e.target.closest("butt
     const n=OLD.filter(x=>x!==o);if(!emptyQ(Q))n.push({q:structuredClone(Q),t:Date.now()});if(!LS.set("oldDrafts",n))return;OLD=n;   /* 지금 견적은 목록으로 (사라지지 않게) */
     Q=nq;Q.did=newDid();resolveDraft();saveDraft();ownerOpen=false;bindCust();renderWins();renderExtras();go("quote");render();toast("열었어요");return}
   if(b.dataset.open){Q=fixQuote(structuredClone(SAVED[+b.dataset.open]));Q.did=newDid();Q.base=verOf(SAVED[+b.dataset.open]);protectOpened();after()}   // 저장 금액과 지금 계산이 다르면 원본을 덮어쓰지 않음
-  if(b.dataset.copy){Q=fixQuote(structuredClone(SAVED[+b.dataset.copy]));Q.id=null;Q.no="";delete Q.ps;delete Q.legacy;delete Q.ambig;delete Q.snap;delete Q.grand;delete Q._rvGuess;delete Q.ruleNote;delete Q.savedAt;delete Q.sv;delete Q.base;delete Q.rvAsk;delete Q.rvPicked;Q.did=newDid();Q.rv=RULE_VER;Q.txm=2;Q.cust.date=today();after();toast("복사본으로 새 견적을 시작해요")}
+  if(b.dataset.copy){Q=fixQuote(structuredClone(SAVED[+b.dataset.copy]));Q.id=null;Q.no="";delete Q.ps;delete Q.legacy;delete Q.ambig;delete Q.snap;delete Q.grand;delete Q._rvGuess;delete Q.ruleNote;delete Q.savedAt;delete Q.sv;delete Q.base;delete Q.rvAsk;delete Q.rvPicked;Q.did=newDid();Q.rv=RULE_VER;Q.txm=2;Q.cust.date=today();let up=0,miss=0;Q.wins.forEach(w=>{if(!w.fab||typeof w.fab!=="object")return;const f=FAB.find(x=>sameFab(x,w.fab));if(!f){miss++;return}if(JSON.stringify(f)!==JSON.stringify(w.fab)){w.fab=structuredClone(f);up++}});after();
+    if(up||miss)dlg(`복사본으로 새 견적을 시작해요.\n\n${up?`원단 ${up}줄은 지금 단가표 가격으로 바꿨어요.`:""}${miss?`${up?"\n":""}원단 ${miss}줄은 지금 단가표에 없어서 예전 가격 그대로예요. 금액을 꼭 확인해 주세요.`:""}`,{only:true});else toast("복사본으로 새 견적을 시작해요 (지금 단가표 가격)")}
   if(b.dataset.del){const t=SAVED[+b.dataset.del];if(!t)return;const id=t.id;   // 확인창 전에 대상 id를 잡아 둠 (다른 창에서 목록이 바뀌어도 이 견적만 지움)
     const jj=jobOf(id);if(await dlg(`${t.cust.name||"이름 없음"} ${t.no||""} 견적을 삭제할까요?${jj&&(jj.pays.length||jj.sig)?"\n입금 기록과 서명도 같이 지워져요.":""}`,{ok:"삭제"})){const prev=SAVED;SAVED=freshSaved().filter(q=>q.id!==id);if(!LS.set("saved2",SAVED)){SAVED=prev;toast("삭제하지 못했어요. 저장 공간을 확인해 주세요")}else{const J=freshJobs();if(J[String(id)]){delete J[String(id)];if(LS.set("jobs",J))JOBS=J}}renderSaved()}}
   function after(){bindCust();renderWins();renderExtras();go("quote");render()}});
@@ -1703,10 +1705,13 @@ function bkNag(){const el=$("bkNag");if(!el)return;let show=false,msg="";try{con
   el.classList.toggle("hidden",!show);if(show)$("bkNagT").textContent=msg}
 function bkNagGo(){backupFile()}
 function bkNagLater(){try{localStorage.setItem("cqui_bknag",String(Date.now()+864e5))}catch(e){}bkNag()}
-function showLastBk(){const el=$("lastBk");if(!el)return;const t=LS.get("lastBackup",null);
+function bkChanged(){const t=LS.get("lastBackup",null),d=t?+new Date(t):0;return(Array.isArray(SAVED)?SAVED:[]).filter(x=>{const v=parseInt(String(x&&x.sv||"").split("-")[0],36);return!d||!(v>0)||v>d}).length}
+async function showStore(){const el=$("bkStore");if(!el||!navigator.storage)return;let h=[];try{if(navigator.storage.persisted){const ok=await navigator.storage.persisted();h.push(ok?"이 폰이 자료를 함부로 지우지 않게 <b>보호 중</b>이에요.":"자료 보호가 아직 꺼져 있어요. 홈 화면 아이콘으로 쓰면 보통 켜져요. 그래도 백업은 꼭 해 두세요.")}
+  if(navigator.storage.estimate){const e=await navigator.storage.estimate(),free=(e.quota||0)-(e.usage||0);if(e.quota&&(free<30e6||e.usage/e.quota>0.8))h.push(`<b style="color:var(--amber)">저장 공간이 거의 찼어요.</b> 사진을 줄이거나 백업 후 정리해 주세요.`)}}catch(e){}el.innerHTML=h.join("<br>")}
+function showLastBk(){showStore();const el=$("lastBk");if(!el)return;const t=LS.get("lastBackup",null);
   if(!t){el.innerHTML=`<b style="color:var(--amber)">아직 백업한 적이 없어요.</b>`;return}
   const d=new Date(t),days=Math.floor((Date.now()-d)/864e5);if(typeof t!=="string"||isNaN(d)||d.getFullYear()<2020){el.innerHTML=`<b style="color:var(--amber)">마지막 백업 시각을 알 수 없어요. 한 번 백업해 두세요.</b>`;return}
-  el.innerHTML=`마지막 백업 내보내기: <b>${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}</b>${days>=7?` <b style="color:var(--amber)">(${days}일 지났어요. 다시 백업해 두세요)</b>`:""}`}
+  el.innerHTML=`마지막 백업 내보내기: <b>${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}</b>${days>=7?` <b style="color:var(--amber)">(${days}일 지났어요. 다시 백업해 두세요)</b>`:""}${bkChanged()?`<br>백업 이후 새로 저장·수정한 견적 <b>${bkChanged()}건</b>`:"<br>백업 이후 바뀐 견적 없음"}`}
 
 /* ============ 보안 (선택): 앱 잠금 · 백업 파일 암호. 기본은 꺼짐 ============ */
 const SUB=!!(window.crypto&&crypto.subtle);
@@ -1738,14 +1743,17 @@ async function bkFull(){const o=JSON.parse(bkData()),all=await mAll();if(all){co
 async function backupFile(){if(inFrame){if(num(S.bkEnc)&&!await dlg("이 미리보기 화면에서는 백업 파일을 만들 수 없어서 암호도 걸 수 없어요.\n대신 백업 글을 암호 없이 복사할까요?",{ok:"암호 없이 복사",no:"취소"}))return;backup(1);return}if(num(S.bkEnc)&&!SUB){dlg("백업 파일 암호가 켜져 있는데, 이 기기(또는 이 화면)에서는 암호를 걸 수 없어요. 그래서 저장하지 않았어요.\n\n암호 없이 저장하려면 설정 → 보안에서 백업 파일 암호를 끄고 다시 해 주세요.",{only:true});return}let o;try{o=await bkFull()}catch(e){o=JSON.parse(bkData());o.Mfail=1}if(o.Mfail&&!await dlg("사진·서명을 읽지 못해서 이번 백업에는 사진이 빠져요. 그래도 저장할까요?",{ok:"사진 없이 저장"}))return;delete o.Mfail;let t=JSON.stringify(o);if(num(S.bkEnc)&&SUB){const p1=await dlg("백업 파일 암호 (8자 이상, 글자와 숫자를 섞어 주세요)\n잊으면 이 파일은 열 수 없어요.",{input:true,kb:"text"});if(p1===null)return;if(String(p1).length<8||!/[^0-9]/.test(p1)){dlg("암호는 8자 이상, 숫자만 말고 글자도 섞어 주세요.",{only:true});return}const p2=await dlg("한 번 더 넣어 주세요",{input:true,kb:"text"});if(p2!==p1){dlg("두 번 넣은 암호가 달라요. 저장하지 않았어요.",{only:true});return}try{t=await encBk(t,p1)}catch(e){dlg("암호를 거는 중에 문제가 생겨서 저장하지 않았어요. 다시 해 보세요.",{only:true});return}}const d=new Date(),name=`quote-backup-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;
   if(inFrame){backup();return}
   const file=new File([t],name,{type:"application/json"});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});markBackup();toast("'파일' 앱에 백업 파일이 들어갔는지 한 번 확인해 주세요");return true}catch(e){if(e.name==="AbortError")return}}
+  if(navigator.canShare&&navigator.canShare({files:[file]})){let shared=true;try{await navigator.share({files:[file]})}catch(e){if(e.name==="AbortError")return;shared=false}
+    if(!shared){toast("공유 화면이 열리지 않아서 파일로 내려받을게요")}
+    else if(await dlg("백업 파일을 '파일에 저장'(iCloud Drive)하거나 카카오톡으로 보냈나요?\n\n공유 화면을 열기만 하고 닫았으면 저장되지 않았어요.",{ok:"네, 저장했어요",no:"아직 안 했어요"})){markBackup();toast("백업했어요. 파일 이름: "+name);return true}
+    else{toast("백업이 아직 안 됐어요. '지금 백업하기'를 다시 눌러 주세요");return}}
   const url=URL.createObjectURL(file),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
   markBackup();toast(/iPhone|iPad|iPod/.test(navigator.userAgent)?"백업 파일을 저장했어요 (파일 앱 → 다운로드)":"백업 파일을 저장했어요 (다운로드 폴더)");return true}
-async function backup(asked){if(num(S.bkEnc)&&asked!==1&&!await dlg("백업 글 복사는 암호 없이 그대로 복사돼요. (암호는 백업 파일에만 걸려요)\n계속할까요?",{ok:"암호 없이 복사"}))return;const t=bkData();const ok=()=>{markBackup();toast("백업 글을 복사했어요. 사진·서명은 백업 파일에만 들어가요")};navigator.clipboard.writeText(t).then(ok,()=>{markBackup();dlg("아래 글을 복사해 보관하세요",{text:t,only:true})})}
+async function backup(asked){if(num(S.bkEnc)&&asked!==1&&!await dlg("백업 글 복사는 암호 없이 그대로 복사돼요. (암호는 백업 파일에만 걸려요)\n계속할까요?",{ok:"암호 없이 복사"}))return;const t=bkData();navigator.clipboard.writeText(t).then(()=>toast("백업 글을 복사했어요. 사진·서명은 빠져 있어서, 폰 바꿀 때는 '지금 백업하기'(파일)를 쓰세요"),()=>dlg("아래 글을 복사해 보관하세요 (사진·서명은 빠져요)",{text:t,only:true}))}
 async function restore(t0){try{return await restore0(t0)}finally{if(RESTORING){RESTORING=false;rbDone();if(document.hidden)away()}}}   /* 사진을 넣는 동안은 화면을 내려도 잠금을 넘기지 않고, 끝난 뒤에 넘김 (14차) */
 async function restore0(t0){if(typeof t0==="string"){t0=await maybeDecrypt(t0);if(t0==null)return}if(rjPending()){dlg("지난번 되살리기가 아직 다 정리되지 않았어요. 지금 자료를 잃지 않게 새로 되살리기는 잠시 막아 둘게요.\n\n1. 설정 → 백업 파일 저장으로 지금 자료를 먼저 보관해 주세요.\n2. 저장 공간을 비운 뒤 앱을 다시 열면 자동으로 정리돼요.",{only:true});return}let t=typeof t0==="string"?t0:await dlg("백업 글을 붙여넣으세요",{area:true});if(!t)return;if(typeof t0!=="string"){t=await maybeDecrypt(t);if(t==null)return}
   let n;try{n=buildRestore(t)}catch(e){dlg((e&&e.msg)||"백업 글이 올바르지 않아요. 지금 자료는 그대로 두었어요.",{only:true});return}
-  if(!await dlg(`백업을 되살릴까요?${n.at?`\n백업 시각: ${n.at&&!isNaN(new Date(n.at))?new Date(n.at).toLocaleString("ko-KR"):"알 수 없음"}`:""}\n원단 ${n.FAB.length}개 · 블라인드 ${n.BLD.length}개 · 저장 견적 ${n.SAVED.length}건${Object.keys(n.M).length?` · 사진 ${Object.keys(n.M).length}장`:""}${n.hasJ?"":"\n(예전 백업이라 진행·입금 기록은 지금 것을 그대로 둬요)"}\n지금 자료는 이걸로 바뀌어요.`,{ok:"되살리기"}))return;
+  if(!await dlg(`백업을 되살릴까요?${n.at?`\n백업 시각: ${n.at&&!isNaN(new Date(n.at))?new Date(n.at).toLocaleString("ko-KR"):"알 수 없음"}`:""}\n원단 ${n.FAB.length}개 · 블라인드 ${n.BLD.length}개 · 저장 견적 ${n.SAVED.length}건${Object.keys(n.M).length?` · 사진 ${Object.keys(n.M).length}장`:""}${n.hasJ?"":"\n(예전 백업이라 진행·입금 기록은 지금 것을 그대로 둬요)"}\n\n지금 이 폰: 원단 ${FAB.length}개 · 저장 견적 ${SAVED.length}건\n지금 자료는 위 백업 내용으로 바뀌어요. 이 폰에만 있는 견적은 사라져요. (걱정되면 취소하고 이 폰 자료를 먼저 백업하세요)`,{ok:"되살리기"}))return;
   const W=[["settings2",n.S],["fabrics2",n.FAB],["blinds1",n.BLD],["saved2",n.SAVED],["draft3",n.Q],["oldDrafts",n.OLD],["fabuse",n.USE],["qseq",n.qseq],["jobs",n.JOBS],["stock",n.STOCK],...Object.entries(n.X).map(([k,v])=>[k,v])].map(([k,v])=>[k,JSON.stringify(v)]);
   const raw={};try{W.forEach(([k])=>raw[k]=localStorage.getItem("cq_"+k))}catch(e){dlg("지금 저장된 자료를 읽지 못해서 되살리기를 멈췄어요. 지금 자료는 그대로예요.",{only:true});return}
   let prev="";try{prev=bkData()}catch(e){}   // 되살리기 전 자료 (실패하면 이 글로 되돌릴 수 있게)
@@ -1841,7 +1849,7 @@ function buildRestore(t){const bad=m=>{const e=new Error(m);e.msg=m;throw e};let
   const nJ={};Object.entries(fixJobs(d.JOBS||{})).forEach(([k,j])=>{if(idMap[k]!=null)nJ[String(idMap[k])]=j});   /* 견적 번호표가 바뀐 견적은 진행 기록을 붙이지 않음 (엉뚱한 견적에 붙지 않게) */
   const nM={};Object.entries(d.M||{}).forEach(([k,v])=>{if(/^[\w-]{1,40}$/.test(k)&&okImg(v))nM[k]=v});
   return{OLD:nOld,S:nS,FAB:nF,BLD:d.BLD?structuredClone(d.BLD):BLD,SAVED:nSaved,Q:nQ,USE:isObj(d.USE)?d.USE:USE,qseq:qs,at:d.at||null,JOBS:d.JOBS!=null?nJ:JOBS,STOCK:d.STOCK!=null?fixStock(d.STOCK):STOCK,M:nM,hasJ:d.JOBS!=null,X:(()=>{const X=isObj(d.X)?d.X:{},o={};const okA=(a,f)=>Array.isArray(a)&&a.every(f);if(okA(X.bundles,b=>isObj(b)&&typeof b.name==="string"&&Array.isArray(b.items)))o.bundles=X.bundles;if(okA(X.drules,isObj))o.drules=X.drules;if(okA(X.msgtpl,m=>isObj(m)&&typeof m.t==="string"))o.msgtpl=X.msgtpl;if(okA(X.cktpl,x=>typeof x==="string"))o.cktpl=X.cktpl;if(isObj(X.gallery))o.gallery=X.gallery;if(Array.isArray(X.exp))o.exp=fixExp(X.exp);if(Array.isArray(X.loans))o.loans=fixLoans(X.loans);return o})()}}
-async function resetAll(){if(!await dlg("단가표·설정·저장 견적을 모두 지우고 처음 상태로 돌릴까요?",{ok:"모두 지우기"}))return;
+async function resetAll(){if(!await dlg("이 폰의 단가표·설정·저장 견적·사진·서명·진행/입금 기록을 모두 지우고 처음 상태로 돌릴까요?\n\n되돌릴 수 없어요. 먼저 '지금 백업하기'로 백업 파일을 저장해 두세요.",{ok:"모두 지우기",no:"취소"}))return;
   if(!stillOwn())return;const g1=genNow()+1;
   clearUndo();["oldDrafts","settings2","fabrics2","blinds1","draft3","draft3Meta","fabuse","lastBackup","draftTabs","draftSup","rjournal","jobs","stock","fabUndo","bundles","drules","msgtpl","cktpl","gallery","exp","loans","recentS"].forEach(LS.del);mClear();BAD_KEYS=[];LS.set("saved2",[]);try{Object.keys(localStorage).filter(k=>/^cq_(draftT_|bad_)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}BAD_KEYS=[];if(LS.set("gen",g1))GEN0=g1;takeLock();   /* 지운 뒤에 번호를 바꿔 다른 창이 옛 내용을 다시 쓰지 못하게 (지우기를 먼저 해서 저장 공간이 꽉 차도 됨). 손님 자료가 남지 않게 예전 버전의 창별 초안·격리본까지 지움. 저장함은 빈 목록으로 써서 다른 창이 되살리지 않게 */S=structuredClone(SAMPLE_SETTINGS);LS.set("settings2",S);FAB=sampleFabrics();BLD=sampleBlinds();SAVED=[];USE={};Q=blankQuote();OLD=[];JOBS={};STOCK=[];reloadX();boot()}
 
@@ -2873,7 +2881,7 @@ async function startApp(){if(WL){const l=lockNow(),myN=(()=>{try{const v=session
 startApp();
 }
 </script>
-<script>function fbTxt(){const tab=(document.querySelector("section[id^=tab-]:not(.hidden)")||{}).id||"";return"[커튼견적 맛보기 의견]\n버전 3.2.2 · 화면 "+tab.replace("tab-","")+" · "+(window.innerWidth+"x"+window.innerHeight)+"\n\n불편했던 점 / 틀린 금액 / 있었으면 하는 기능:\n"}
+<script>function fbTxt(){const tab=(document.querySelector("section[id^=tab-]:not(.hidden)")||{}).id||"";return"[커튼견적 맛보기 의견]\n버전 3.2.4 · 화면 "+tab.replace("tab-","")+" · "+(window.innerWidth+"x"+window.innerHeight)+"\n\n불편했던 점 / 틀린 금액 / 있었으면 하는 기능:\n"}
 function fbCopy(t,m){const o=document.querySelector("#fbBox .ok");const done=()=>{if(o)o.textContent=m};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{if(o)o.textContent=t});else if(o)o.textContent=t}
 function fbShare(){const t=fbTxt();if(navigator.share)navigator.share({text:t}).catch(()=>{});else fbCopy(t,"양식을 복사했어요. 카톡 대화창에 붙여넣어 보내 주세요.")}
 function betaFb(){const to="sun12341";if(!to){fbShare();return}let b=document.getElementById("fbBox");if(b)b.remove();b=document.createElement("div");b.id="fbBox";b.innerHTML='<div class="in" role="dialog" aria-modal="true" aria-label="의견 보내기"><h3>의견 보내기</h3>써 보시고 불편한 점이나 틀린 금액을 알려 주시면 고쳐서 업데이트해 드려요.<ol><li>카카오톡에서 ID <b>'+to+'</b> 를 친구 추가해 주세요 (만든 사람이에요).</li><li>아래 \'의견 양식 보내기\'를 눌러 그 대화방에 보내 주세요.</li></ol><div class="row"><button class="g" onclick="fbCopy(\''+to+'\',\'카카오톡 ID를 복사했어요\')">ID 복사</button><button class="p" onclick="fbShare()">의견 양식 보내기</button><button class="g" onclick="fbClose()">닫기</button></div><div class="ok"></div></div>';b.addEventListener("click",e=>{if(e.target===b)fbClose()});b.addEventListener("keydown",e=>{if(e.key==="Escape")fbClose()});FB_RET=document.activeElement;document.querySelectorAll("body>*:not(#fbBox):not(script)").forEach(x=>{if(!x.inert){x.inert=true;x.dataset.fbi=1}});document.body.appendChild(b);b.querySelector(".p").focus()}
