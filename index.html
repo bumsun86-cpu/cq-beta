@@ -449,6 +449,11 @@ body.dark.th-white header{background:#121a17;color:#fff;border-color:#2a3430}bod
 #styl .seg2 button{min-height:44px}#styl:focus{outline:none}
 body.big #styl{font-size:18px}body.big #styl .mini,body.big #styl .stags,body.big #styl .swl{font-size:15px}body.big #styl .sopt b,body.big #styl .sct b{font-size:19px}body.big #styl button{font-size:17px}
 body.dark #styl .sprice{color:#c9a65a}
+#bkNag{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff6dc;color:#5c4400;border:1px solid #f0d98c;border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:14.5px;line-height:1.4;word-break:keep-all}#bkNag.hidden{display:none}#bkNag span{flex:1 1 180px}#bkNag button{min-height:44px}
+body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
+.bkBig{display:grid;grid-template-columns:1fr;gap:8px}.bkBig>*{width:100%;min-height:50px;font-size:16px;justify-content:center}
+.bkLoad{margin:0;display:flex;align-items:center;padding:0 14px;border:1px solid var(--g);border-radius:10px;cursor:pointer;background:var(--card);color:var(--g);font-weight:600}
+.bkHow{margin:10px 0 4px}.bkHow summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--g);cursor:pointer}.bkHow ol{padding-left:20px;margin:6px 0}.bkHow li{margin:6px 0;line-height:1.5;word-break:keep-all}
 #betaBar{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#fff7d6;color:#6b4e00;border-bottom:1px solid #f0dc8c;padding:6px 12px;font-size:13px;line-height:1.35}#betaBar button{flex:none;font-size:13px;padding:5px 10px;min-height:32px;border-radius:8px;border:1px solid #d9b84a;background:#fff;color:#6b4e00}@media print{#betaBar{display:none!important}}#fbBox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}#fbBox .in{background:#fff;color:#1d2420;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));font-size:15px;line-height:1.5}#fbBox h3{margin:0 0 8px;font-size:18px}#fbBox ol{padding-left:20px;margin:8px 0 14px}#fbBox li{margin:6px 0}#fbBox button{min-height:44px;border-radius:12px;font-size:15px;font-weight:700;padding:8px 14px}#fbBox .in{word-break:keep-all}#fbBox .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fbBox .row .p{grid-column:1/-1;order:-1}body.dark #fbBox .in{background:#171e1b;color:#e6ebe8}body.dark #fbBox .g{background:#222b27;color:#e6ebe8;border-color:#3a4540}body.dark #fbBox .ok{color:#8fd1a6}#fbBox .p{background:#123a6b;color:#fff;border:0}#fbBox .g{background:#fff;border:1px solid #ccc;color:#333}#fbBox .ok{color:#1f6b3a;font-size:13px;min-height:1em}</style>
 </head>
 <body>
@@ -464,6 +469,7 @@ body.dark #styl .sprice{color:#c9a65a}
 <main>
 <!-- 1. 견적 작성 -->
 <section id="tab-quote">
+  <div id="bkNag" class="hidden" role="status"><span id="bkNagT"></span><button class="p sm" onclick="bkNagGo()">지금 백업</button><button class="sm ghost" onclick="bkNagLater()">내일 다시</button></div>
   <div class="card">
     <h2>받는 분 · 현장 <span class="chip" id="qnoChip"></span></h2>
     <div class="row">
@@ -617,6 +623,29 @@ body.dark #styl .sprice{color:#c9a65a}
     <div class="mini credit" style="margin-top:4px"></div>
     <div class="btns"><button class="sm" onclick="checkUpdate()">업데이트 확인</button><button class="sm ghost" id="foldAllS" onclick="foldAll('tab-set')">모두 접기</button></div>
   </div>
+  <div class="card bkCard">
+    <h2>백업 · 폰 바꿀 때</h2>
+    <div class="mini">모든 자료(단가표·설정·저장 견적·사진)는 <b>이 폰 안에만</b> 있어요. 폰을 바꾸거나 잃어버리면 백업 파일이 있어야 되살릴 수 있어요. <b>일주일에 한 번</b> 백업해 두세요.</div>
+    <div class="mini" id="lastBk" style="margin-top:6px"></div>
+    <div class="btns bkBig">
+      <button class="p" onclick="backupFile()">지금 백업하기</button>
+      <label class="sm bkLoad">새 폰에서 불러오기 (백업 파일)<input type="file" id="bkFile" accept=".json,application/json,text/plain" style="display:none"></label>
+    </div>
+    <details class="bkHow"><summary>폰 바꿀 때 순서 보기 (3단계)</summary>
+    <ol>
+      <li><b>옛 폰</b>: '지금 백업하기' → 뜨는 화면에서 <b>'파일에 저장' → iCloud Drive</b>에 저장. (또는 카카오톡 <b>'나와의 채팅'</b>으로 보내 두기)</li>
+      <li><b>새 폰</b>: 사파리로 같은 주소를 열고 공유 → <b>홈 화면에 추가</b>. 그다음부터는 홈 화면 아이콘으로 열기.</li>
+      <li>새 폰 앱에서 설정 → <b>'새 폰에서 불러오기'</b> → 저장해 둔 백업 파일 고르기. 끝!</li>
+    </ol>
+    <div class="mini">백업 파일에는 사진까지 다 들어가요. 옛 폰 자료는 새 폰에서 잘 열리는 걸 확인한 다음에 지우세요.</div>
+    </details>
+    <div class="btns">
+      <button class="sm" onclick="backup()">백업 글 복사</button>
+      <button class="sm" onclick="restore()">글로 되살리기</button>
+      <button class="sm x" onclick="resetAll()">처음 상태로</button>
+    </div>
+    <div class="mini">'백업 글'에는 사진이 빠져요. 폰을 바꿀 때는 꼭 '지금 백업하기'(파일)를 쓰세요.</div>
+  </div>
   <div class="card">
     <h2>화면</h2>
     <div class="row"><div><label>밝기</label><select data-s="theme"><option value="auto">기기 설정 따라</option><option value="light">밝게</option><option value="dark">어둡게</option></select></div><div><label>디자인</label><select data-s="skin"><option value="linen">리넨 그린</option><option value="white">모던 화이트</option><option value="wood">우드 브라운</option><option value="navy">네이비 골드</option><option value="mono">블랙 미니멀</option><option value="forest">포레스트 그린</option><option value="ocean">오션 블루</option><option value="slate">차콜 오렌지</option><option value="teal">딥 틸</option><option value="wine">와인 골드</option></select></div></div><div class="row"><div><label>글씨 크기</label><select data-s="bigText"><option value="0">보통</option><option value="1">크게</option></select></div><div><label>설치일 정하면 캘린더에 넣을지 묻기</label><select data-s="calAsk"><option value="1">묻기</option><option value="0">묻지 않기</option></select></div></div>
@@ -712,20 +741,6 @@ body.dark #styl .sprice{color:#c9a65a}
     </div>
     <div class="btns"><button class="p" onclick="saveSettings()">설정 저장</button></div>
   </div>
-  <div class="card">
-    <h2>백업</h2>
-    <div class="mini">모든 자료(단가표·설정·저장 견적)는 이 기기 안에만 있어요. 백업 파일을 <b>'파일' 앱의 iCloud Drive</b>에 저장해 두면, 다른 아이폰·아이패드·맥에서 '파일에서 불러오기'로 그대로 옮길 수 있어요.</div>
-    <div class="mini" id="lastBk" style="margin-top:6px"></div>
-    <div class="btns">
-      <button class="p" onclick="backupFile()">백업 파일 저장</button>
-      <label class="sm" style="margin:0;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--g);border-radius:10px;min-height:44px;cursor:pointer;background:#fff;color:var(--g);font-size:15px">파일에서 불러오기<input type="file" id="bkFile" accept=".json,application/json,text/plain" style="display:none"></label>
-    </div>
-    <div class="btns">
-      <button class="sm" onclick="backup()">백업 글 복사</button>
-      <button class="sm" onclick="restore()">글로 되살리기</button>
-      <button class="sm x" onclick="resetAll()">처음 상태로</button>
-    </div>
-  </div>
   <div class="card" id="secCard">
     <h2>보안 <span class="mini">선택 · 기본은 꺼져 있어요</span></h2>
     <div class="mini">견적을 낼 때는 아무것도 더 누를 필요가 없어요. 휴대폰을 잃어버리거나 다른 사람이 볼까 걱정될 때만 켜세요.<br>앱 잠금은 <b>화면을 가리는 것</b>이에요. 휴대폰 안에 저장된 자료 자체를 암호로 바꾸지는 않아요. (휴대폰 자체 잠금을 꼭 켜 두세요)</div>
@@ -745,6 +760,12 @@ body.dark #styl .sprice{color:#c9a65a}
       <li><b>설정</b>에서 가게 정보(상호, 사업자번호, 계좌)를 넣고 저장해요. 견적서 공급자 칸에 나와요.</li>
       <li><b>원단</b>에서 단가표 엑셀 파일을 고르면 한 번에 들어가요. 가격은 <b>1폭당</b> 금액이에요.</li>
       <li>아이폰은 사파리에서 공유 버튼 → <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있어요.</li>
+    </ol>
+    <h3>폰 바꿀 때 (자료 옮기기)</h3>
+    <ol>
+      <li>자료는 이 폰 안에만 있어요. <b>설정 → '지금 백업하기'</b>를 일주일에 한 번 눌러 <b>iCloud Drive</b>(파일 앱)나 카카오톡 '나와의 채팅'에 저장해 두세요.</li>
+      <li>새 폰: 사파리로 같은 주소 → 홈 화면에 추가 → 아이콘으로 열기.</li>
+      <li>설정 → <b>'새 폰에서 불러오기'</b> → 백업 파일 고르기. 사진까지 그대로 옮겨져요.</li>
     </ol>
     <h3>견적 내기</h3>
     <ol>
@@ -975,19 +996,19 @@ let C=S;function syncC(){C=Q&&Q.ps?Object.assign({},S,Q.ps):S}
 const psDiff=()=>!!Q.ps&&PS_KEYS.some(k=>JSON.stringify(Q.ps[k])!==JSON.stringify(S[k]));   // 항목 순서와 상관없이 비교
 function unfreeze(){delete Q.ps;delete Q._rvGuess;Q.rv=RULE_VER;syncC();renderWins();render();toast("지금 단가로 다시 계산했어요")}
 /* ============ 앱 버전 · 업데이트 (배포판에서 서비스워커가 window.swReg 를 넣어 줌) ============ */
-const APP_VER="3.2.1";
+const APP_VER="3.2.2";
 const CREDIT="만든이: 전범선 · 문의: 카카오톡 ID sun12341";   /* 배포판에서만 채움 (만든이·문의). 손님 견적서에는 안 나감 */
 function showCredit(){document.querySelectorAll(".credit").forEach(el=>{el.textContent=CREDIT?CREDIT+(el.closest(".verCard")?"":" · 버전 "+APP_VER):"";el.style.display=CREDIT?"":"none"});const b=$("mkBtn");if(b)b.hidden=!CREDIT;const vh=document.querySelector(".verCard h2");if(vh)vh.textContent=CREDIT?"앱 버전 · 문의":"앱 버전"}
 function openMaker(){const id=(CREDIT.match(/카카오톡\s*ID\s*([A-Za-z0-9._-]+)/)||[])[1]||"";dlg(CREDIT.split(" · ").join("\n")+"\n버전 "+APP_VER+"\n\n쓰다가 불편한 점이나 원하는 기능이 있으면 카카오톡으로 편하게 알려 주세요.",{only:!id,no:"닫기",ok:id?"카카오톡 ID 복사":"닫기"}).then(async y=>{if(!y||!id)return;try{await navigator.clipboard.writeText(id);toast("ID를 복사했어요. 카카오톡 → 친구 추가 → ID로 찾기")}catch(e){dlg("아래 ID를 복사하세요",{text:id,only:true})}})}
 /* 설정·사용법 묶음 접기 (접힘 상태는 이 기기 화면 설정이라 백업·초기화와 무관) */
 const FOLD_K="cqui_fold";let FOLD={};try{FOLD=JSON.parse(localStorage.getItem(FOLD_K)||"{}")||{}}catch(e){FOLD={}}
-const FOLD_OPEN=["h:처음 한 번만","h:견적 내기","s:가게 정보"];
+const FOLD_OPEN=["h:처음 한 번만","h:폰 바꿀 때 (자료 옮기기)","h:견적 내기","s:가게 정보"];
 function foldKey(h){let t="";h.childNodes.forEach(n=>{if(n.nodeType===3)t+=n.textContent});return(h.tagName==="H3"?"h:":"s:")+t.trim()}
 function foldLbl(){const b=$("foldAllS");if(b)b.textContent=[...document.querySelectorAll("#tab-set .fold")].every(w=>w.classList.contains("closed"))?"모두 펴기":"모두 접기"}
 function foldSet(w,closed,save){w.classList.toggle("closed",closed);const h=w.firstElementChild;h.setAttribute("aria-expanded",String(!closed));foldLbl();if(save){FOLD[foldKey(h)]=closed?1:0;try{localStorage.setItem(FOLD_K,JSON.stringify(FOLD))}catch(e){}}}
 function foldAll(t){const ws=[...document.querySelectorAll("#"+t+" .fold")],c=!ws.every(w=>w.classList.contains("closed"));ws.forEach(w=>foldSet(w,c,1));const b=$("foldAllS");if(b&&t==="tab-set")b.textContent=c?"모두 펴기":"모두 접기"}
 function initFold(){const hc=document.querySelectorAll("#tab-help .card.help")[1];if(hc&&!hc.dataset.fw){hc.dataset.fw=1;[...hc.querySelectorAll(":scope>h3")].forEach(h=>{const w=document.createElement("div");w.className="fold sub";h.before(w);w.append(h);while(w.nextSibling&&!(w.nextSibling.nodeType===1&&w.nextSibling.tagName==="H3"))w.append(w.nextSibling)})}
-  const fs=[...document.querySelectorAll("#tab-set>.card:not(.verCard)")];const fh=document.querySelector("#tab-help>.card.help");if(fh)fs.push(fh);fs.forEach(c=>c.classList.add("fold"));
+  const fs=[...document.querySelectorAll("#tab-set>.card:not(.verCard):not(.bkCard)")];const fh=document.querySelector("#tab-help>.card.help");if(fh)fs.push(fh);fs.forEach(c=>c.classList.add("fold"));
   document.querySelectorAll(".fold").forEach(w=>{const h=w.firstElementChild;if(!h||h.dataset.fh)return;h.dataset.fh=1;h.classList.add("fh");h.setAttribute("role","button");h.tabIndex=0;const k=foldKey(h);foldSet(w,k in FOLD?!!FOLD[k]:!FOLD_OPEN.includes(k),0);
     h.addEventListener("click",e=>{if(e.target.closest("button,a,input,select,label")){if(w.classList.contains("closed"))foldSet(w,false,1);return}foldSet(w,!w.classList.contains("closed"),1)});
     h.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target===h){e.preventDefault();foldSet(w,!w.classList.contains("closed"),1)}})});
@@ -1495,12 +1516,14 @@ const FLD_RE=[["tg",/^(분위기|스타일태그|스타일분위기|태그|style
   ["code",/코드|품번|색번|칼라번호|컬러번호|품목번호|itemno|item#|code|^style(no|#|번호)\.?$/],["color",/칼라|컬러|색상|color|^색$/],["code",/번호|^style\.?$/],["name",/이름|품명|원단명|원단|제품|아이템|품목|item|name/],["memo",/메모|비고|공급처|memo/]];
 const SEQ_RE=/^(no\.?|번호|순번|연번|순서)$/,HADD_RE=/^(높이|세로)?(추가|10(cm|㎝|센치|센티)|초과)/;
 /* 이름만으로 판매가인지 원가인지(또는 마가인지) 확실하지 않은 칸 → '확인' 표시 */
-function unsure(h,f,hasHead){if(f==="hAdd")return!hasHead||!/원가|공급|매입/.test(h);if(!PRICE_F.includes(f))return false;if(!hasHead)return true;
+function unsure(h,f,hasHead){if(f==="code"&&/^style\.?$/.test(h))return true;if(f==="hAdd")return!hasHead||!/원가|공급|매입/.test(h);if(!PRICE_F.includes(f))return false;if(!hasHead)return true;
   if(f==="price")return!/판매|소비자|정가|소매|완제품가/.test(h)||/포함|추가|10(cm|㎝)/.test(h);if(f==="pokSup")return!/원가|공급|매입/.test(h)||/판매|소비자/.test(h);if(/Incl$/.test(f))return true;
   if(f==="cost")return!/원가|매입|공급가|도매|납품|cost/.test(h);if(f==="maCost")return/판매|소비자|정가|소매|가격|금액/.test(h)&&!/원가|매입|공급|도매/.test(h);return false}
 function headMap(row){const H=row.map(norm),fields=H.map(()=>"");
   const ne=H.filter(Boolean);if(ne.length>1&&new Set(ne).size===1)return null;   /* 병합된 큰 제목(같은 글자 반복)은 제목 줄이 아님 */
-  FLD_RE.forEach(([f,re])=>{if(fields.includes(f)&&f!=="memo")return;const i=H.findIndex((h,k)=>!fields[k]&&h&&!SEQ_RE.test(h)&&re.test(h)&&!(f==="color"&&/이름|품명|원단명/.test(h))&&!(f==="name"&&/가$|가격|단가|금액/.test(h))&&!(/^(pokSup|cost|hAdd)$/.test(f)&&/판매|소비자|정가|소매/.test(h))&&!(/^(price|pokSup|cost|maCost)$/.test(f)&&HADD_RE.test(h)));   /* '10cm당 추가 판매가'는 가격 칸이 아님 → 메모 */if(i>=0)fields[i]=f});
+  const VIN=h=>/(부가세|vat|세)포함/.test(h)&&!/미포함|불포함|포함(안|않|x)/.test(h),okF=(f,h)=>!(f==="color"&&/이름|품명|원단명/.test(h))&&!(f==="name"&&/가$|가격|단가|금액/.test(h))&&!(/^(pokSup|cost|hAdd|maCost)$/.test(f)&&/판매|소비자|정가|소매/.test(h))&&!(/^(price|pokSup|cost|maCost)$/.test(f)&&HADD_RE.test(h))&&!(f==="price"&&/마당|마단가|^마|yd|야드/.test(h));
+  H.forEach((h,k)=>{if(!h||!VIN(h))return;const b=h.replace(/\(?(부가세|vat|세)포함\)?/g,"");const hit=FLD_RE.find(([f,re])=>/^(price|maCost|cost|pokSup)$/.test(f)&&re.test(b)&&okF(f,b));if(hit&&!fields.includes(hit[0]+"Incl"))fields[k]=hit[0]+"Incl"});   /* '폭당 공급가(부가세 포함)'은 폭당 공급가의 포함 금액 */
+  FLD_RE.forEach(([f,re])=>{if(fields.includes(f)&&f!=="memo")return;const i=H.findIndex((h,k)=>!fields[k]&&h&&!SEQ_RE.test(h)&&re.test(h)&&okF(f,h));   /* '10cm당 추가 판매가'는 가격 칸이 아님 → 메모 */if(i>=0)fields[i]=f});
   H.forEach((h,k)=>{if(!fields[k]&&/메모|비고|참고|높이|추가/.test(h))fields[k]="memo"});
   H.forEach((h,k)=>{if(/(부가세|vat|세)포함/.test(h)&&!/미포함|불포함|포함(안|않|x)/.test(h)){const m={price:"priceIncl",maCost:"maCostIncl",cost:"costIncl",pokSup:"pokSupIncl"}[fields[k]];if(m&&!fields.includes(m))fields[k]=m}});   /* '부가세 포함' 가격 */
   const vals=PRICE_F.map(f=>fields.indexOf(f)).filter(i=>i>=0);
@@ -1518,7 +1541,7 @@ function applyMap(body,fields){const memoCols=fields.map((f,i)=>f==="memo"?i:-1)
     const x={book:get(r,"book"),code,name,width:num(get(r,"width"))||"",memo:memoCols.map(i=>String(r[i]??"").trim()).filter(Boolean).join(" · ")},warn=[];
     {let hb="";for(const f of["hMax","hAdd"]){const raw=get(r,f),n=f==="hMax"?numH(raw):numI(raw);if(n.bad)hb=`${FLD[f]} "${raw}"`;x[f]=n.v}if(hb){warn.push(`${hb}를 못 읽어서 이 원단은 넣지 않아요 (지금 값 그대로)`);x.badNum=1}else{const why=hFix(Object.assign({},x));if(why){warn.push(why+" → 이 원단은 넣지 않아요 (지금 값 그대로, 엑셀에서 고친 뒤 다시 가져오기)");x.badNum=1}}}   /* 높이 칸이 이상하면 규칙을 몰래 빼지 않고 그 원단을 보류 (지금 등록된 값 유지) */
     for(const f of["maCost","price","cost","priceIncl","maCostIncl","costIncl","pokSup","pokSupIncl"]){const raw=get(r,f),n=numI(raw);if(n.bad){warn.push(`${FLD[f]} "${raw}"를 숫자로 못 읽음`);x.badNum=1}x[f]=n.v}
-    for(const[a,b]of[["priceIncl","price"],["maCostIncl","maCost"],["costIncl","cost"],["pokSupIncl","pokSup"]]){if(x[a]&&!x[b]){x[b]=Math.round(x[a]/1.1);x[b+"VatIn"]=x[a];if(b==="price"){const st=num(S.priceRound)||1,back=Math.round(x[b]*1.1/st)*st;if(back!==x[a])x.rnd=1}x.memo=[x.memo,`원래 ${FLD[a].replace(/ \(.*/,"")} 부가세 포함 ${won(x[a])}`].filter(Boolean).join(" · ")}delete x[a]}   /* 원래 포함 금액은 메모에 남김 */
+    for(const[a,b]of[["priceIncl","price"],["maCostIncl","maCost"],["costIncl","cost"],["pokSupIncl","pokSup"]]){if(x[a]&&x[b]&&Math.abs(x[b]*1.1-x[a])>Math.max(100,x[a]*0.01))warn.push(`${FLD[b].replace(/ \(.*/,"")} 금액이 안 맞아요 (부가세 별도 ${won(x[b])} · 포함 ${won(x[a])})`);if(x[a]&&!x[b]){x[b]=Math.round(x[a]/1.1);x[b+"VatIn"]=x[a];if(b==="price"){const st=num(S.priceRound)||1,back=Math.round(x[b]*1.1/st)*st;if(back!==x[a])x.rnd=1}x.memo=[x.memo,`원래 ${FLD[a].replace(/ \(.*/,"")} 부가세 포함 ${won(x[a])}`].filter(Boolean).join(" · ")}delete x[a]}   /* 원래 포함 금액은 메모에 남김 */
     {const raw=get(r,"tg");if(raw){const tp=tgParse(raw);if(tp.tg)x.tg=tp.tg;if(tp.unk.length)x.memo=[x.memo,`스타일 칸 모르는 말: ${tp.unk.join(", ")}`].filter(Boolean).join(" · ")}}   /* 모르는 스타일 낱말은 메모로 (원단은 그대로 넣음) */
     FAB_X.forEach(c=>{if(!x[c])delete x[c]});
     if(!(x.code||x.name)||!(x.price>0||x.maCost>0||x.cost>0||x.pokSup>0||warn.length))return;if(warn.length)x.warn=warn;items.push(x)});
@@ -1673,7 +1696,13 @@ function saveSettings(){EXOK=false;STOWN=false;try{closeSrch()}catch(e){}   /* �
   if(LS.set("settings2",S))toast("설정을 저장했어요");applyLook();vatLabels();$("hdrShop").textContent=S.shopName;renderWins();render()}
 /* 백업 파일: 아이폰은 공유 → '파일에 저장'(iCloud Drive), 맥·PC는 다운로드 폴더 */
 const bkData=()=>JSON.stringify({v:4,app:"curtain-quote",appVer:APP_VER,at:new Date().toISOString(),shop:S.shopName,S:Object.assign({},S,{appLockH:"",pin:""}),FAB,BLD,SAVED,Q,OLD,USE,qseq:LS.get("qseq",{})||{},JOBS,STOCK,X:{bundles:BUND,drules:DRULES,msgtpl:MSGS,cktpl:CKT,gallery:GAL,exp:EXP,loans:LOANS}});
-function markBackup(){LS.set("lastBackup",new Date().toISOString());showLastBk()}
+function markBackup(){LS.set("lastBackup",new Date().toISOString());showLastBk();bkNag()}
+/* 백업 알림: 저장한 견적이 있는데 백업한 지 7일 넘었거나 한 번도 안 했으면 견적 화면 위에 작게 (하루 미루기 가능) */
+function bkNag(){const el=$("bkNag");if(!el)return;let show=false,msg="";try{const t=LS.get("lastBackup",null),d=t?new Date(t):null,days=d&&!isNaN(d)?Math.floor((Date.now()-d)/864e5):null,later=+localStorage.getItem("cqui_bknag")||0,n=Array.isArray(SAVED)?SAVED.length:0;
+  if(n>0&&Date.now()>later){if(days==null){show=true;msg="아직 백업한 적이 없어요. 폰을 바꾸거나 잃어버리면 자료가 사라져요."}else if(days>=7){show=true;msg=`마지막 백업이 ${days}일 전이에요. 한 번 눌러 두세요.`}}}catch(e){}
+  el.classList.toggle("hidden",!show);if(show)$("bkNagT").textContent=msg}
+function bkNagGo(){backupFile()}
+function bkNagLater(){try{localStorage.setItem("cqui_bknag",String(Date.now()+864e5))}catch(e){}bkNag()}
 function showLastBk(){const el=$("lastBk");if(!el)return;const t=LS.get("lastBackup",null);
   if(!t){el.innerHTML=`<b style="color:var(--amber)">아직 백업한 적이 없어요.</b>`;return}
   const d=new Date(t),days=Math.floor((Date.now()-d)/864e5);if(typeof t!=="string"||isNaN(d)||d.getFullYear()<2020){el.innerHTML=`<b style="color:var(--amber)">마지막 백업 시각을 알 수 없어요. 한 번 백업해 두세요.</b>`;return}
@@ -1850,7 +1879,7 @@ function away(){if(RESTORING)return;if(OWN&&stillOwn()&&!NOLOCK&&(RJBLOCK||saveD
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")wake();else away()});window.addEventListener("pageshow",wake);window.addEventListener("pagehide",away);
 window.addEventListener("storage",e=>{if(e.key==="cq_gen"&&genNow()!==GEN0){OWN=false;blockTab("reset")}else if(e.key==="cq_lock"&&OWN){stillOwn()}});
 document.addEventListener("focusin",e=>{if(e.target.closest&&e.target.closest(".fold.closed>:not(.fh)"))foldOpenFor(e.target)});
-function go(t){if(isWide()&&t==="sheet")t="quote";CUR=t;if(t!=="quote"){const u=$("undoBar");if(u)u.classList.remove("on")}   /* 견적 되돌리기 줄은 견적 화면에서만 */
+function go(t){if(isWide()&&t==="sheet")t="quote";CUR=t;if(t==="quote")setTimeout(bkNag,0);if(t!=="quote"){const u=$("undoBar");if(u)u.classList.remove("on")}   /* 견적 되돌리기 줄은 견적 화면에서만 */
   const both=isWide()&&t==="quote";document.body.classList.toggle("wide",both);
   ["quote","sheet","fabric","saved","set","help","doc"].forEach(x=>$("tab-"+x).classList.toggle("hidden",!(x===t||(both&&x==="sheet"))));
   document.querySelectorAll("#tabs button,#topnav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t||(t==="sheet"&&b.dataset.t==="quote")));
@@ -2337,6 +2366,7 @@ const FEATURES=[
  ["설정","시공 사례 · 후기","설정 → 시공 사례 · 후기에 사진과 손님 후기를 모아 두면 손님께 보여 줄 때 나와요.","set|시공 사례","후기 포트폴리오"],
  ["설정","앱 잠금 (비밀번호)","설정 → 보안에서 켜면 앱을 열 때 비밀번호를 물어요. 기본은 꺼져 있어요.","set|보안","잠금 비밀번호 PIN"],
  ["설정","백업 파일 암호","설정 → 보안에서 켜면 백업 파일을 암호로 잠가요. 암호를 잊으면 되살릴 수 없어요.","set|보안","백업 암호화"],
+ ["설정","폰 바꿀 때 (자료 옮기기)","설정 맨 위 '백업 · 폰 바꿀 때'에서 옛 폰은 '지금 백업하기' → 파일에 저장(iCloud Drive), 새 폰은 '새 폰에서 불러오기'. 사진까지 옮겨져요.","set|백업","폰 교체 기기 변경 새폰 아이폰 옮기기 이전 분실"],
  ["설정","백업 파일 저장 · 되살리기","설정 → 백업에서 '백업 파일 저장'을 일주일에 한 번 해 주세요. 휴대폰을 바꾸면 '파일에서 불러오기'로 되살려요.","set|백업","백업 복원 휴대폰 교체"],
  ["설정","업데이트","새 버전이 나오면 위에 '업데이트' 안내가 떠요. 설정 → 앱 버전 → '업데이트 확인'으로도 확인해요.","set|앱 버전","업데이트 버전"],
  ["설정","처음 상태로 돌리기","설정 → 백업 맨 아래 '처음 상태로'는 모든 자료를 지워요. 꼭 백업 파일을 먼저 저장하세요.","set|백업","초기화 지우기"]
@@ -2820,7 +2850,7 @@ function showFabUndo(){const u=LS.get("fabUndo",null),b=$("fabUndoBtn");if(!b)re
 async function fabUndo(){const u=LS.get("fabUndo",null);if(!u||!Array.isArray(u.FAB))return;if(!await dlg(`원단 단가표를 마지막으로 바꾸기 전(${u.FAB.length}개)으로 되돌릴까요?\n지금 ${FAB.length}개 → ${u.FAB.length}개. 저장한 견적 금액은 바뀌지 않아요.\n그 뒤에 넣은 스타일 태그·사진도 그때로 돌아가요.`,{ok:"되돌리기"}))return;
   const nF=u.FAB.filter(f=>f&&typeof f==="object"&&!Array.isArray(f));if(!LS.set("fabrics2",nF))return;FAB=nF;LS.del("fabUndo");showFabUndo();renderFabrics();toast("되돌렸어요")}
 function boot(){cleanNums();applyLook();migrateOld();resolveDraft();if(!OWN)setTimeout(()=>blockTab(genNow()!==GEN0?"reset":WLERR?"wlerr":"other"),0);
-  showCredit();initFold();firstRunHint();if(BAD_KEYS.length&&!boot.told){boot.told=1;setTimeout(async()=>{if(await dlg("저장된 자료 일부("+BAD_KEYS.join(", ")+")를 읽지 못했어요. 원본은 따로 보관해 두었어요.\n샘플로 새로 시작할까요? (백업 글이 있으면 '취소' 후 설정에서 되살리기)",{ok:"새로 시작"}))BAD_KEYS=[]},0)}$("hdrShop").textContent=S.shopName;bindCust();renderWins();renderExtras();go("quote");render();loadBrand();bootFollow();if(!boot.gc){boot.gc=1;setTimeout(()=>mGC().catch(()=>{}),8000);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}}
+  showCredit();initFold();bkNag();firstRunHint();if(BAD_KEYS.length&&!boot.told){boot.told=1;setTimeout(async()=>{if(await dlg("저장된 자료 일부("+BAD_KEYS.join(", ")+")를 읽지 못했어요. 원본은 따로 보관해 두었어요.\n샘플로 새로 시작할까요? (백업 글이 있으면 '취소' 후 설정에서 되살리기)",{ok:"새로 시작"}))BAD_KEYS=[]},0)}$("hdrShop").textContent=S.shopName;bindCust();renderWins();renderExtras();go("quote");render();loadBrand();bootFollow();if(!boot.gc){boot.gc=1;setTimeout(()=>mGC().catch(()=>{}),8000);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}}
 $("bkFile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;let t;try{t=await f.text()}catch(err){dlg("파일을 읽지 못했어요. iCloud에서 아직 내려받는 중이면 잠시 뒤 다시 해 주세요.",{only:true});return}t=await maybeDecrypt(t);if(t==null)return;restore(t)});
 Object.assign(window,{openSrch,closeSrch,featGo,expDlg,loanDlg,exportVatCSV,setAppLock,toggleBkEnc,exportFabCheck,fabUndo,undo,addRoom,pasteWins,bundleMenu,applyRule,editRules,editMsgs,editCkT,addReview,signReportCur,present,pvGo,closePresent,overlayTool,exportQuotesCSV,stockDlg,shareDoc,docImage,printDoc,markOrdered,statOwner,clearBrand,lockBlocked,takeHere,pickRv,draftSaved,showUpdate,applyUpdate,checkUpdate,backupFile,unfreeze,previewBld,addTier,addWin,addExtra,go,saveQuote,toggleOwner,newQuote,shareText,shareImage,doPrint,editFabric,previewImport,exportCSV,addType,saveSettings,backup,restore,resetAll});
 /* 시작: 브라우저 잠금을 먼저 잡고, 그 사이 다른 창이 자료를 바꿨으면 새로 읽음 */
@@ -2843,7 +2873,7 @@ async function startApp(){if(WL){const l=lockNow(),myN=(()=>{try{const v=session
 startApp();
 }
 </script>
-<script>function fbTxt(){const tab=(document.querySelector("section[id^=tab-]:not(.hidden)")||{}).id||"";return"[커튼견적 맛보기 의견]\n버전 3.2.1 · 화면 "+tab.replace("tab-","")+" · "+(window.innerWidth+"x"+window.innerHeight)+"\n\n불편했던 점 / 틀린 금액 / 있었으면 하는 기능:\n"}
+<script>function fbTxt(){const tab=(document.querySelector("section[id^=tab-]:not(.hidden)")||{}).id||"";return"[커튼견적 맛보기 의견]\n버전 3.2.2 · 화면 "+tab.replace("tab-","")+" · "+(window.innerWidth+"x"+window.innerHeight)+"\n\n불편했던 점 / 틀린 금액 / 있었으면 하는 기능:\n"}
 function fbCopy(t,m){const o=document.querySelector("#fbBox .ok");const done=()=>{if(o)o.textContent=m};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{if(o)o.textContent=t});else if(o)o.textContent=t}
 function fbShare(){const t=fbTxt();if(navigator.share)navigator.share({text:t}).catch(()=>{});else fbCopy(t,"양식을 복사했어요. 카톡 대화창에 붙여넣어 보내 주세요.")}
 function betaFb(){const to="sun12341";if(!to){fbShare();return}let b=document.getElementById("fbBox");if(b)b.remove();b=document.createElement("div");b.id="fbBox";b.innerHTML='<div class="in" role="dialog" aria-modal="true" aria-label="의견 보내기"><h3>의견 보내기</h3>써 보시고 불편한 점이나 틀린 금액을 알려 주시면 고쳐서 업데이트해 드려요.<ol><li>카카오톡에서 ID <b>'+to+'</b> 를 친구 추가해 주세요 (만든 사람이에요).</li><li>아래 \'의견 양식 보내기\'를 눌러 그 대화방에 보내 주세요.</li></ol><div class="row"><button class="g" onclick="fbCopy(\''+to+'\',\'카카오톡 ID를 복사했어요\')">ID 복사</button><button class="p" onclick="fbShare()">의견 양식 보내기</button><button class="g" onclick="fbClose()">닫기</button></div><div class="ok"></div></div>';b.addEventListener("click",e=>{if(e.target===b)fbClose()});b.addEventListener("keydown",e=>{if(e.key==="Escape")fbClose()});FB_RET=document.activeElement;document.querySelectorAll("body>*:not(#fbBox):not(script)").forEach(x=>{if(!x.inert){x.inert=true;x.dataset.fbi=1}});document.body.appendChild(b);b.querySelector(".p").focus()}
