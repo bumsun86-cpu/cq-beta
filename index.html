@@ -1007,7 +1007,7 @@ let C=S;function syncC(){C=Q&&Q.ps?Object.assign({},S,Q.ps):S}
 const psDiff=()=>!!Q.ps&&PS_KEYS.some(k=>JSON.stringify(Q.ps[k])!==JSON.stringify(S[k]));   // 항목 순서와 상관없이 비교
 function unfreeze(){delete Q.ps;delete Q._rvGuess;Q.rv=RULE_VER;syncC();renderWins();render();toast("지금 단가로 다시 계산했어요")}
 /* ============ 앱 버전 · 업데이트 (배포판에서 서비스워커가 window.swReg 를 넣어 줌) ============ */
-const APP_VER="3.2.9";
+const APP_VER="3.2.10";
 const CREDIT="만든이: 전범선 · 문의: 카카오톡 ID sun12341";   /* 배포판에서만 채움 (만든이·문의). 손님 견적서에는 안 나감 */
 function trialOk(k,v){if(!Array.isArray(v))return true;const lim=k==="fabrics2"?TR_FAB:k==="saved2"?TR_Q:0;if(!lim||v.length<=lim)return true;
   let cur=0;try{const o=JSON.parse(localStorage.getItem("cq_"+k)||"[]");cur=Array.isArray(o)?o.length:0}catch(e){}if(v.length<=cur)return true;   /* 줄이거나 그대로면 됨 (예전 맛보기 자료) */
@@ -1035,7 +1035,7 @@ function initFold(){const hc=document.querySelectorAll("#tab-help .card.help")[1
     h.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target===h){e.preventDefault();foldSet(w,!w.classList.contains("closed"),1)}})});
   const b=$("foldAllS");if(b)b.textContent=[...document.querySelectorAll("#tab-set .fold")].every(w=>w.classList.contains("closed"))?"모두 펴기":"모두 접기"}
 function foldOpenFor(el){let w=el&&el.closest(".fold.closed");while(w){foldSet(w,false,1);w=w.parentElement&&w.parentElement.closest(".fold.closed")}}
-const REL_NOTES={"3.2.7": ["새 버전이 나오면 화면 위에 '바뀐 점'과 함께 알려 드려요", "앱을 다시 열거나 다른 앱에서 돌아올 때도 새 버전을 확인해요", "돋보기 아래에 '검색' 글자를 넣었어요"], "3.2.8": ["단가표 파일을 넣으면 예시(샘플) 원단은 저절로 지워져요", "백업 파일을 내려받을 때 '저장됐나요?'를 물어봐요. 사진이 빠진 백업은 백업 완료로 치지 않아요", "견적 복제할 때 단가가 실제로 바뀐 원단만 알려 드려요"], "3.2.9": ["아이폰에서 '이미지로 보내기'가 안 되던 문제를 고쳤어요 (보내기 버튼이 한 번 더 나오면 눌러 주세요)"]};   /* 배포할 때 app/release-notes.json 내용으로 바뀜: {"버전":["바뀐 점",…]} */
+const REL_NOTES={"3.2.7": ["새 버전이 나오면 화면 위에 '바뀐 점'과 함께 알려 드려요", "앱을 다시 열거나 다른 앱에서 돌아올 때도 새 버전을 확인해요", "돋보기 아래에 '검색' 글자를 넣었어요"], "3.2.8": ["단가표 파일을 넣으면 예시(샘플) 원단은 저절로 지워져요", "백업 파일을 내려받을 때 '저장됐나요?'를 물어봐요. 사진이 빠진 백업은 백업 완료로 치지 않아요", "견적 복제할 때 단가가 실제로 바뀐 원단만 알려 드려요"], "3.2.9": ["아이폰에서 '이미지로 보내기'가 안 되던 문제를 고쳤어요 (보내기 버튼이 한 번 더 나오면 눌러 주세요)"], "3.2.10": ["아이폰 '이미지로 보내기': 견적서 이미지가 크게 나와요. '카톡으로 보내기'를 누르거나 이미지를 길게 눌러 저장·공유하세요"]};   /* 배포할 때 app/release-notes.json 내용으로 바뀜: {"버전":["바뀐 점",…]} */
 function updNotesHTML(n){return (n||[]).slice(0,4).map(x=>"<li>"+esc(String(x))+"</li>").join("")}
 function showUpdate(){const b=$("updBar");b.classList.add("force");b.querySelector("small").textContent="업데이트를 눌러야 계속 쓸 수 있어요. 저장한 견적·원단은 그대로 남아요.";[...document.body.children].forEach(c=>{if(c!==b&&c.tagName!=="SCRIPT"&&!/^(dlg|toast)$/.test(c.id))c.inert=true});setTimeout(()=>{const k=b.querySelector(".ub button");if(k)k.focus()},0);b.classList.remove("hidden");fetch("ver.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.ver)return;b.querySelector(".ut>span").textContent="새 업데이트가 있어요 ("+j.ver+")";$("updN").innerHTML=updNotesHTML(j.notes)}).catch(()=>{})}
 function updLater(){showUpdate.later=Date.now();$("updBar").classList.add("hidden")}
@@ -1431,9 +1431,15 @@ async function shareFile(file,msg,html){if(inFrame||!navigator.canShare||!naviga
 async function shareImage(){if(!await checkBeforeSend())return;autoSave();toast("이미지 만드는 중…");
   try{await loadScript("lib/html2canvas.min.js")}catch(e){dlg("견적서를 이미지로 만들려면 인터넷 연결이 필요해요. (이미지 만드는 도구를 인터넷에서 받아와요)\n인터넷이 없을 땐 '카톡 글로 보내기'나 화면 캡처를 써 주세요.",{only:true});return}
   if($("tab-sheet").classList.contains("hidden"))go("sheet");renderSheet();const el=$("sheet"),ow=el.style.width;el.style.width="720px";el.classList.remove("narrow");let c;try{c=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",windowWidth:800})}finally{el.style.width=ow;fitSheet()}   // 폰에서도 넓은 견적서 모양으로 이미지 만들기
-  const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob||blob.size<100){dlg("견적서 이미지를 만들지 못했어요. '견적서' 화면에서 다시 눌러 주세요.\n안 되면 '카톡 글로 보내기'를 써 주세요.",{only:true});return}   // 빈 이미지가 손님에게 가지 않게const name=`견적서_${(Q.cust.name||"고객").replace(/[\\/:*?"<>|]/g,"")}_${Q.cust.date}.png`;
+  const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob||blob.size<100){dlg("견적서 이미지를 만들지 못했어요. '견적서' 화면에서 다시 눌러 주세요.\n안 되면 '카톡 글로 보내기'를 써 주세요.",{only:true});return}   // 빈 이미지가 손님에게 가지 않게
+  const name=`quote-${String(Q.no||Q.cust.date||"").replace(/[^A-Za-z0-9-]/g,"")||"sheet"}.png`;   /* 파일 이름은 영어·숫자만 (아이폰 공유창). 이 줄이 위 주석 뒤에 붙어 있어서 이름이 비었던 것이 아이폰에서 빈 파일로 보이던 원인 (12-09 실기기) */
   const file=new File([blob],name,{type:"image/png"});
   const url=URL.createObjectURL(blob);
+  if(IOS&&!inFrame){const du=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>r(url);fr.readAsDataURL(blob)});   /* 아이폰: 이미지를 먼저 크게 보여 주고, 길게 눌러 저장·공유 또는 '보내기' 버튼 */
+    const canF=navigator.canShare&&navigator.canShare({files:[file]});
+    const p=dlg("견적서 이미지예요.\n· '카톡으로 보내기'를 누르거나\n· 이미지를 길게 눌러 '사진 앱에 저장' 또는 '공유'를 골라 주세요.",{html:(canF?`<button type="button" class="p" id="shTap" style="width:100%;margin:0 0 10px;min-height:52px;font-size:17px">카톡으로 보내기</button>`:"")+`<img class="shot" src="${du}" alt="견적서 이미지" style="-webkit-touch-callout:default;user-select:auto">`,only:true,ok:"닫기"});
+    const bt=document.getElementById("shTap");if(bt)bt.onclick=()=>{navigator.share({files:[file]}).then(()=>{const k=document.querySelector("#dlg .ok");if(k)k.click()}).catch(e=>{if(e&&e.name==="AbortError")return;toast("보내기 창을 열지 못했어요. 이미지를 길게 눌러 저장해 주세요")})};
+    await p;URL.revokeObjectURL(url);return}
   {const r=await shareFile(file,"견적서 이미지가 준비됐어요. 아래 '보내기'를 눌러 카톡으로 보내 주세요.",`<img class="shot" src="${url}" alt="견적서 이미지">`);if(r!=="none"){setTimeout(()=>URL.revokeObjectURL(url),60000);return}}
   if(!inFrame&&!IOS){const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();toast("이미지를 저장했어요");return}
   await dlg("이미지를 길게 누르거나(폰) 오른쪽 클릭(PC)해서 저장하세요.",{html:`<img class="shot" src="${url}" alt="견적서 이미지">`,only:true});URL.revokeObjectURL(url)}
@@ -2922,7 +2928,7 @@ async function startApp(){if(WL){const l=lockNow(),myN=(()=>{try{const v=session
 startApp();
 }
 </script>
-<script>function fbTxt(){const tab=(document.querySelector("section[id^=tab-]:not(.hidden)")||{}).id||"";return"[커튼견적 맛보기 의견]\n버전 3.2.9 · 화면 "+tab.replace("tab-","")+" · "+(window.innerWidth+"x"+window.innerHeight)+"\n\n불편했던 점 / 틀린 금액 / 있었으면 하는 기능:\n"}
+<script>function fbTxt(){const tab=(document.querySelector("section[id^=tab-]:not(.hidden)")||{}).id||"";return"[커튼견적 맛보기 의견]\n버전 3.2.10 · 화면 "+tab.replace("tab-","")+" · "+(window.innerWidth+"x"+window.innerHeight)+"\n\n불편했던 점 / 틀린 금액 / 있었으면 하는 기능:\n"}
 function fbCopy(t,m){const o=document.querySelector("#fbBox .ok");const done=()=>{if(o)o.textContent=m};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{if(o)o.textContent=t});else if(o)o.textContent=t}
 function fbShare(){const t=fbTxt();if(navigator.share)navigator.share({text:t}).catch(()=>{});else fbCopy(t,"양식을 복사했어요. 카톡 대화창에 붙여넣어 보내 주세요.")}
 function betaFb(){const to="sun12341";if(!to){fbShare();return}let b=document.getElementById("fbBox");if(b)b.remove();b=document.createElement("div");b.id="fbBox";b.innerHTML='<div class="in" role="dialog" aria-modal="true" aria-label="의견 보내기"><h3>의견 보내기</h3>써 보시고 불편한 점이나 틀린 금액을 알려 주시면 고쳐서 업데이트해 드려요.<ol><li>카카오톡에서 ID <b>'+to+'</b> 를 친구 추가해 주세요 (만든 사람이에요).</li><li>아래 \'의견 양식 보내기\'를 눌러 그 대화방에 보내 주세요.</li></ol><div class="row"><button class="g" onclick="fbCopy(\''+to+'\',\'카카오톡 ID를 복사했어요\')">ID 복사</button><button class="p" onclick="fbShare()">의견 양식 보내기</button><button class="g" onclick="fbClose()">닫기</button></div><div class="ok"></div></div>';b.addEventListener("click",e=>{if(e.target===b)fbClose()});b.addEventListener("keydown",e=>{if(e.key==="Escape")fbClose()});FB_RET=document.activeElement;document.querySelectorAll("body>*:not(#fbBox):not(script)").forEach(x=>{if(!x.inert){x.inert=true;x.dataset.fbi=1}});document.body.appendChild(b);b.querySelector(".p").focus()}
