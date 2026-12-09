@@ -459,6 +459,7 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
 @media print{.trialbar{-webkit-print-color-adjust:exact;print-color-adjust:exact}.trialwm{color:rgba(179,38,30,.18)!important}}
 .trCard{border:2px solid #b3261e}.trCard h2{color:#b3261e}
 .trinfo{text-align:left;max-height:60vh;overflow:auto;font-size:14.5px;line-height:1.5;word-break:keep-all}.trinfo h4{margin:12px 0 4px;font-size:15.5px}.trinfo ul{margin:0;padding-left:18px}.trinfo li{margin:3px 0}
+#srchBtn{flex-direction:column;gap:1px;min-width:46px;padding:2px 4px}#srchBtn .hbl{font-size:11px;line-height:1;font-weight:600;letter-spacing:-.2px}
 #updBar.force{word-break:keep-all;inset:0;top:0;border-radius:0;flex-direction:column;justify-content:center;text-align:center;font-size:18px;line-height:1.5;padding:32px 24px;z-index:400;background:#123a6b}#updBar.force button{font-size:18px;min-height:52px;padding:10px 36px;border-radius:14px}#betaBar{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#fff7d6;color:#6b4e00;border-bottom:1px solid #f0dc8c;padding:6px 12px;font-size:13px;line-height:1.35}#betaBar button{flex:none;font-size:13px;padding:5px 10px;min-height:32px;border-radius:8px;border:1px solid #d9b84a;background:#fff;color:#6b4e00}@media print{#betaBar{display:none!important}}#fbBox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}#fbBox .in{background:#fff;color:#1d2420;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));font-size:15px;line-height:1.5}#fbBox h3{margin:0 0 8px;font-size:18px}#fbBox ol{padding-left:20px;margin:8px 0 14px}#fbBox li{margin:6px 0}#fbBox button{min-height:44px;border-radius:12px;font-size:15px;font-weight:700;padding:8px 14px}#fbBox .in{word-break:keep-all}#fbBox .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fbBox .row .p{grid-column:1/-1;order:-1}body.dark #fbBox .in{background:#171e1b;color:#e6ebe8}body.dark #fbBox .g{background:#222b27;color:#e6ebe8;border-color:#3a4540}body.dark #fbBox .ok{color:#8fd1a6}#fbBox .p{background:#123a6b;color:#fff;border:0}#fbBox .g{background:#fff;border:1px solid #ccc;color:#333}#fbBox .ok{color:#1f6b3a;font-size:13px;min-height:1em}</style>
 </head>
 <body>
@@ -466,7 +467,7 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
   <div><div class="t" id="hdrShop">커튼 견적</div><div class="s">견적 계산기</div></div>
   <nav id="topnav"></nav>
   <button id="mkBtn" class="hdrBtn mk" hidden onclick="openMaker()" aria-label="만든이·문의">문의</button>
-  <button id="srchBtn" class="hdrBtn" aria-label="검색" onclick="openSrch()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+  <button id="srchBtn" class="hdrBtn" aria-label="검색" onclick="openSrch()"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="hbl">검색</span></button>
 </header>
 <div id="betaBar"><span>체험판이에요 · 원단 20개 · 저장 견적 5건까지</span><button type="button" onclick="betaFb()">의견 보내기</button></div>
 <div id="srch" class="hidden" role="dialog" aria-modal="true" aria-label="검색"><div class="sbar"><input id="srchIn" type="search" placeholder="손님, 견적번호, 원단, 기능 찾기" autocomplete="off" enterkeyhint="search"><button class="ghost" data-sclose="1">닫기</button></div><div id="srchRes"></div></div>
@@ -1004,7 +1005,7 @@ let C=S;function syncC(){C=Q&&Q.ps?Object.assign({},S,Q.ps):S}
 const psDiff=()=>!!Q.ps&&PS_KEYS.some(k=>JSON.stringify(Q.ps[k])!==JSON.stringify(S[k]));   // 항목 순서와 상관없이 비교
 function unfreeze(){delete Q.ps;delete Q._rvGuess;Q.rv=RULE_VER;syncC();renderWins();render();toast("지금 단가로 다시 계산했어요")}
 /* ============ 앱 버전 · 업데이트 (배포판에서 서비스워커가 window.swReg 를 넣어 줌) ============ */
-const APP_VER="3.2.5";
+const APP_VER="3.2.6";
 const CREDIT="만든이: 전범선 · 문의: 카카오톡 ID sun12341";   /* 배포판에서만 채움 (만든이·문의). 손님 견적서에는 안 나감 */
 function trialOk(k,v){if(!Array.isArray(v))return true;const lim=k==="fabrics2"?TR_FAB:k==="saved2"?TR_Q:0;if(!lim||v.length<=lim)return true;
   let cur=0;try{const o=JSON.parse(localStorage.getItem("cq_"+k)||"[]");cur=Array.isArray(o)?o.length:0}catch(e){}if(v.length<=cur)return true;   /* 줄이거나 그대로면 됨 (예전 맛보기 자료) */
@@ -2898,7 +2899,7 @@ async function startApp(){if(WL){const l=lockNow(),myN=(()=>{try{const v=session
 startApp();
 }
 </script>
-<script>function fbTxt(){const tab=(document.querySelector("section[id^=tab-]:not(.hidden)")||{}).id||"";return"[커튼견적 맛보기 의견]\n버전 3.2.5 · 화면 "+tab.replace("tab-","")+" · "+(window.innerWidth+"x"+window.innerHeight)+"\n\n불편했던 점 / 틀린 금액 / 있었으면 하는 기능:\n"}
+<script>function fbTxt(){const tab=(document.querySelector("section[id^=tab-]:not(.hidden)")||{}).id||"";return"[커튼견적 맛보기 의견]\n버전 3.2.6 · 화면 "+tab.replace("tab-","")+" · "+(window.innerWidth+"x"+window.innerHeight)+"\n\n불편했던 점 / 틀린 금액 / 있었으면 하는 기능:\n"}
 function fbCopy(t,m){const o=document.querySelector("#fbBox .ok");const done=()=>{if(o)o.textContent=m};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{if(o)o.textContent=t});else if(o)o.textContent=t}
 function fbShare(){const t=fbTxt();if(navigator.share)navigator.share({text:t}).catch(()=>{});else fbCopy(t,"양식을 복사했어요. 카톡 대화창에 붙여넣어 보내 주세요.")}
 function betaFb(){const to="sun12341";if(!to){fbShare();return}let b=document.getElementById("fbBox");if(b)b.remove();b=document.createElement("div");b.id="fbBox";b.innerHTML='<div class="in" role="dialog" aria-modal="true" aria-label="의견 보내기"><h3>의견 보내기</h3>써 보시고 불편한 점이나 틀린 금액을 알려 주시면 고쳐서 업데이트해 드려요.<ol><li>카카오톡에서 ID <b>'+to+'</b> 를 친구 추가해 주세요 (만든 사람이에요).</li><li>아래 \'의견 양식 보내기\'를 눌러 그 대화방에 보내 주세요.</li></ol><div class="row"><button class="g" onclick="fbCopy(\''+to+'\',\'카카오톡 ID를 복사했어요\')">ID 복사</button><button class="p" onclick="fbShare()">의견 양식 보내기</button><button class="g" onclick="fbClose()">닫기</button></div><div class="ok"></div></div>';b.addEventListener("click",e=>{if(e.target===b)fbClose()});b.addEventListener("keydown",e=>{if(e.key==="Escape")fbClose()});FB_RET=document.activeElement;document.querySelectorAll("body>*:not(#fbBox):not(script)").forEach(x=>{if(!x.inert){x.inert=true;x.dataset.fbi=1}});document.body.appendChild(b);b.querySelector(".p").focus()}
