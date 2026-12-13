@@ -33,17 +33,23 @@ header nav{display:none}
 main{padding:12px;max-width:1240px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
 .card>h2{font-size:15px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-label{display:block;font-size:12.5px;color:var(--sub);margin:10px 0 4px}
+label{display:block;font-size:14px;color:var(--sub);margin:10px 0 4px}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--g3);outline-offset:1px}
 input.bad{border-color:var(--red);background:#fff7f6}
+#saveState{margin-top:8px;text-align:right;font-weight:700}#saveState.bad{color:var(--red)}#saveState.ok{color:#1f6b4f}
+.ownRow{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed #c9cfcc}
+.smiss{display:block;font-size:12px;font-weight:700;color:#8a4b00;margin-top:3px;line-height:1.3}
+#saveFailBar{background:#fff1ef;color:#8a1c12;border-bottom:2px solid var(--red);padding:8px 12px;font-size:14px;font-weight:700;line-height:1.4}
+input.setBad,select.setBad,input.fixE,input.fixE:focus{border:2px solid var(--red);background:#fff7f6;box-shadow:0 0 0 3px rgba(200,40,30,.16);outline:0}.fixMsg{color:var(--red);font-size:13px;font-weight:700;line-height:1.35;margin:4px 0 2px}.fixMsg::before{content:"⚠ "}label.fixL{position:relative;color:transparent}label.fixL *{color:transparent}label.fixL .fixMsg{position:absolute;left:0;right:0;top:0;margin:0;font-size:inherit;line-height:inherit;color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}input.fixE::placeholder{color:var(--red);opacity:1}.qtyNote{color:var(--amber);font-size:13px;font-weight:700;text-align:right;margin:4px 0 0}
 .row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.instDT{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}.instDT>div{min-width:0}.instDT label{margin-top:0}.instDT input{display:block;width:100%;min-width:0;height:44px;box-sizing:border-box}@media(max-width:519px){.instDT{grid-template-columns:1fr}}   /* 설치 날짜·시간: 넓으면 같은 너비 두 칸, 좁으면 한 줄에 한 칸 (공통 .row 는 그대로) */
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;text-align:left}
 input[type=date]::-webkit-date-and-time-value{text-align:left}
 .psnote{background:#fff8e6;border:1px solid #f0d9a0;border-radius:10px;padding:8px 10px;font-size:14px;margin-bottom:8px}#dlg label.dc{display:flex;align-items:flex-start;gap:10px;margin:6px 0;padding:8px;border:1px solid var(--line);border-radius:10px;min-height:44px}#dlg label.dc input{flex:0 0 22px;width:22px;height:22px;margin-top:2px}.win.flash{outline:3px solid #e0a030;outline-offset:2px}.psnote.warnbox{background:#fff1d0;border:2px solid #e0a030}.psnote .btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.psnote .btns button{white-space:normal;text-align:left}.psnote .rvbtn{flex:1 1 220px;line-height:1.5;padding:10px 12px}
 button{font:inherit;font-size:15px;min-height:44px;padding:9px 14px;border-radius:10px;border:1px solid var(--g);background:#fff;color:var(--g);cursor:pointer;white-space:nowrap}
 button.p{background:var(--g);color:#fff}
-button.sm{min-height:40px;padding:6px 12px;font-size:14px}
+button.sm{min-height:44px;min-width:44px;padding:6px 12px;font-size:14px}
 button.x{border-color:#e0bcb6;color:var(--red)}
 button.ghost{border-color:transparent;background:transparent}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -55,7 +61,7 @@ body.cover::after{content:"";position:fixed;inset:0;background:var(--bg);z-index
 .hidden{display:none!important}
 /* 하단 탭 (폰) */
 .tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:8}
-.tabs button{flex:1;border:0;border-radius:0;background:#fff;color:var(--sub);font-size:12px;padding:8px 0 10px;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button{flex:1;border:0;border-radius:0;background:#fff;color:var(--sub);font-size:14px;padding:8px 0 10px;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .tabs button svg{width:22px;height:22px}
 .tabs button.on{color:var(--g);font-weight:700}
 .sumbar{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));background:var(--g);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 12px 8px 16px;z-index:7}
@@ -232,7 +238,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 
 #undoBar{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#222;color:#fff;border-radius:24px;padding:6px 6px 6px 16px;display:flex;gap:10px;align-items:center;z-index:41;opacity:0;pointer-events:none;transition:all .25s;font-size:14px;max-width:92vw}
 #undoBar.on{opacity:.96;pointer-events:auto;transform:translateX(-50%)}#undoBar button{background:#fff;color:#222;border:0;min-height:36px;border-radius:18px;font-weight:700}
-.menu{display:flex;flex-direction:column;gap:6px}.menu button{text-align:left;min-height:48px}
+.menu{display:flex;flex-direction:column;gap:6px}.menuSep{height:1px;background:var(--line);margin:8px 0 2px}.menu button{text-align:left;min-height:48px}
 .ck{display:flex;flex-direction:column}.ck .chk{min-height:40px}
 details.more{margin-top:10px}details.more summary,details summary{cursor:pointer;color:var(--g);font-size:14px;min-height:36px;display:flex;align-items:center}
 #present .pvopt{margin:14px 0;padding:12px;border:1px solid #444;border-radius:12px}#present .pvopt .chk{color:#fff;font-size:17px;display:flex}
@@ -284,7 +290,7 @@ details.sec>summary .mini{margin-left:auto;text-align:right}.secb{padding:0 0 14
 .kpi span{font-size:12px;color:var(--sub);font-weight:500}.kpi b{font-size:18px;letter-spacing:-.4px}.kpi .warn b{color:var(--red)}
 .todayHd{display:flex;flex-direction:column;gap:2px;margin:2px 2px 10px}.todayHd b{font-size:20px;letter-spacing:-.4px}.card.today h2{font-size:16px}
 /* 큰 글씨 */
-body.big{font-size:18px}body.big input,body.big select,body.big textarea{font-size:18px;min-height:50px}body.big .mini{font-size:15px}body.big label{font-size:14.5px}body.big button{font-size:16.5px;min-height:50px}body.big button.sm{font-size:15.5px;min-height:46px}body.big .tabs button{font-size:13.5px}body.big .card>h2{font-size:19px}
+body.big{font-size:18px}body.big input,body.big select,body.big textarea{font-size:18px;min-height:50px}body.big .mini{font-size:15px}body.big label{font-size:16px}body.big button{font-size:16.5px;min-height:50px}body.big button.sm{font-size:15.5px;min-height:46px}body.big .tabs button{font-size:15px}body.big .card>h2{font-size:19px}
 /* 어두운 화면 (견적서·문서는 종이처럼 흰색 그대로) */
 body.dark{color-scheme:dark;--bg:#0e1311;--card:#171e1b;--card2:#1d2622;--ink:#e6ebe8;--sub:#9aa6a0;--line:#2b3531;--g:#7cc3a9;--g2:#22332c;--g3:#8fd3b9;--inbg:#121815;--amberbg:#2e2614;--amber:#e3b45c;--red:#ff7b6b;--sh:none}
 body.dark header{background:#121a17}body.dark button.p{color:#0e1311;box-shadow:none}body.dark input:focus,body.dark select:focus,body.dark textarea:focus{background:#16201c}
@@ -452,6 +458,10 @@ body.dark #styl .swl{background:rgba(20,26,23,.88);color:#e6ebe8}body.dark #styl
 .fold.closed>*:not(.fh){display:none!important}.fold>.fh:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:6px}
 .fold.sub{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}.fold.sub>.fh{margin-top:0;margin-bottom:0}
 .verCard .credit{color:var(--sub)}
+.hdrBtn.big{font-size:13px;font-weight:600;gap:1px;margin-left:auto}.hdrBtn.big b{font-size:19px;font-weight:800;line-height:1}.hdrBtn.big[aria-pressed=true]{background:#fff;color:var(--g)}.hdrBtn.big+.hdrBtn{margin-left:6px}.hdrBtn.mk+.hdrBtn.big{margin-left:6px}@media(min-width:1000px){header nav+.hdrBtn.big{margin-left:4px}}
+.skinRow{display:flex;flex-wrap:wrap;gap:8px}.skinB[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}#skinMore{margin-top:8px}#skinMore summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--sub);font-size:14px}#skinMore[open] summary{margin-bottom:4px}
+.dangerCard{border:1px solid var(--red)}.dangerCard h2{color:var(--red)}
+.setSave{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;padding:8px 8px 8px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(20,40,30,.18)}@media(min-width:1000px){.setSave{bottom:12px}}.setSave .mini{flex:1;min-width:0}.setSave button{flex:none;min-height:48px;padding:9px 20px}
 .hdrBtn.mk{flex:none;min-width:48px;padding:0 12px;border-radius:12px;font-size:14px;font-weight:700;margin-left:auto}.hdrBtn.mk+.hdrBtn{margin-left:6px}.hdrBtn.mk[hidden]{display:none}
 @media(min-width:1000px){header nav+.hdrBtn.mk{margin-left:4px}}
 @media(max-width:360px){.hdrBtn.mk{padding:0 8px;min-width:44px;font-size:13px}}
@@ -484,9 +494,11 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
   <div><div class="t" id="hdrShop">커튼 견적</div><div class="s">견적 계산기</div></div>
   <nav id="topnav"></nav>
   <button id="mkBtn" class="hdrBtn mk" hidden onclick="openMaker()" aria-label="만든이·문의">문의</button>
+  <button id="bigBtn" class="hdrBtn big" onclick="toggleBig()" aria-pressed="false" aria-label="글씨 크게 보기">가<b>가</b></button>
   <button id="srchBtn" class="hdrBtn" aria-label="검색" onclick="openSrch()"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="hbl">검색</span></button>
 </header>
 <div id="betaBar"><span>체험판이에요 · 원단 20개 · 저장 견적 10건까지</span><button type="button" onclick="betaFb()">의견 보내기</button></div>
+<div id="saveFailBar" class="noprint" hidden role="alert">⚠ 방금 바꾼 내용이 이 기기에 저장되지 않았어요. 앱을 닫으면 사라질 수 있어요. <button class="sm" onclick="go('set')">백업하러 가기</button></div>
 <div id="srch" class="hidden" role="dialog" aria-modal="true" aria-label="검색"><div class="sbar"><input id="srchIn" type="search" placeholder="손님, 견적번호, 원단, 기능 찾기" autocomplete="off" enterkeyhint="search"><button class="ghost" data-sclose="1">닫기</button></div><div id="srchRes"></div></div>
 
 <main>
@@ -518,17 +530,17 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
   <div class="card">
     <h2>창문 <span class="mini" id="winCount"></span></h2>
     <div id="wins"></div>
-    <div class="btns" style="margin-top:4px"><button class="p" onclick="addWin()">+ 창 추가</button><button onclick="addRoom()">+ 방 단위로 추가</button><button id="pasteWinBtn" class="hidden" onclick="pasteWins()">복사한 창 붙여넣기</button></div>
+    <div class="btns" style="margin-top:4px"><button class="p" onclick="addWin()">+ 창 추가</button><button onclick="addRoom()">방별로 창 여러 개 추가</button><button id="pasteWinBtn" class="hidden" onclick="pasteWins()">복사한 창 붙여넣기</button></div>
   </div>
 
   <div class="card">
-    <h2>추가 항목 <span class="btns" style="margin:0"><button class="sm" onclick="bundleMenu()">묶음</button><button class="sm" onclick="addExtra()">+ 추가</button></span></h2>
+    <h2>추가 항목 <span class="btns" style="margin:0"><button class="sm" onclick="bundleMenu()">묶음 상품 넣기</button><button class="sm" onclick="addExtra()">+ 추가</button></span></h2>
     <div class="mini" id="exHint">철거비, 고층 작업비 같은 것을 넣어요.</div>
     <div id="extras"></div>
   </div>
 
   <div class="card">
-    <h2>할인 · 부가세 <span class="btns" style="margin:0"><button class="sm" onclick="applyRule()">할인 규칙 적용</button><button class="sm ghost" onclick="editRules()">규칙</button></span></h2>
+    <h2>할인 · 부가세 <span class="btns" style="margin:0"><button class="sm" onclick="applyRule()">할인 규칙 적용</button><button class="sm ghost" onclick="editRules()">할인 규칙 수정</button></span></h2>
     <div class="row">
       <div><label for="dType">할인 방식</label><select id="dType"><option value="won">금액(원)</option><option value="pct">퍼센트(%)</option></select></div>
       <div><label for="dVal">할인</label><input id="dVal" inputmode="numeric" placeholder="0"></div>
@@ -546,12 +558,13 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
 
   <div class="actions">
     <button class="p wide1" onclick="go('sheet')" id="btnSheet">견적서 보기 · 보내기</button>
-    <button onclick="saveQuote()">저장</button>
+    <button onclick="saveQuoteAsk()">저장</button>
     <button onclick="present()">손님께 보여 주기</button>
     <button onclick="styleRec()">스타일 추천</button>
-    <button onclick="toggleOwner()" id="ownerBtn">원가·마진 보기</button>
     <button class="x" onclick="newQuote()">새 견적</button>
   </div>
+  <div id="saveState" class="mini" role="status" aria-live="polite"></div>
+  <div class="ownRow"><span class="mini">사장님 전용 (손님께 보여 주는 버튼과 따로 뒀어요)</span><button class="sm ghost" onclick="toggleOwner()" id="ownerBtn">원가·마진 보기</button></div>
   <div class="card" id="jobBox" style="margin-top:12px"></div>
 </section>
 
@@ -666,14 +679,14 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
     <div class="btns">
       <button class="sm" onclick="backup()">백업 글 복사</button>
       <button class="sm" onclick="restore()">글로 되살리기</button>
-      <button class="sm x" onclick="resetAll()">처음 상태로</button>
     </div>
     <div class="mini">'백업 글'에는 사진이 빠져요. 폰을 바꿀 때는 꼭 '지금 백업하기'(파일)를 쓰세요.</div>
   </div>
   <div class="card">
     <h2>화면</h2>
-    <div class="row"><div><label>밝기</label><select data-s="theme"><option value="auto">기기 설정 따라</option><option value="light">밝게</option><option value="dark">어둡게</option></select></div><div><label>디자인</label><select data-s="skin"><option value="linen">리넨 그린</option><option value="white">모던 화이트</option><option value="wood">우드 브라운</option><option value="navy">네이비 골드</option><option value="mono">블랙 미니멀</option><option value="forest">포레스트 그린</option><option value="ocean">오션 블루</option><option value="slate">차콜 오렌지</option><option value="teal">딥 틸</option><option value="wine">와인 골드</option></select></div></div><div class="row"><div><label>글씨 크기</label><select data-s="bigText"><option value="0">보통</option><option value="1">크게</option></select></div><div><label>설치일 정하면 캘린더에 넣을지 묻기</label><select data-s="calAsk"><option value="1">묻기</option><option value="0">묻지 않기</option></select></div></div>
-    <div class="btns"><button class="p sm" onclick="saveSettings()">설정 저장</button></div>
+    <div class="row"><div><label>밝기</label><select data-s="theme"><option value="auto">기기 설정 따라</option><option value="light">밝게</option><option value="dark">어둡게</option></select></div><div><label>글씨 크기</label><select data-s="bigText"><option value="0">보통</option><option value="1">크게</option></select></div></div>
+    <label>디자인</label><input type="hidden" data-s="skin"><div class="skinPick" id="skinPick"><div class="skinRow"><button type="button" class="sm skinB" data-skin="ocean" aria-pressed="false">오션 블루</button><button type="button" class="sm skinB" data-skin="linen" aria-pressed="false">리넨 그린</button><button type="button" class="sm skinB" data-skin="white" aria-pressed="false">모던 화이트</button></div><details id="skinMore"><summary>다른 디자인 7개 펼치기</summary><div class="skinRow"><button type="button" class="sm skinB" data-skin="wood" aria-pressed="false">우드 브라운</button><button type="button" class="sm skinB" data-skin="navy" aria-pressed="false">네이비 골드</button><button type="button" class="sm skinB" data-skin="mono" aria-pressed="false">블랙 미니멀</button><button type="button" class="sm skinB" data-skin="forest" aria-pressed="false">포레스트 그린</button><button type="button" class="sm skinB" data-skin="slate" aria-pressed="false">차콜 오렌지</button><button type="button" class="sm skinB" data-skin="teal" aria-pressed="false">딥 틸</button><button type="button" class="sm skinB" data-skin="wine" aria-pressed="false">와인 골드</button></div></details></div>
+    <div class="row"><div><label>설치일 정하면 캘린더에 넣을지 묻기</label><select data-s="calAsk"><option value="1">묻기</option><option value="0">묻지 않기</option></select></div></div>
   </div>
   <div class="card">
     <h2>가게 정보 <span class="mini">견적서 공급자 칸</span></h2>
@@ -684,7 +697,6 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
     <label>입금 계좌</label><input data-s="account">
     <div class="row"><div><label>이메일</label><input data-s="email" inputmode="email"></div><div><label>견적번호 앞글자</label><input data-s="qPrefix"></div></div>
     <label>견적서 아래 안내문</label><textarea data-s="note" rows="3"></textarea>
-    <div class="btns"><button class="p" onclick="saveSettings()">설정 저장</button></div>
   </div>
   <div class="card">
     <h2>주름 종류 <button class="sm" onclick="addType()">+ 종류</button></h2>
@@ -699,7 +711,6 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
     <div class="btns" style="margin-top:4px"><label class="fbtn">로고 넣기<input type="file" id="logoFile" accept="image/*" hidden></label><label class="fbtn">도장 넣기<input type="file" id="sealFile" accept="image/*" hidden></label><button class="sm ghost" onclick="clearBrand('logo')">로고 빼기</button><button class="sm ghost" onclick="clearBrand('seal')">도장 빼기</button></div>
     <div class="row"><div><label>계약금 안내 (%) <span class="mini">0이면 안 보임 · 1,000원 단위 반올림</span></label><input data-s="depPct" inputmode="numeric" placeholder="0"></div></div>
     <div class="row"><div><label>견적서에 입금 내역</label><select data-s="sheetPays"><option value="1">보이기</option><option value="0">숨기기</option></select></div><div><label>빈 서명란</label><select data-s="signLine"><option value="0">안 넣음</option><option value="1">넣음 (종이로 서명 받을 때)</option></select></div></div>
-    <div class="btns"><button class="p" onclick="saveSettings()">설정 저장</button></div>
   </div>
   <div class="card">
     <h2>시공 사례 · 후기 <span class="mini">손님께 보여 주기 마지막 화면에 나와요</span></h2>
@@ -709,7 +720,7 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
   <div class="card">
     <h2>작업 도구</h2>
     <div class="row"><div><label>보증 기간 (개월) <span class="mini">설치일부터 · 0이면 안 씀</span></label><input data-s="warrM" inputmode="numeric" placeholder="12"></div></div>
-    <div class="btns"><button class="sm" onclick="editMsgs()">문자 문구 고치기</button><button class="sm" onclick="editCkT()">할 일 목록 고치기</button><button class="sm" onclick="editRules()">할인 규칙</button><button class="sm" onclick="bundleMenu()">묶음 상품</button><button class="p sm" onclick="saveSettings()">설정 저장</button></div>
+    <div class="btns"><button class="sm" onclick="editMsgs()">문자 문구 고치기</button><button class="sm" onclick="editCkT()">할 일 목록 고치기</button><button class="sm" onclick="editRules()">할인 규칙</button><button class="sm" onclick="bundleMenu()">묶음 상품</button></div>
   </div>
   <div class="card">
     <h2>계산 기준</h2>
@@ -753,7 +764,7 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
     </div>
     <div class="row">
       <div><label>기본높이 적용</label><select data-s="hbMinH"><option value="1">적용 (낮은 창은 기본높이로 계산)</option><option value="0">안 함</option></select></div>
-      <div><label>해베 소수점</label><select data-s="hbDec"><option value="0">정수로 반올림 (3.96 → 4) · 사장님 방식</option><option value="1">소수 1자리 (예: 2.7)</option><option value="2">소수 2자리 (예: 2.73)</option></select></div>
+      <div><label>해베 소수점</label><select data-s="hbDec"><option value="0">정수로 반올림 (3.96 → 4)</option><option value="1">소수 1자리 (예: 2.7)</option><option value="2">소수 2자리 (예: 2.73)</option></select></div>
     </div>
     <div class="mini" id="blindExplain"></div>
     <div class="row">
@@ -764,7 +775,6 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
       <div><label>견적 유효기간 (일)</label><input data-s="validDays" inputmode="numeric"></div>
       <div><label>원가 보기 비밀번호</label><input data-s="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="비우면 바로 열림"></div>
     </div>
-    <div class="btns"><button class="p" onclick="saveSettings()">설정 저장</button></div>
   </div>
   <div class="card" id="secCard">
     <h2>보안 <span class="mini">선택 · 기본은 꺼져 있어요</span></h2>
@@ -772,6 +782,12 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
     <div id="secState" class="mini" style="margin-top:8px"></div>
     <div class="btns"><button class="sm" onclick="setAppLock()" id="btnAppLock">앱 잠금 켜기</button><button class="sm" onclick="toggleBkEnc()" id="btnBkEnc">백업 파일 암호 켜기</button></div>
   </div>
+  <div class="card dangerCard" id="dangerCard">
+    <h2>위험 구역</h2>
+    <div class="mini">아래 버튼은 <b>이 기기에 있는</b> 단가표·설정·저장 견적·사진·서명·진행 기록을 모두 지워요. 되돌릴 수 없어요. 먼저 위의 <b>'지금 백업하기'</b>로 백업 파일을 저장해 두세요.</div>
+    <div class="btns"><button class="x" onclick="resetAll()">이 기기의 모든 자료 지우기</button></div>
+  </div>
+  <div class="setSave" id="setSave"><span class="mini">바꾼 내용은 저장을 눌러야 적용돼요</span><button class="p" onclick="saveSettings()">설정 저장</button></div>
 </section>
 
 <!-- 6. 사용법 -->
@@ -906,7 +922,9 @@ async function wlHeldRetry(){for(let i=0;i<3;i++){await new Promise(r=>setTimeou
 function wlRelease(){if(WLREL){const r=WLREL;WLREL=null;WLHELD=false;r()}}
 function storeFail(){if(storeWarned)return;storeWarned=true;setTimeout(()=>dlg("이 기기에 저장이 안 되고 있어요. (저장 공간이 꽉 찼거나 개인정보 보호 모드일 수 있어요)\n지금 내용은 새로고침하면 사라질 수 있으니 설정 → '백업 글 복사'로 따로 보관해 주세요.",{only:true}),0)}
 var RJBKOK=false,RJBLOCK=(()=>{try{return !!localStorage.getItem("cq_rjournal")}catch(e){return false}})(),RJREC=false,RESTORING=false;   /* 되살리기 정리가 남았으면 앱이 뜨는 순간부터 업무 자료 쓰기를 막음 (14차) */
-const TRIAL=true,TR_FAB=20,TR_Q=10;const NO_SPLIT=false;   /* 정식판(배포 --nosplit): '칸 나누기' 버튼만 숨김. 이미 칸이 나뉜 견적은 그대로 계산·표시·복원 */   /* 체험판에서만 적용하는 원단·저장 견적 한도 (LS보다 먼저 정의) */
+const TRIAL=true,TR_FAB=20,TR_Q=10;const NO_SPLIT=false;const HB_NEW=0;   /* HB_NEW: 배포 --hbnew2 판에서만 2. 이 기기에서 처음 시작하는 매장만 해베 소수 2자리 기본 (쓰던 매장·예전 자료·매장 전용판은 정수 그대로) */
+   /* 정식판(배포 --nosplit): '칸 나누기' 버튼만 숨김. 이미 칸이 나뉜 견적은 그대로 계산·표시·복원 */   /* 체험판에서만 적용하는 원단·저장 견적 한도 (LS보다 먼저 정의) */
+const SFAIL=new Set();function sfBar(){const b=document.getElementById("saveFailBar");if(b)b.hidden=!SFAIL.size;try{saveStateDraw()}catch(e){}}   /* 저장 실패가 풀릴 때까지(같은 자료가 다시 저장될 때까지) 화면 위에 계속 알림 */
 const LS={get(k,d){let v=null;try{v=localStorage.getItem("cq_"+k)}catch(e){storeFail();return d}if(!v)return d;
     let x;try{x=JSON.parse(v)}catch(e){x=undefined}
     const sh={oldDrafts:"a",fabrics2:"a",blinds1:"a",saved2:"a",settings2:"o",draft3:"o",fabuse:"o",qseq:"o",draftTabs:"o",jobs:"o",stock:"a",fabUndo:"o",bundles:"a",drules:"a",msgtpl:"a",cktpl:"as",gallery:"o",exp:"a",loans:"a",recentS:"o"}[k]||(k.startsWith("draftT_")?"o":"");
@@ -915,14 +933,16 @@ const LS={get(k,d){let v=null;try{v=localStorage.getItem("cq_"+k)}catch(e){store
     if(x===undefined||((sh==="a"||sh==="as")&&!Array.isArray(x))||(sh==="o"&&(typeof x!=="object"||Array.isArray(x)))){try{localStorage.setItem("cq_bad_"+k,v)}catch(_){}if(!BAD_KEYS.includes(k))BAD_KEYS.push(k);return d}
     return sh==="a"?x.filter(e=>e&&typeof e==="object"&&!Array.isArray(e)):sh==="as"?x.filter(e=>typeof e==="string"):x},   /* 점검표 문구는 글자 목록 (1회차 저장 검수) */
   set(k,v){if(BAD_KEYS.includes(k))return false;if(TRIAL&&!trialOk(k,v))return false;if(RJBLOCK&&k!=="lock"&&k!=="gen")return false;   /* 되살리기 정리가 안 끝났으면 고치기 막음 (13차) */if(k!=="lock"&&k!=="gen"&&(LOCK_ON?!stillOwn():(WL&&!WLHELD)||!lockFree()))return false;   /* 잠금 전에도 다른 창이 쓰는 중이면 안 씀 */   /* 잠금을 잃은 창은 아무것도 못 씀 */
-   try{localStorage.setItem("cq_"+k,JSON.stringify(v));return true}catch(e){storeFail();return false}},del(k){if(RJBLOCK&&!RJREC&&k!=="lock"&&k!=="gen"&&k!=="rjournal")return;if(LOCK_ON&&!stillOwn())return;try{localStorage.removeItem("cq_"+k)}catch(e){}},
+   try{localStorage.setItem("cq_"+k,JSON.stringify(v));if(SFAIL.delete(k))sfBar();return true}catch(e){storeFail();SFAIL.add(k);sfBar();return false}},del(k){if(RJBLOCK&&!RJREC&&k!=="lock"&&k!=="gen"&&k!=="rjournal")return;if(LOCK_ON&&!stillOwn())return;try{localStorage.removeItem("cq_"+k)}catch(e){}},
   raw(k,str){if(RJBLOCK&&!RJREC&&k!=="rjournal")return false;if(LOCK_ON&&!stillOwn())return false;try{localStorage.setItem("cq_"+k,str);return true}catch(e){return false}}};
+/* 처음 시작인지(설정·자료가 하나도 없음)는 첫 실행 때 한 번만 판단해 표시로 남김. 설정을 저장한 적 없는 쓰던 매장과 구별하려는 것 */
+const HBM=(()=>{try{let m=localStorage.getItem("cq_hbnew");if(m==null&&HB_NEW&&localStorage.getItem("cq_settings2")==null&&!["saved2","fabrics2","blinds1","draft3","jobs","lastBackup","oldDrafts"].some(k=>localStorage.getItem("cq_"+k)!=null)){m=String(HB_NEW);localStorage.setItem("cq_hbnew",m)}return m==="1"||m==="2"?+m:0}catch(e){return 0}})();
 const ST0=LS.get("settings2",{})||{},VER0=Number(ST0.ver)||0;
 let S=Object.assign(structuredClone(SAMPLE_SETTINGS),ST0);S.ver=VER0;["types","tiers"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=structuredClone(SAMPLE_SETTINGS[k]);S[k]=S[k].filter(t=>t&&typeof t==="object");if(k==="types"&&!S[k].length)S[k]=structuredClone(SAMPLE_SETTINGS.types)});
 let FAB=LS.get("fabrics2",null)||sampleFabrics();
 if(!(S.ver>=3)){S.saleBase="maProc";S.ver=3}
 if(!(S.ver>=4)){S.vatDefault="incl";S.saleMult=2.2;S.multSep=2;S.ver=4}
-if(!(S.ver>=5)){S.hbDec=0;S.ver=5}
+if(!(S.ver>=5)){S.hbDec=HBM;S.ver=5}
 function migrateObj(o){if(!(o.ver>=3)){o.saleBase="maProc"}if(!(o.ver>=4)){o.vatDefault="incl";o.saleMult=2.2;o.multSep=2}if(!(o.ver>=5)){o.hbDec=0}o.ver=5;return o}
 function migrate(){migrateObj(S)}
 if(VER0<5)LS.set("settings2",S);   /* 사장님: 해베는 반올림 (3.96 → 4) */   /* 사장님 답: 가공비 먼저 더하고 ×1.7 */
@@ -933,7 +953,7 @@ const pad=n=>String(n).padStart(2,"0");
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
 const won=n=>(Math.round(n)||0).toLocaleString("ko-KR")+"원";
 const num=v=>{const n=parseFloat(String(v??"").replace(/[^0-9.\-]/g,""));return isNaN(n)||!isFinite(n)?0:n};
-const badNum=v=>{const t=String(v??"").trim();return t!==""&&(/[^\d,.\s\-]/.test(t)||(t.match(/\d/g)||[]).length>12||/\d\s+\d/.test(t)||(t.match(/-/g)||[]).length>1||(t.match(/\./g)||[]).length>1||/^-?[\d,]*\.\d*,/.test(t)||/,\d{1,2}(\D|$)/.test(t))};
+const badNum=v=>{const t=String(v??"").trim();return t!==""&&(/[^\d,.\s\-]/.test(t)||(t.match(/\d/g)||[]).length>12||/\d\s+\d/.test(t)||(t.match(/-/g)||[]).length>1||(t.match(/\./g)||[]).length>1||/^-?[\d,]*\.\d*,/.test(t)||/,\d{1,2}(\D|$)/.test(t)||/,,|^-?\s*,|,\d{4}/.test(t))};   /* "1,,000" ",500" "1,0000" 처럼 쉼표 자리가 틀린 값은 숫자로 바꾸기 전에 막음 ("1,000"은 그대로) */
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s??"").toLowerCase().replace(/\s+/g,"");
 let BLD=LS.get("blinds1",null)||sampleBlinds();
@@ -1024,7 +1044,7 @@ let C=S;function syncC(){C=Q&&Q.ps?Object.assign({},S,Q.ps):S}
 const psDiff=()=>!!Q.ps&&PS_KEYS.some(k=>JSON.stringify(Q.ps[k])!==JSON.stringify(S[k]));   // 항목 순서와 상관없이 비교
 function unfreeze(){delete Q.ps;delete Q._rvGuess;Q.rv=RULE_VER;syncC();renderWins();render();toast("지금 단가로 다시 계산했어요")}
 /* ============ 앱 버전 · 업데이트 (배포판에서 서비스워커가 window.swReg 를 넣어 줌) ============ */
-const APP_VER="3.4.1";
+const APP_VER="3.4.2";
 const CREDIT="만든이: 전범선 · 문의: 카카오톡 ID sun12341";   /* 배포판에서만 채움 (만든이·문의). 손님 견적서에는 안 나감 */
 function trialOk(k,v){if(!Array.isArray(v))return true;const lim=k==="fabrics2"?TR_FAB:k==="saved2"?TR_Q:0;if(!lim||v.length<=lim)return true;
   let cur=0;try{const o=JSON.parse(localStorage.getItem("cq_"+k)||"[]");cur=Array.isArray(o)?o.length:0}catch(e){}if(v.length<=cur)return true;   /* 줄이거나 그대로면 됨 (예전 맛보기 자료) */
@@ -1052,7 +1072,7 @@ function initFold(){const hc=document.querySelectorAll("#tab-help .card.help")[1
     h.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target===h){e.preventDefault();foldSet(w,!w.classList.contains("closed"),1)}})});
   const b=$("foldAllS");if(b)b.textContent=[...document.querySelectorAll("#tab-set .fold")].every(w=>w.classList.contains("closed"))?"모두 펴기":"모두 접기"}
 function foldOpenFor(el){let w=el&&el.closest(".fold.closed");while(w){foldSet(w,false,1);w=w.parentElement&&w.parentElement.closest(".fold.closed")}}
-const REL_NOTES={"3.2.7": ["새 버전이 나오면 화면 위에 '바뀐 점'과 함께 알려 드려요", "앱을 다시 열거나 다른 앱에서 돌아올 때도 새 버전을 확인해요", "돋보기 아래에 '검색' 글자를 넣었어요"], "3.2.8": ["단가표 파일을 넣으면 예시(샘플) 원단은 저절로 지워져요", "백업 파일을 내려받을 때 '저장됐나요?'를 물어봐요. 사진이 빠진 백업은 백업 완료로 치지 않아요", "견적 복제할 때 단가가 실제로 바뀐 원단만 알려 드려요"], "3.2.9": ["아이폰에서 '이미지로 보내기'가 안 되던 문제를 고쳤어요 (보내기 버튼이 한 번 더 나오면 눌러 주세요)"], "3.2.10": ["아이폰 '이미지로 보내기': 견적서 이미지가 크게 나와요. '카톡으로 보내기'를 누르거나 이미지를 길게 눌러 저장·공유하세요"], "3.2.12": ["이제 견적서에서 설치비가 따로 줄로 나오지 않고 각 창 금액에 포함돼서 보여요 (합계는 같아요). 예전처럼 따로 보이게 하려면 설정 → 계산 기준 → '견적서에 설치비 보이기' → '따로 한 줄로'", "아이폰 점검: 발주서·보고서 이미지, 캘린더 파일, 인쇄를 아이폰에 맞게 고쳤어요", "카톡 안에서 열면 '사파리로 열기' 안내가 나와요"], "3.2.13": ["설정 맨 위나 '문의' 버튼에서 만든 사람에게 바로 문의할 수 있어요 (사진·엑셀 파일도 보낼 수 있어요)"], "3.2.14": ["견적서에 '설치비'라는 이름의 추가 항목을 넣어도 설치비를 합칠 때 사라지지 않게 고쳤어요", "로고·도장만 바꿔도 '백업 이후 바뀐 자료'로 알려 줘요", "블라인드만 등록한 가게도 백업 알림이 나와요"], "3.2.15": ["문의에서 답변을 기다리는 동안 '보통 5분 안에 답변드려요'가 보여요"], "3.2.16": ["백업하는 동안 자료가 바뀌면 사진이 어긋난 백업이 '완전 백업'으로 기록되지 않게 고쳤어요", "켜 둔 로고·도장이 백업에서 빠지면 알려 줘요"], "3.2.17": ["문의에서 파일을 보내기 전에 한 번 더 확인해요 (손님 정보가 든 파일은 보내지 마세요)"], "3.2.18": ["사진이 빠진 백업 파일은 되살리기 전에 미리 알려 줘요", "백업 버튼을 두 번 눌러도 한 번만 만들어요", "문의 답변 안내를 '보통 15분 안에'로 바꿨어요"], "3.2.19": ["백업 글을 붙여넣어 되살릴 때 '사진은 들어 있지 않아요'라고 알려 드려요", "문의 채팅에 '밤·휴일엔 답이 늦을 수 있어요' 안내를 넣었어요"], "3.3.0": ["블라인드 '칸 나누기(분할 창)': 한 창을 여러 칸으로 나눠 칸마다 가로와 줄 위치(좌/우)를 넣을 수 있어요", "관리 → 오늘 화면에서 견적·발주·시공·결제·A/S 대기 건수를 한눈에 볼 수 있어요"], "3.3.1": ["견적 화면이 짧아졌어요: 입력이 끝난 창은 한 줄(위치·크기·금액)로 접히고, 누르면 다시 펼쳐져요"], "3.3.2": ["분할 창 발주서에서 줄 위치를 안 고른 칸은 '줄 위치 미정'으로 표시해요", "접힌 창에 확인할 것이 있으면 '확인 필요'로 보여 주고, 고칠 것이 있으면 자동으로 펼쳐요"], "3.3.3": ["새 버전이 준비되면 ‘지금 업데이트’를 눌러야 견적을 계속 작성할 수 있어요."], "3.3.4": ["체험판에 저장할 수 있는 견적이 5건에서 10건으로 늘었어요. 원단은 20개까지 등록할 수 있어요.", "손님용 견적서·이미지·인쇄물과 카톡 글에서 ‘체험판’ 문구를 뺐어요."], "3.4.0": ["보내기 전에 앱이 한 번 더 살펴봐요: 설치가 빠진 줄, 원가보다 싼 줄, 큰 할인 같은 것이 있으면 합계와 함께 물어봐요 (없으면 바로 보내요)", "위치(거실·안방…)를 버튼으로 바로 넣을 수 있어요. 자주 쓰는 위치가 앞에 나와요", "관리 → 오늘에 '단계 확인'이 생겼어요: 설치일이 지난 건, 잔금이 다 들어온 건을 알려 주고, 누르면 다음 단계로 넘겨요 (저절로 바뀌지 않아요)"], "3.4.1": ["예전 견적을 보낼 때도 '보내기 전 확인'(빠진 것 요약)을 거쳐요", "같은 금액이라도 치수·수량·손님이 바뀌면 보내기 전에 다시 확인해요", "고칠 것이 남은 견적서는 견적서 화면에 '미완성'으로 표시돼요"]};   /* 배포할 때 app/release-notes.json 내용으로 바뀜: {"버전":["바뀐 점",…]} */
+const REL_NOTES={"3.2.7": ["새 버전이 나오면 화면 위에 '바뀐 점'과 함께 알려 드려요", "앱을 다시 열거나 다른 앱에서 돌아올 때도 새 버전을 확인해요", "돋보기 아래에 '검색' 글자를 넣었어요"], "3.2.8": ["단가표 파일을 넣으면 예시(샘플) 원단은 저절로 지워져요", "백업 파일을 내려받을 때 '저장됐나요?'를 물어봐요. 사진이 빠진 백업은 백업 완료로 치지 않아요", "견적 복제할 때 단가가 실제로 바뀐 원단만 알려 드려요"], "3.2.9": ["아이폰에서 '이미지로 보내기'가 안 되던 문제를 고쳤어요 (보내기 버튼이 한 번 더 나오면 눌러 주세요)"], "3.2.10": ["아이폰 '이미지로 보내기': 견적서 이미지가 크게 나와요. '카톡으로 보내기'를 누르거나 이미지를 길게 눌러 저장·공유하세요"], "3.2.12": ["이제 견적서에서 설치비가 따로 줄로 나오지 않고 각 창 금액에 포함돼서 보여요 (합계는 같아요). 예전처럼 따로 보이게 하려면 설정 → 계산 기준 → '견적서에 설치비 보이기' → '따로 한 줄로'", "아이폰 점검: 발주서·보고서 이미지, 캘린더 파일, 인쇄를 아이폰에 맞게 고쳤어요", "카톡 안에서 열면 '사파리로 열기' 안내가 나와요"], "3.2.13": ["설정 맨 위나 '문의' 버튼에서 만든 사람에게 바로 문의할 수 있어요 (사진·엑셀 파일도 보낼 수 있어요)"], "3.2.14": ["견적서에 '설치비'라는 이름의 추가 항목을 넣어도 설치비를 합칠 때 사라지지 않게 고쳤어요", "로고·도장만 바꿔도 '백업 이후 바뀐 자료'로 알려 줘요", "블라인드만 등록한 가게도 백업 알림이 나와요"], "3.2.15": ["문의에서 답변을 기다리는 동안 '보통 5분 안에 답변드려요'가 보여요"], "3.2.16": ["백업하는 동안 자료가 바뀌면 사진이 어긋난 백업이 '완전 백업'으로 기록되지 않게 고쳤어요", "켜 둔 로고·도장이 백업에서 빠지면 알려 줘요"], "3.2.17": ["문의에서 파일을 보내기 전에 한 번 더 확인해요 (손님 정보가 든 파일은 보내지 마세요)"], "3.2.18": ["사진이 빠진 백업 파일은 되살리기 전에 미리 알려 줘요", "백업 버튼을 두 번 눌러도 한 번만 만들어요", "문의 답변 안내를 '보통 15분 안에'로 바꿨어요"], "3.2.19": ["백업 글을 붙여넣어 되살릴 때 '사진은 들어 있지 않아요'라고 알려 드려요", "문의 채팅에 '밤·휴일엔 답이 늦을 수 있어요' 안내를 넣었어요"], "3.3.0": ["블라인드 '칸 나누기(분할 창)': 한 창을 여러 칸으로 나눠 칸마다 가로와 줄 위치(좌/우)를 넣을 수 있어요", "관리 → 오늘 화면에서 견적·발주·시공·결제·A/S 대기 건수를 한눈에 볼 수 있어요"], "3.3.1": ["견적 화면이 짧아졌어요: 입력이 끝난 창은 한 줄(위치·크기·금액)로 접히고, 누르면 다시 펼쳐져요"], "3.3.2": ["분할 창 발주서에서 줄 위치를 안 고른 칸은 '줄 위치 미정'으로 표시해요", "접힌 창에 확인할 것이 있으면 '확인 필요'로 보여 주고, 고칠 것이 있으면 자동으로 펼쳐요"], "3.3.3": ["새 버전이 준비되면 ‘지금 업데이트’를 눌러야 견적을 계속 작성할 수 있어요."], "3.3.4": ["체험판에 저장할 수 있는 견적이 5건에서 10건으로 늘었어요. 원단은 20개까지 등록할 수 있어요.", "손님용 견적서·이미지·인쇄물과 카톡 글에서 ‘체험판’ 문구를 뺐어요."], "3.4.0": ["보내기 전에 앱이 한 번 더 살펴봐요: 설치가 빠진 줄, 원가보다 싼 줄, 큰 할인 같은 것이 있으면 합계와 함께 물어봐요 (없으면 바로 보내요)", "위치(거실·안방…)를 버튼으로 바로 넣을 수 있어요. 자주 쓰는 위치가 앞에 나와요", "관리 → 오늘에 '단계 확인'이 생겼어요: 설치일이 지난 건, 잔금이 다 들어온 건을 알려 주고, 누르면 다음 단계로 넘겨요 (저절로 바뀌지 않아요)"], "3.4.1": ["예전 견적을 보낼 때도 '보내기 전 확인'(빠진 것 요약)을 거쳐요", "같은 금액이라도 치수·수량·손님이 바뀌면 보내기 전에 다시 확인해요", "고칠 것이 남은 견적서는 견적서 화면에 '미완성'으로 표시돼요"], "3.4.2": ["'고치러 가기'를 누르면 고쳐야 하는 입력칸마다 빨간 테두리와 이유가 보이고, 고친 칸부터 표시가 사라져요", "수량을 1.5처럼 넣으면 실제로 몇 개로 계산되는지 수량 칸 아래에 보여요", "값을 넣은 칸을 벗어날 때 고칠 것이 있으면 바로 빨간 테두리로 알려 드려요", "블라인드 칸 나누기의 계산 설명에 칸마다 실제 넓이, 반올림, 최소 해베가 따로 보여요", "진행 관리의 설치 일정에 '설치 날짜', '설치 시간(선택)' 이름이 보이고 두 칸 크기가 같아졌어요", "창 아래 버튼을 정리했어요. 줄 삭제는 '더 보기' 안으로 옮겼고, 지운 뒤에도 되돌리기가 돼요", "설정 저장 버튼이 설정 화면 아래에 항상 보여요. 모든 자료 지우기는 설정 맨 아래 '위험 구역'으로 옮겼어요", "머리줄의 '가가' 버튼으로 글씨를 바로 크게 볼 수 있어요", "발주서에 넣지 못한 줄(치수나 품목이 빠진 줄)이 있으면 발주서 위에 알려 드려요", "발주서에 한 줄도 실리지 않은 견적은 '발주 단계로 표시'를 눌러도 단계가 바뀌지 않아요", "다른 견적을 열 때 저장하지 않은 내용은 '작성 중이던 견적'에 따로 남아요", "계약·발주·서명된 견적을 고쳐 저장하면 먼저 바뀐 내용을 보여 주고, 발주 뒤에 바뀌면 다시 발주하라고 알려 줘요", "블라인드 1개 금액이 마이너스이거나 너무 작아 0원이 되면 알려 주고 막아요", "'1,,000'처럼 쉼표가 잘못 들어간 숫자는 받지 않아요", "설정 저장할 때 범위를 벗어난 값(계약금 150% 등)은 저장하지 않고 어느 칸인지 알려 줘요", "블라인드 단가표를 넣을 때 이상해 보이는 값(최소해베 99 등)을 먼저 보여 줘요", "백업을 되살리기 전에 이 기기에서 사라지거나 바뀌는 것을 먼저 보여 줘요", "저장이 안 됐을 때는 다시 저장될 때까지 화면 위에 계속 알려 줘요", "단계를 건너뛰거나 되돌릴 때, 받을 돈이 남았는데 완료로 바꿀 때 한 번 물어봐요", "발주서: 치수가 빠진 줄과 이미 발주한 견적은 보내기 전에 확인하고, 추가 항목이 들어가지 않는다고 알려 줘요", "확인 창은 '취소'가 먼저 선택돼 있어요 (실수로 지우거나 바꾸지 않게)", "원가·마진 보기 버튼을 손님께 보여 주는 버튼들과 따로 뒀어요", "스타일 추천: 고른 조건과 다른 점, 금액 범위의 뜻, 예시 사진 표시를 더 분명하게 했어요", "저장 버튼 아래에 '저장됨 / 초안으로만 보관 중 / 저장 실패'를 보여 줘요", "합계가 저장된 금액의 2배 이상이면 저장·보내기 전에 한 번 확인해요", "가로를 넣고 키보드의 '다음'을 누르면 세로로 넘어가요", "원단 고를 때 최근에 고른 원단이 먼저 나와요", "창을 복제하면 새 창의 위치 칸으로 바로 가요", "할인 규칙은 적용 전후 금액을 먼저 보여 줘요", "설치 목록·완료 확인서의 전화번호를 010-0000-0000 모양으로 보여 줘요", "더 새 버전 앱에서 만든 백업에 이 앱이 모르는 자료가 있으면 되살리지 않고 업데이트를 안내해요", "실을 줄이 하나도 없는 발주서는 보낼 수 없어요"]};   /* 배포할 때 app/release-notes.json 내용으로 바뀜: {"버전":["바뀐 점",…]} */
 function updNotesHTML(n){return (n||[]).slice(0,4).map(x=>"<li>"+esc(String(x))+"</li>").join("")}
 function showUpdate(){
   const bar=$("updBar"),gate=bar.querySelector("dialog");
@@ -1103,7 +1123,7 @@ function dlg(msg,o={}){return new Promise(res=>{const d=document.createElement("
   document.body.appendChild(d);if(f){f.focus();if(o.text!=null)f.select()}else if(o.focusOk)d.querySelector(".ok").focus()
   const done=v=>{d.remove();res(v)};
   d.querySelector(".ok").onclick=()=>done(o.input||o.area?f.value:true);
-  const n=d.querySelector(".no");if(n)n.onclick=()=>done(o.input||o.area?null:false);
+  const n=d.querySelector(".no");if(n)n.onclick=()=>done(o.input||o.area?null:false);if(n&&!f&&!o.focusOk)n.focus();   /* 지우기·덮어쓰기처럼 되돌리기 어려운 확인은 '취소'에 초점 */
   d.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();done(o.input||o.area?null:false)}})})}
 function toast(m){const t=$("toast"),u=$("undoBar");t.textContent=m;t.style.bottom=u&&u.classList.contains("on")?(innerHeight-u.getBoundingClientRect().top+10)+"px":"";t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2000)}
 async function needXlsx(){try{await loadScript("lib/xlsx.full.min.js")}catch(e){const er=new Error("net");er.net=1;throw er}}
@@ -1157,11 +1177,14 @@ function calcWindow(w){
     if(w.bl){const b=w.bl,fr=!!w.bfr&&num(b.fr)>0||!num(b.gen),m2=fr?num(b.fr):num(b.gen);if(!H||!m2)return r;
       const dec=Math.pow(10,Math.min(2,Math.max(0,Math.round(C.hbDec==null||C.hbDec===""?0:num(C.hbDec))))),Hb=C.hbMinH&&num(b.ht)?Math.max(H,num(b.ht)):H,minHb=num(b.hb)||num(C.hbMin)||0,mul=mult(),st=num(C.priceRound)||1,pw=num(b.perWin);
       const ov=num(w.bprice)?(rv()>=2?fixedPrice(w.bprice):num(w.bprice)):0;let hbS=0,pS=0,cS=0,aS=0,bS=0;const hbs=[];
-      Ws.forEach(W1=>{const a2=Math.round(W1*10)*Math.round(Hb*10),area=Math.round(a2*dec/1e6)/dec,hb=Math.max(area,minHb),unit=Math.round((hb*m2+pw)*mul/st+1e-6)*st;hbs.push(hb);hbS+=hb;pS+=ov||unit;aS+=unit;cS+=Math.round(hb*m2+pw);bS+=vatF()!==1?Math.round((hb*m2+pw)*(num(C.multSep)||2)/st+1e-6)*st:0});
+      const pd=[];Ws.forEach(W1=>{const a2=Math.round(W1*10)*Math.round(Hb*10),area=Math.round(a2*dec/1e6)/dec,hb=Math.max(area,minHb),unit=Math.round((hb*m2+pw)*mul/st+1e-6)*st;hbs.push(hb);pd.push(`${+(a2/1e6).toFixed(3)}${Math.abs(a2/1e6-area)>1e-9?` → 반올림 ${area}`:""}${hb>area?` → 기본 ${hb}`:""}해베`);hbS+=hb;pS+=ov||unit;aS+=unit;cS+=Math.round(hb*m2+pw);bS+=vatF()!==1?Math.round((hb*m2+pw)*(num(C.multSep)||2)/st+1e-6)*st:0});
       hbS=+hbS.toFixed(2);r.hb=hbS;r.m2=m2;r.fr=fr;r.unit=pS;r.autoUnit=Math.round(aS/n);r.autoBase=bS?Math.round(bS/n):0;
       r.lines.push({name:`블라인드 ${b.name}${fr?" 방염":""} ${n}칸 ${hbs.join("+")}해베 × ${won(m2)}${pw?` + 칸당 ${won(pw)}`:""}${ov?" (직접 입력)":""} × ${qty}`,price:pS*qty,cost:cS*qty});
       r.price=pS*qty;r.cost=cS*qty;r.ok=true;
-      r.calc=`${n}칸: ${hbs.map(h=>h+"해베").join(" + ")} = ${hbS}해베${Hb>H?" (기본높이)":""} · ${ov?`칸당 ${won(ov)} × ${n}`:`합 ${won(pS)}`}${qty>1?` × ${qty}개`:""}`;
+      /* 계산 근거(화면 표시만): 칸마다 실제 면적 → 반올림 → 최소(기본) 해베를 따로 보여 줌. 직접 넣은 금액이면 면적으로 계산하지 않았다고 밝힘. 원가·마진은 넣지 않음 */
+      let less="";if(!ov&&dec===1){const a2=Math.round(Ws.reduce((a,x)=>a+x,0)*10)*Math.round(Hb*10),hb1=Math.max(Math.round(a2*dec/1e6)/dec,minHb),one=Math.round((hb1*m2+pw)*mul/st+1e-6)*st;if(one>pS)less=` · 한 창(${hb1}해베)이면 ${won(one)}, 칸마다 따로 반올림해서 ${won(one-pS)} 적어요`}   /* 정수 반올림에서 나눠서 제품 금액이 줄 때만: 차액과 이유 (표시만) */
+      r.calc=ov?`${n}칸: 직접 넣은 금액 칸당 ${won(ov)} × ${n}${qty>1?` × ${qty}개`:""} · 면적(${hbS}해베)으로 계산한 금액이 아니에요`
+        :`${n}칸: ${pd.every(x=>x===pd[0])?`칸마다 ${pd[0]} × ${n}칸`:pd.map((x,j)=>`${j+1}칸 ${x}`).join(" + ")} = ${hbS}해베${Hb>H?` · 세로는 기본높이 ${+(Hb/100).toFixed(3)}m 적용`:""}${hbs.some(h=>h>0&&h===minHb)&&/기본/.test(pd.join())?` · 기본 = 칸마다 최소 ${minHb}해베`:""} · 합 ${won(pS)}${less}${qty>1?` × ${qty}개`:""}`;
       r.spec=`(${wT})*${w.h}${w.u} ${b.cat?b.cat+" ":""}${String(b.name).replace(/\s*\(일반\/방염\)/,"")}${fr?" (방염)":""} ${n}칸 분할${sideT} ${hbS}㎡${qty>1?` × ${qty}개`:""}`;return r}
     if(!num(w.bprice))return r;const bp=rv()>=2?fixedPrice(w.bprice):num(w.bprice);
     r.lines.push({name:`블라인드 ${w.bname||""} ${n}칸 × ${qty}`,price:bp*n*qty,cost:num(w.bcost)*n*qty});r.price=bp*n*qty;r.cost=num(w.bcost)*n*qty;r.ok=true;
@@ -1177,7 +1200,7 @@ function calcWindow(w){
     r.hb=hb;r.area=area;r.m2=m2;r.fr=fr;r.unit=price;r.autoUnit=unit;r.autoBase=vatF()!==1?Math.round((hb*m2+pw)*(num(C.multSep)||2)/st+1e-6)*st:0;
     r.lines.push({name:`블라인드 ${b.name}${fr?" 방염":""} ${hb}해베 × ${won(m2)}${pw?` + 창당 ${won(pw)}`:""}${ov?" (직접 입력)":""} × ${qty}`,price:price*qty,cost:unitCost*qty});
     r.price=price*qty;r.cost=unitCost*qty;r.ok=true;
-    r.calc=`${+(W/100).toFixed(3)}m × ${+(Hb/100).toFixed(3)}m${Hb>H?" (기본높이)":""} = ${+(a2/1e6).toFixed(3)}${Math.abs(a2/1e6-area)>1e-9?` → 반올림 ${area}`:""}해베${hb>area?` → 기본 ${hb}해베`:""} · 1개 ${won(price)}${qty>1?` × ${qty}개`:""}`;
+    r.calc=ov?`직접 넣은 금액 1개 ${won(price)}${qty>1?` × ${qty}개`:""} · 면적(${hb}해베)으로 계산한 금액이 아니에요`:`${+(W/100).toFixed(3)}m × ${+(Hb/100).toFixed(3)}m${Hb>H?" (기본높이)":""} = ${+(a2/1e6).toFixed(3)}${Math.abs(a2/1e6-area)>1e-9?` → 반올림 ${area}`:""}해베${hb>area?` → 기본 ${hb}해베`:""} · 1개 ${won(price)}${qty>1?` × ${qty}개`:""}`;
     r.spec=`${w.w}*${w.h}${w.u} ${b.cat?b.cat+" ":""}${String(b.name).replace(/\s*\(일반\/방염\)/,"")}${fr?" (방염)":""} ${hb}㎡${qty>1?` × ${qty}개`:""}`;return r}
   if(r.blind){                                   // 블라인드: 1개 금액 직접 입력 (단가표에 없는 제품)
     if(!num(w.bprice))return r;
@@ -1216,41 +1239,44 @@ function calcAll(){syncC();
 function validate(R){
   const out=[];
   if(!Q.cust.name.trim())out.push(["warn","받는 분 이름이 비어 있어요."]);
-  Q.wins.forEach((w,i)=>{const n=`${i+1}번 창${w.room?`(${w.room})`:""}`,W=num(w.w),H=num(w.h),mm=w.u!=="cm",toCm=v=>num(v)*(mm?.1:1);
-    if([w.bprice,w.pokOverride].some(v=>/\.\d*[1-9]/.test(String(v??""))))out.push(["err",`${n}: 금액에 소수점이 있어요. 원 단위로 넣어 주세요.`]);
+  Q.wins.forEach((w,i)=>{const n=`${i+1}번 창${w.room?`(${w.room})`:""}`,W=num(w.w),H=num(w.h),mm=w.u!=="cm",toCm=v=>num(v)*(mm?.1:1),T=(k,s,j)=>({i,k,s,j}),dec=v=>/\.\d*[1-9]/.test(String(v??""));   /* T: 이 오류가 어느 입력칸 것인지 (고치러 가기 표시용. 문구에서 찾지 않음) */
+    if([w.bprice,w.pokOverride].some(dec))out.push(["err",`${n}: 금액에 소수점이 있어요. 원 단위로 넣어 주세요.`,[dec(w.bprice)&&T("bprice","소수점 불가"),dec(w.pokOverride)&&T("pokOverride","소수점 불가")].filter(Boolean)]);
+    if(w.type==="B"&&!badNum(w.bprice)){const bp=num(w.bprice);if(bp<0)out.push(["err",`${n}: 1개 금액이 마이너스예요.`,[T("bprice","마이너스 불가")]]);
+      else if(bp>0&&!(rv()>=2?fixedPrice(w.bprice):bp))out.push(["err",`${n}: 1개 금액 ${w.bprice}원이 너무 작아 0원으로 계산돼요.${w.bl?" 지금은 단가표로 계산한 금액이 대신 들어가 있어요.":""} 금액을 확인해 주세요.`,[T("bprice","너무 작아요")]])}   /* 직접 넣은 금액이 마이너스이거나 반올림으로 0원이 되면 막음 (자동 금액으로 몰래 바뀌는 것 포함). 계산식은 그대로 */
     if(!w.room.trim())out.push(["warn",`${n}: 위치(거실, 안방 등)가 비어 있어요.`]);if(w.bl&&typeof w.bl==="object"&&/견적\s*때\s*확인|\d[\d,]*\s*[~～∼〜]\s*\d[\d,]*(?![\d,])(?!\s*(cm|mm|m\b|㎝|㎜))/.test(String(w.bl.memo||"")))out.push(["warn",`${n}: ${w.bl.name||"블라인드"} 단가가 범위이거나 확인이 필요한 제품이에요 (${String(w.bl.memo).slice(0,60)}). 금액을 확인하고 필요하면 1개 금액을 직접 넣어 주세요.`]);   /* 단가표 메모에 범위·확인 표시가 있으면 알림 */
     const SPV=spOf(w);if(SPV&&(w.spr==null?1:w.spr)!==1)out.push(["err",`${n}: 더 새 버전 앱에서 만든 분할 창이에요. 앱을 업데이트한 뒤 열어 주세요.`]);
-    if(SPV){SPV.forEach((p,j)=>{const v=String(p.w??"").trim(),P=num(v),nm=`${n}: ${j+1}칸 가로`;if(!v||!(P>0)||badNum(v))out.push(["err",`${nm}를 ${v&&badNum(v)?"숫자로 ":""}넣어 주세요.`]);
-      else if(mm&&P<500)out.push([P<300?"err":"warn",`${nm} ${P}mm(${P/10}cm)가 맞나요? cm로 적으셨으면 ${P*10}으로 고쳐 주세요.`]);else if(toCm(P)>1500)out.push(["err",`${nm} ${P}${w.u}는 15m가 넘어요. 단위(${w.u})나 자릿수를 확인해 주세요.`]);else if(!mm&&P<50)out.push(["warn",`${nm} ${P}cm, 50cm보다 작아요. mm로 적으신 건 아닌지 확인해 주세요.`])});if(!H)out.push(["err",`${n}: 분할 창은 세로가 있어야 해요.`])}
-    if(!W&&w.type!=="B")out.push(["err",`${n}: 가로를 넣어 주세요.`]);
+    if(SPV){SPV.forEach((p,j)=>{const v=String(p.w??"").trim(),P=num(v),nm=`${n}: ${j+1}칸 가로`;if(!v||!(P>0)||badNum(v))out.push(["err",`${nm}를 ${v&&badNum(v)?"숫자로 ":""}넣어 주세요.`,[T("spw",v&&badNum(v)?"숫자만 입력":"칸 가로 입력 필요",j)]]);
+      else if(mm&&P<500)out.push([P<300?"err":"warn",`${nm} ${P}mm(${P/10}cm)가 맞나요? cm로 적으셨으면 ${P*10}으로 고쳐 주세요.`,[T("spw","너무 작아요",j)]]);else if(toCm(P)>1500)out.push(["err",`${nm} ${P}${w.u}는 15m가 넘어요. 단위(${w.u})나 자릿수를 확인해 주세요.`,[T("spw","15m 초과",j)]]);else if(!mm&&P<50)out.push(["warn",`${nm} ${P}cm, 50cm보다 작아요. mm로 적으신 건 아닌지 확인해 주세요.`])});if(!H)out.push(["err",`${n}: 분할 창은 세로가 있어야 해요.`,[T("h","세로 입력 필요")]])}
+    if(!W&&w.type!=="B")out.push(["err",`${n}: 가로를 넣어 주세요.`,[T("w","가로 입력 필요")]]);
     else if(SPV){}
-    else if(mm&&W>0&&W<500)out.push([W<300?"err":"warn",`${n}: 가로 ${W}mm(${W/10}cm)가 맞나요? cm로 적으셨으면 ${W*10}으로 고쳐 주세요.`]);
-    else if(toCm(W)>1500)out.push(["err",`${n}: 가로 ${W}${w.u}는 15m가 넘어요. 단위(${w.u})나 자릿수를 확인해 주세요.`]);
+    else if(mm&&W>0&&W<500)out.push([W<300?"err":"warn",`${n}: 가로 ${W}mm(${W/10}cm)가 맞나요? cm로 적으셨으면 ${W*10}으로 고쳐 주세요.`,[T("w","너무 작아요")]]);
+    else if(toCm(W)>1500)out.push(["err",`${n}: 가로 ${W}${w.u}는 15m가 넘어요. 단위(${w.u})나 자릿수를 확인해 주세요.`,[T("w","15m 초과")]]);
     else if(!mm&&W>0&&W<50)out.push(["warn",`${n}: 가로 ${W}cm, 50cm보다 작아요. mm로 적으신 건 아닌지 확인해 주세요.`]);
     if(!H&&!(w.type==="B"&&!w.bl))out.push(["warn",`${n}: 세로가 비어 있어요. 세로 추가금 확인에 필요해요.`]);
-    else if(mm&&H>0&&H<500)out.push([H<300?"err":"warn",`${n}: 세로 ${H}mm(${H/10}cm)가 맞나요? cm로 적으셨으면 ${H*10}으로 고쳐 주세요.`]);
-    else if(toCm(H)>600)out.push(["err",`${n}: 세로 ${H}${w.u}는 6m가 넘어요. 단위(${w.u})나 자릿수를 확인해 주세요.`]);
-    if(w.type==="B"){if(w.bl){if(!W||!H)out.push(["err",`${n}: 블라인드는 가로·세로가 모두 있어야 해베를 계산해요.`])}else if(!num(w.bprice))out.push(["err",`${n}: 블라인드 제품을 고르거나 1개 금액을 넣어 주세요.`])}
-    else if(!w.fab)out.push(["err",`${n}: 원단을 골라 주세요.`]);
-    else if(num(w.pokOverride)<0)out.push(["err",`${n}: 1폭 단가가 마이너스예요.`]);
-    else if(!badNum(w.pokOverride)&&num(w.pokOverride)>0&&!fixedPrice(w.pokOverride))out.push(["err",`${n}: 1폭 단가 ${w.pokOverride}가 너무 작아요.`]);
-    else if(!num(w.pokOverride)&&!pokPrice(w.fab).v)out.push(["err",`${n}: 고른 원단의 1폭 가격이 0원이에요. 1폭 단가를 직접 넣어 주세요.`]);
+    else if(mm&&H>0&&H<500)out.push([H<300?"err":"warn",`${n}: 세로 ${H}mm(${H/10}cm)가 맞나요? cm로 적으셨으면 ${H*10}으로 고쳐 주세요.`,[T("h","너무 작아요")]]);
+    else if(toCm(H)>600)out.push(["err",`${n}: 세로 ${H}${w.u}는 6m가 넘어요. 단위(${w.u})나 자릿수를 확인해 주세요.`,[T("h","6m 초과")]]);
+    else if(!mm&&H>0&&H<50)out.push(["warn",`${n}: 세로 ${H}cm, 50cm보다 작아요. 자릿수가 빠졌거나 mm로 적으신 건 아닌지 확인해 주세요.`]);
+    if(w.type==="B"){if(w.bl){if(!W||!H)out.push(["err",`${n}: 블라인드는 가로·세로가 모두 있어야 해베를 계산해요.`,[!W&&!SPV&&T("w","가로 입력 필요"),!H&&T("h","세로 입력 필요")].filter(Boolean)])}else if(!num(w.bprice))out.push(["err",`${n}: 블라인드 제품을 고르거나 1개 금액을 넣어 주세요.`,[T("blq","제품을 고르거나"),T("bprice","1개 금액을 넣어 주세요")]])}
+    else if(!w.fab)out.push(["err",`${n}: 원단을 골라 주세요.`,[T("fabq","원단을 골라 주세요")]]);
+    else if(num(w.pokOverride)<0)out.push(["err",`${n}: 1폭 단가가 마이너스예요.`,[T("pokOverride","마이너스 불가")]]);
+    else if(!badNum(w.pokOverride)&&num(w.pokOverride)>0&&!fixedPrice(w.pokOverride))out.push(["err",`${n}: 1폭 단가 ${w.pokOverride}가 너무 작아요.`,[T("pokOverride","너무 작아요")]]);
+    else if(!num(w.pokOverride)&&!pokPrice(w.fab).v)out.push(["err",`${n}: 고른 원단의 1폭 가격이 0원이에요. 1폭 단가를 직접 넣어 주세요.`,[T("pokOverride","1폭 단가를 넣어 주세요")]]);
 
   });
   Q.extras.forEach((e,i)=>{if(e.name&&!num(e.price)&&!(e.opt===true&&e.on!==true))out.push(["warn",`추가 항목 "${e.name}" 금액이 0원이에요.`])});
-  Q.wins.forEach((w,i)=>{const n=`${i+1}번 창`,q=String(w.qty??"").trim();if(q!==""&&!(num(q)>=1))out.push(["err",`${n}: 수량이 ${q}예요. 1 이상으로 넣어 주세요. (지금은 견적에서 빠져 있어요)`]);else if(q!==""&&num(q)%1)out.push(["warn",`${n}: 수량 ${q}를 ${Math.round(num(q))}개로 계산했어요.`]);
-    if(num(w.w)<0||num(w.h)<0)out.push(["err",`${n}: 치수에 마이너스가 있어요.`])});
-  Q.wins.forEach((w,i)=>{[["w","가로"],["h","세로"],["qty","수량"],["bprice","1개 금액"],["pokOverride","1폭 단가"]].forEach(([k,l])=>{if(badNum(w[k]))out.push(["err",`${i+1}번 창: ${l} "${w[k]}"에 숫자가 아닌 글자가 있어요. 숫자만 넣어 주세요.`])})});
-  Q.extras.forEach((e,i)=>{const n=`추가 항목 "${e.name||i+1}"`;[["qty","수량"],["price","판매가"],["cost","원가"]].forEach(([k,l])=>{if(badNum(e[k]))out.push(["err",`${n}: ${l}에 숫자가 아닌 글자가 있어요.`])});
-    const q=String(e.qty??"").trim();if(q!==""&&!(num(q)>0))out.push(["err",`${n}: 수량이 ${q}예요. (견적에서 빠져 있어요)`]);if(num(e.price)<0)out.push(["warn",`${n}: 판매가가 마이너스예요.`])});
-  if(badNum(Q.dVal))out.push(["err","할인 칸에 숫자가 아닌 글자가 있어요."]);
-  Q.extras.forEach((e,i)=>{if(/\.\d*[1-9]/.test(String(e.price??"")))out.push(["err",`추가 항목 ${i+1}번째: 금액에 소수점이 있어요. 원 단위로 넣어 주세요.`])});
-  if(Q.dType==="pct"&&num(Q.dVal)>100)out.push(["err","할인율이 100%를 넘어요."]);
+  Q.wins.forEach((w,i)=>{const n=`${i+1}번 창`,q=String(w.qty??"").trim();if(q!==""&&!(num(q)>=1))out.push(["err",`${n}: 수량이 ${q}예요. 1 이상으로 넣어 주세요. (지금은 견적에서 빠져 있어요)`,[{i,k:"qty",s:"1 이상"}]]);else if(q!==""&&num(q)%1)out.push(["warn",`${n}: 수량 ${q}를 ${Math.round(num(q))}개로 계산했어요.`]);
+    if(num(w.w)<0||num(w.h)<0)out.push(["err",`${n}: 치수에 마이너스가 있어요.`,[num(w.w)<0&&{i,k:"w",s:"마이너스 불가"},num(w.h)<0&&{i,k:"h",s:"마이너스 불가"}].filter(Boolean)])});
+  Q.wins.forEach((w,i)=>{[["w","가로"],["h","세로"],["qty","수량"],["bprice","1개 금액"],["pokOverride","1폭 단가"]].forEach(([k,l])=>{if(badNum(w[k]))out.push(["err",`${i+1}번 창: ${l} "${w[k]}"에 숫자가 아닌 글자가 있어요. 숫자만 넣어 주세요.`,[{i,k,s:"숫자만 입력"}]])})});
+  Q.extras.forEach((e,i)=>{const n=`추가 항목 "${e.name||i+1}"`;[["qty","수량"],["price","판매가"],["cost","원가"]].forEach(([k,l])=>{if(badNum(e[k]))out.push(["err",`${n}: ${l}에 숫자가 아닌 글자가 있어요.${k==="cost"&&!ownerOpen?" 사장님 화면을 열어 고쳐 주세요.":""}`,[{e:i,k,s:"숫자만 입력"}]])});
+    const q=String(e.qty??"").trim();if(q!==""&&!(num(q)>0))out.push(["err",`${n}: 수량이 ${q}예요. (견적에서 빠져 있어요)`,[{e:i,k:"qty",s:"1 이상"}]]);if(num(e.price)<0)out.push(["warn",`${n}: 판매가가 마이너스예요.`])});
+  const TD=s=>[{g:"dVal",s}];if(badNum(Q.dVal))out.push(["err","할인 칸에 숫자가 아닌 글자가 있어요.",TD("숫자만 입력")]);
+  Q.extras.forEach((e,i)=>{if(/\.\d*[1-9]/.test(String(e.price??"")))out.push(["err",`추가 항목 ${i+1}번째: 금액에 소수점이 있어요. 원 단위로 넣어 주세요.`,[{e:i,k:"price",s:"소수점 불가"}]])});
+  if(Q.dType==="pct"&&num(Q.dVal)>100)out.push(["err","할인율이 100%를 넘어요.",TD("100% 이하")]);
   if(R.grand<=0&&Q.wins.some(w=>w.fab||w.bl||num(w.bprice)))out.push(["err","견적 금액이 0원이에요."]);
   if(![R.grand,R.total,...R.wins.map(r=>r.price)].every(Number.isFinite))out.push(["err","계산 결과가 숫자가 아니에요. 설정(배수·해베 소수점 등)을 확인해 주세요."]);
   Q.wins.forEach((w,i)=>{const r=R.wins[i];if((w.fab||w.bl)&&num(w.w)&&num(w.h)&&!(r.price>0))out.push(["err",`${i+1}번 창: 원단·치수는 있는데 금액이 0원이에요. 단가표나 설정을 확인해 주세요.`])});
-  if(R.disc0<0)out.push(["err","할인에 마이너스 금액이 들어가 있어요. (계산에서는 0으로 봤어요)"]);
-  if(R.disc0>R.sub&&R.sub>0)out.push(["err",`할인(${won(R.disc0)})이 합계(${won(R.sub)})보다 커요. (계산에서는 합계까지만 뺐어요)`]);
+  if(R.disc0<0)out.push(["err","할인에 마이너스 금액이 들어가 있어요. (계산에서는 0으로 봤어요)",TD("마이너스 불가")]);
+  if(R.disc0>R.sub&&R.sub>0)out.push(["err",`할인(${won(R.disc0)})이 합계(${won(R.sub)})보다 커요. (계산에서는 합계까지만 뺐어요)`,TD("합계보다 커요")]);
   if(R.disc>R.sub*.3&&R.sub&&R.disc0<=R.sub)out.push(["warn",`할인이 ${Math.round(R.disc/R.sub*100)}%예요. 맞는지 확인해 주세요.`]);
   if(R.margin<0&&R.total)out.push(["err","원가보다 싸게 견적이 나왔어요. (사장님 화면에서 확인)"]);
   return out;
@@ -1283,8 +1309,8 @@ function renderWins(){
       <select data-k="type" data-old="${w.type}" style="flex:0 0 46%" aria-label="주름 종류">${typeOpts(w)}</select></div>
     ${roomBox(w)}
     <div class="row">
-      <div><label>${spOf(w)?"가로 합계":"가로"} (${w.u})</label><input data-k="w" inputmode="${w.u==="cm"?"decimal":"numeric"}" value="${esc(w.w)}" placeholder="${spOf(w)?"칸 가로를 넣으면 합쳐져요":w.u==="mm"?"3700":"370"}"${spOf(w)?" readonly tabindex=\"-1\" class=\"ro\"":""}></div>
-      <div><label>세로 (${w.u})</label><input data-k="h" inputmode="${w.u==="cm"?"decimal":"numeric"}" value="${esc(w.h)}" placeholder="${w.u==="mm"?"2340":"234"}"></div>
+      <div><label>${spOf(w)?"가로 합계":"가로"} (${w.u})</label><input data-k="w" enterkeyhint="next" inputmode="${w.u==="cm"?"decimal":"numeric"}" value="${esc(w.w)}" placeholder="${spOf(w)?"칸 가로를 넣으면 합쳐져요":w.u==="mm"?"3700":"370"}"${spOf(w)?" readonly tabindex=\"-1\" class=\"ro\"":""}></div>
+      <div><label>세로 (${w.u})</label><input data-k="h" enterkeyhint="done" inputmode="${w.u==="cm"?"decimal":"numeric"}" value="${esc(w.h)}" placeholder="${w.u==="mm"?"2340":"234"}"></div>
       <div style="flex:0 0 72px"><label>수량</label><input data-k="qty" inputmode="numeric" value="${esc(w.qty)}"></div></div>
     ${w.type==="B"?`${spBox(w)}<label>블라인드 제품</label>
     <div class="pick"><input data-k="blq" value="${w.bl?esc((w.bl.cat?w.bl.cat+"  ":"")+w.bl.name):""}" placeholder="제품 이름 검색 (예: 콤비, 우드)" autocomplete="off" aria-label="블라인드 검색"><div class="plist hidden"></div></div>
@@ -1301,11 +1327,10 @@ function renderWins(){
     <div class="tools">
       <label class="chk"><input type="checkbox" data-k="inst" ${w.inst?"checked":""}> 설치</label>
       <span style="flex:1"></span>
-      ${w.inner||w.type==="B"?"":`<button class="sm" data-act="inner">+속지</button>`}${w.type==="B"&&w.bl?`<button class="sm" data-act="blclr">직접 입력</button>`:""}${w.inner?`<span data-linkzone style="display:contents">${linkZone(w)}</span>`:""}
+      ${w.inner||w.type==="B"?"":`<button class="sm" data-act="inner">+속지</button>`}${w.type==="B"&&w.bl?`<button class="sm" data-act="blclr">제품 선택 지우기</button>`:""}${w.inner?`<span data-linkzone style="display:contents">${linkZone(w)}</span>`:""}
       <button class="sm ghost wfold" data-act="wfold">접기</button>
       <button class="sm" data-act="dup">복제</button>
-      <button class="sm" data-act="more" aria-label="더 보기">⋯</button>
-      <button class="sm x" data-act="del">삭제</button></div>
+      <button class="sm" data-act="more">더 보기</button></div>
   </div>`}).join("");
   $("winCount").textContent=`${Q.wins.length}줄`;fillPhotos();{let c=WCLIP;if(!c){try{c=JSON.parse(sessionStorage.cq_wclip||"null")}catch(e){}}const pb=$("pasteWinBtn");if(pb)pb.classList.toggle("hidden",!Array.isArray(c)||!c.length)}
 }
@@ -1335,6 +1360,7 @@ function onWinInput(e){const el=e.target,box=el.closest(".win");if(!box)return;c
   if(k==="inst")w.inst=el.checked;else if(k==="type"){if(el.value==="keep")return;const was=w.type==="B";w.type=el.value==="B"?"B":+el.value;if(w.type!=="B"){const t=S.types[w.type];if(!t){toast("주름 종류 목록이 바뀌었어요. 다시 골라 주세요");renderWins();render();return}w.tm={name:t.name,mult:num(t.mult)}}if(w.type!=="B"){delete w.sp;delete w.spr}if(was!==(w.type==="B")){renderWins();render();return}}else w[k]=el.value;
   render();}
 $("wins").addEventListener("input",onWinInput);$("wins").addEventListener("change",onWinInput);
+$("wins").addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing)return;const k=e.target.dataset.k;if(k==="w"&&!e.target.readOnly){const h=e.target.closest(".win").querySelector('[data-k="h"]');if(h){e.preventDefault();h.focus();try{h.select()}catch(_){}}}else if(k==="h"){e.preventDefault();e.target.blur()}});   /* 가로에서 '다음' 키를 눌렀을 때만 세로로 (자릿수로 강제 이동하지 않음) */
 $("wins").addEventListener("focusin",e=>{if(e.target.dataset.k==="fabq"){e.target.select();showPick(e.target.closest(".win"),"")}if(e.target.dataset.k==="blq"){e.target.select();showBPick(e.target.closest(".win"),"")}});
 $("wins").addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;const i=+b.closest(".win").dataset.i,w=Q.wins[i];
   if(b.dataset.act==="room"&&!w.inner){pushUndo("위치 넣기");w.room=String(b.dataset.v||"").slice(0,20);kidsOf(w.id).forEach(c=>c.room=w.room);renderWins();render();const nx=$("wins").querySelector(`.win[data-i="${i}"] [data-k="w"]`),nx2=nx&&nx.readOnly?$("wins").querySelector(`.win[data-i="${i}"] [data-k="spw"]`):nx;if(nx2)try{nx2.focus()}catch(x){}return}
@@ -1343,14 +1369,15 @@ $("wins").addEventListener("click",async e=>{const b=e.target.closest("[data-act
   if(b.dataset.act==="phadd"){PH_WIN=i;$("phFile").click();return}if(b.dataset.act==="phview"){viewPhoto(i,+b.dataset.ph);return}if(b.dataset.act==="more"){winMore(i);return}
   if(b.dataset.act==="spon"&&!NO_SPLIT&&w.type==="B"&&!w.inner){pushUndo("칸 나누기");const W0=num(w.w),h=W0>0?(w.u==="cm"?Math.round(W0*5)/10:Math.round(W0/2)):0;w.sp=W0>0?[{w:String(h),s:""},{w:String(+(W0-h).toFixed(3)),s:""}]:[{w:"",s:""},{w:"",s:""}];w.spr=SP_RULE;w.w=spSum(w);if(num(w.bprice)){w.bprice="";toast("직접 넣은 금액은 지웠어요. 칸당 금액으로 다시 넣어 주세요")}}
   if(b.dataset.act==="spadd"&&spOf(w)&&w.sp.length<8){pushUndo("칸 더하기");w.sp.push({w:"",s:""});w.w=spSum(w);const J=w.sp.length-1;setTimeout(()=>{const el=document.querySelector(`#wins .win[data-i="${i}"] [data-k=spw][data-j="${J}"]`);if(el)try{el.focus()}catch(x){}},60)}
-  if(b.dataset.act==="spdel"&&spOf(w)&&w.sp.length>2){pushUndo("칸 지우기");w.sp.splice(+b.dataset.j,1);w.w=spSum(w)}
+  if(b.dataset.act==="spdel"&&spOf(w)&&w.sp.length>2){pushUndo("칸 지우기");w.sp.splice(+b.dataset.j,1);w.w=spSum(w);fixShift(w.id,+b.dataset.j)}
   if(b.dataset.act==="spoff"&&!NO_SPLIT&&spOf(w)){pushUndo("분할 풀기");w.w=spSum(w);delete w.sp;delete w.spr;if(num(w.bprice)){w.bprice="";toast("직접 넣은 칸당 금액은 지웠어요. 1개 금액으로 다시 넣어 주세요")}}
-  if(b.dataset.act==="blclr"){w.bl=null;w.bprice="";w.bfr=false}
+  if(b.dataset.act==="blclr"){if(!await dlg(`고른 제품(${w.bl&&w.bl.name||"블라인드"})을 지울까요?${num(w.bprice)?`\n직접 넣은 ${spOf(w)?"1칸":"1개"} 금액 ${won(num(w.bprice))}도 같이 지워져요.`:""}\n지운 뒤에는 제품 이름과 금액을 직접 넣을 수 있어요.`,{ok:"지우기"}))return;pushUndo("제품 선택 지우기");w.bl=null;w.bprice="";w.bfr=false}
   if(b.dataset.act==="relink"&&w.inner){const pa=Q.wins.find(x=>x.id===w.pid);if(pa){w.w=pa.w;w.h=pa.h;w.qty=pa.qty;w.u=pa.u}w.link=true}
   if(b.dataset.act==="del"){const ks=w.inner?[]:kidsOf(w.id);
     if((w.w||w.h||w.fab||w.bl||w.bprice||ks.length)&&!await dlg(`${i+1}번 줄${w.room?` (${w.room})`:""}을 삭제할까요?${ks.length?`\n딸린 속지 ${ks.length}줄도 같이 지워요.`:""}`,{ok:"삭제"}))return;
     pushUndo(`${i+1}번 줄 삭제`);Q.wins=Q.wins.filter(c=>c!==w&&!ks.includes(c));if(!Q.wins.length)Q.wins=[blankWin()]}
-  if(b.dataset.act==="dup"){if(w.inner){const c=structuredClone(w);c.id=newId();Q.wins.splice(i+1,0,blankWin(c))}
+  if(b.dataset.act==="dup"){const n0=Q.wins.length;setTimeout(()=>{try{if(Q.wins.length<=n0)return;const at=w.inner?i+1:(kidsOf(w.id).length?Q.wins.indexOf(kidsOf(w.id)[kidsOf(w.id).length-1]):i)+1,el=document.querySelectorAll("#wins .win")[at];if(!el)return;if(el.classList.contains("col")){const sm=el.querySelector(".wsum");if(sm)sm.click()}const el2=document.querySelectorAll("#wins .win")[at],r=el2&&el2.querySelector('[data-k="room"]');if(r){r.focus();try{r.select()}catch(_){}r.scrollIntoView({block:"center"})}toast("복제했어요. 위치(방 이름)를 고쳐 주세요")}catch(e){}},0);   /* 복제 직후: 새 창의 위치 칸으로. 원본·속지 연결은 그대로 */
+    if(w.inner){const c=structuredClone(w);c.id=newId();Q.wins.splice(i+1,0,blankWin(c))}
     else{const ks=kidsOf(w.id),nw=structuredClone(w);nw.id=newId();const grp=[blankWin(nw),...ks.map(c=>{const x=structuredClone(c);x.id=newId();x.pid=nw.id;return blankWin(x)})];
       const end=ks.length?Q.wins.indexOf(ks[ks.length-1]):i;Q.wins.splice(end+1,0,...grp)}}
   if(b.dataset.act==="inner"){const it=innerTm(w),t=it.type;const ks=kidsOf(w.id),j=(ks.length?Q.wins.indexOf(ks[ks.length-1]):i)+1;
@@ -1364,18 +1391,20 @@ function fabMatch(q){const toks=String(q).toLowerCase().split(/\s+/).filter(Bool
   let list=FAB.map((f,k)=>({f,k}));
   if(toks.length){const whole=norm(q),sc=f=>{const c=norm(f.code),n=norm(f.name);return c===whole?0:c.startsWith(whole)?1:c.includes(whole)?2:(c+n).includes(whole)?3:4};
     list=list.filter(({f})=>{const h=norm((f.book||"")+" "+f.code+" "+f.name+" "+(f.memo||""));return toks.every(t=>h.includes(t))}).map(x=>({...x,s:sc(x.f)})).sort((a,b)=>a.s-b.s)}
-  else list.sort((a,b)=>(USE[b.f.code]||0)-(USE[a.f.code]||0));
+  else{const rc=fabRecent(),ri=f=>{const i=rc.findIndex(r=>r.c===f.code&&r.n===txt(f.name));return i<0?99:i};list.sort((a,b)=>ri(a.f)-ri(b.f)||(USE[b.f.code]||0)-(USE[a.f.code]||0))}   /* 검색어가 없을 때: 최근에 고른 원단 먼저 (지워졌거나 같은 코드로 바뀐 원단은 코드+이름이 달라서 빠짐), 그다음 많이 쓴 순 */
   return list;}
+const fabRecent=()=>{const o=LS.get("fabRec",null);return o&&Array.isArray(o.r)?o.r.filter(x=>x&&typeof x.c==="string"&&typeof x.n==="string").slice(0,8):[]};
+function fabRecAdd(f){try{const r=fabRecent().filter(x=>!(x.c===f.code&&x.n===txt(f.name)));r.unshift({c:String(f.code??""),n:txt(f.name)});LS.set("fabRec",{r:r.slice(0,8)})}catch(e){}}
 function hl(s,q){s=esc(s);const t=String(q).trim();if(!t)return s;const i=s.toLowerCase().indexOf(esc(t).toLowerCase());return i<0?s:s.slice(0,i)+"<mark>"+s.slice(i,i+esc(t).length)+"</mark>"+s.slice(i+esc(t).length)}
 function showPick(box,q){syncC();const list=box.querySelector(".plist"),hits=fabMatch(q),top=hits.slice(0,50);
-  list.innerHTML=(q?"":`<div class="mini" style="cursor:default">${Object.keys(USE).length?"자주 쓴 원단":"원단"} · 입력해서 찾기</div>`)+
+  list.innerHTML=(q?"":`<div class="mini" style="cursor:default">${fabRecent().length?"최근 고른 원단 먼저":Object.keys(USE).length?"자주 쓴 원단":"원단"} · 입력해서 찾기</div>`)+
     top.map(({f,k})=>`<div data-c="${k}"><span>${f.book?`<span class="mini">${esc(f.book)}</span> `:""}<b>${hl(f.code,q)}</b> ${hl(f.name,q)}</span><span class="pr">${(()=>{const pp=pokPrice(f);return pp.v?`1폭 ${won(pp.v)}`:"가격 없음"})()}</span></div>`).join("")+
     (hits.length>50?`<div class="mini" style="cursor:default">외 ${hits.length-50}개 · 더 입력해서 좁혀 보세요</div>`:"")+
     (!hits.length?`<div class="mini" style="cursor:default">찾는 원단이 없어요. '원단' 화면에서 추가하세요.</div>`:"");
   list.classList.remove("hidden");
   list.querySelectorAll("[data-c]").forEach(d=>{const pickIt=async ev=>{ev.preventDefault();const f=FAB[+d.dataset.c],i=+box.dataset.i,o=Q.wins[i].fab;list.classList.add("hidden");
     if(o&&o.code===f.code&&(o.book||"")===(f.book||"")&&FAB_P.some(c=>num(o[c])!==num(f[c]))&&!await dlg("이 견적에 들어 있는 같은 원단과 지금 단가표 가격이 달라요.\n새 가격으로 바꿀까요?",{ok:"새 가격으로",no:"그대로 두기"})){renderWins();render();return}
-    Q.wins[i].fab=fabSnap(f);USE[f.code]=(USE[f.code]||0)+1;LS.set("fabuse",USE);
+    Q.wins[i].fab=fabSnap(f);USE[f.code]=(USE[f.code]||0)+1;LS.set("fabuse",USE);fabRecAdd(f);
     list.classList.add("hidden");renderWins();render();};d.addEventListener("mousedown",pickIt);tapOnly(d,pickIt)});}
 function bldMatch(q){const toks=String(q).toLowerCase().split(/\s+/).filter(Boolean).map(norm);let list=BLD.map((b,k)=>({b,k}));
   if(toks.length)list=list.filter(({b})=>{const h=norm((b.cat||"")+" "+b.name+" "+(b.memo||"")+(num(b.fr)?" 방염":""));return toks.every(t=>h.includes(t))});const wq=norm(q);if(wq)list.sort((x,y)=>(norm(x.b.name)===wq?0:norm(x.b.name).startsWith(wq)?1:2)-(norm(y.b.name)===wq?0:norm(y.b.name).startsWith(wq)?1:2));return list}
@@ -1401,11 +1430,11 @@ function renderExtras(){$("exHint").classList.toggle("hidden",Q.extras.length>0)
    <div class="own"><label>원가 (1개)</label><input data-x="cost" inputmode="numeric" value="${esc(e.cost)}"></div></div>
    <div class="tools"><label class="chk"><input type="checkbox" data-xo="opt" ${e.opt?"checked":""}> 손님이 고르는 선택 항목</label>${e.opt?`<label class="chk"><input type="checkbox" data-xo="on" ${e.on?"checked":""}> 견적에 넣기</label>`:""}</div></div>`).join("")}
 $("extras").addEventListener("input",e=>{const b=e.target.closest("[data-e]");if(!b||!e.target.dataset.x)return;Q.extras[+b.dataset.e][e.target.dataset.x]=e.target.value;render()});
-$("extras").addEventListener("click",e=>{if(e.target.matches("[data-xdel]")){pushUndo("추가 항목 삭제");Q.extras.splice(+e.target.closest("[data-e]").dataset.e,1);renderExtras();render()}});
+$("extras").addEventListener("click",e=>{if(e.target.matches("[data-xdel]")){pushUndo("추가 항목 삭제");{const d=+e.target.closest("[data-e]").dataset.e;Q.extras.splice(d,1);fixShiftX(d)}renderExtras();render()}});
 $("extras").addEventListener("change",e=>{const k=e.target.dataset.xo,b=e.target.closest("[data-e]");if(!k||!b)return;const x=Q.extras[+b.dataset.e];if(k==="opt"){x.opt=e.target.checked;if(x.opt&&x.on==null)x.on=false;if(!x.opt)delete x.on}else x.on=e.target.checked;renderExtras();render()});
 
 var RTM=0;function schedRender(){clearTimeout(RTM);RTM=setTimeout(render,250)}
-function render(){clearTimeout(RTM);if(JSON.stringify(S.types)!==typesSig&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#wins"))){renderWins()}   /* 주름 종류 목록이 바뀌면 창 목록도 새로 그림 (번호가 밀리지 않게) */
+function render(){clearTimeout(RTM);setTimeout(saveStateDraw,0);if(JSON.stringify(S.types)!==typesSig&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#wins"))){renderWins()}   /* 주름 종류 목록이 바뀌면 창 목록도 새로 그림 (번호가 밀리지 않게) */
   {const dv=$("dVal");if(dv)dv.inputMode=Q.dType==="pct"?"decimal":"numeric"}
 
   document.body.classList.toggle("owner",ownerOpen);const R=calcAll();
@@ -1417,7 +1446,9 @@ function render(){clearTimeout(RTM);if(JSON.stringify(S.types)!==typesSig&&!(doc
     if(Q.rvAsk&&w.type==="B"&&num(w.bprice)&&r.ok){box.querySelector('[data-out="calc"]').textContent="직접 넣은 금액: 아래 노란 상자에서 견적서를 고르면 표시돼요";box.querySelector('[data-out="price"]').textContent="고른 뒤 표시"}   /* 규칙에 따라 달라지는 금액은 고르기 전에 보여 주지 않음 */
     const po=box.querySelector('[data-k="pokOverride"]');if(po)po.placeholder=r.autoBase?`자동 ${won(r.autoBase)}`:r.autoUnit?`자동 ${won(r.autoUnit)}`:"자동";
     const bp=w.bl&&box.querySelector('[data-k="bprice"]');if(bp)bp.placeholder=r.n?"자동 (칸마다 계산)":r.autoBase?`자동 ${won(r.autoBase)}`:r.autoUnit?`자동 ${won(r.autoUnit)}`:"자동";
-    const mm=w.u!=="cm";[["w",num(w.w)],["h",num(w.h)]].forEach(([k,v])=>box.querySelector(`[data-k="${k}"]`).classList.toggle("bad",mm&&v>0&&v<500));});
+    const mm=w.u!=="cm";[["w",num(w.w)],["h",num(w.h)]].forEach(([k,v])=>box.querySelector(`[data-k="${k}"]`).classList.toggle("bad",mm&&v>0&&v<500));
+    {const qe=box.querySelector('[data-k="qty"]'),q=String(w.qty??"").trim(),on=q!==""&&!badNum(q)&&num(q)>=1&&num(q)%1!==0;let nt=box.querySelector(".qtyNote");   /* 수량이 1.5처럼 소수면 실제로 계산에 쓰는 개수를 칸 바로 아래에 보여 줌 (계산은 그대로) */
+     if(on&&qe){if(!nt){nt=document.createElement("div");nt.className="qtyNote";qe.closest(".row").insertAdjacentElement("afterend",nt)}nt.textContent=`수량 ${q} → ${Math.round(num(q))}개로 계산돼요`}else if(nt)nt.remove()}});
   $("totals").innerHTML=(Q.rvAsk||Q.rvPicked?(()=>{const d=ruleDiff(),side=(r,t,g,ix)=>{const on=!Q.rvAsk&&Q.rv===r,lines=d.out.map(o=>`${esc(o[0])} ${o[ix]==null?"(줄 없음)":won(o[ix])}`).join("<br>");
         return`<button class="sm rvbtn${on?" p":""}" onclick="pickRv(${r})">${on?"✓ ":""}<b>${t}</b><br>${lines}${lines?"<br>":""}합계 ${won(g)}</button>`};
       return`<div class="psnote warnbox" id="rvBox"><b>${Q.rvAsk?"견적서를 골라 주세요":"고른 견적서"}</b><br>예전 버전에서 만든 견적이라, 직접 넣은 금액(추가 항목·블라인드 1개 금액)에 부가세 10%를 붙였는지 기록이 없어요. 손님께 보낸 카톡이나 견적서에서 아래 줄의 금액을 찾아, 똑같이 적힌 쪽을 눌러 주세요.<div class="btns">${side(1,"직접 입력한 금액 그대로",d.a.g,1)}${side(RULE_VER,"직접 입력한 금액에 10% 더함",d.b.g,2)}</div>${!d.out.length&&d.a.g===d.b.g?"(지금 부가세 방식에서는 두 쪽 금액이 같아요. 아무 쪽이나 눌러도 돼요) ":""}${Q.rvAsk?"고르기 전에는 저장·보내기·견적서 보기가 막혀 있어요.":Q.id?"맞으면 '저장'을 눌러 확정해 주세요. 그 전에는 저장함의 원래 견적이 그대로예요.":""}</div>`})():"")+(Q.legacy!=null&&Q.legacy!==R.grand?`<div class="psnote warnbox">저장함에는 ${won(Q.legacy)}으로 저장돼 있는데, 지금 계산은 ${won(R.grand)}이에요. 고친 내용이 있거나 예전 버전에서 저장한 견적이에요. 손님께 보낸 금액을 확인하고, 지금 금액이 맞으면 '저장'을 눌러 확정하세요. (누르기 전에는 저장함의 원래 견적이 그대로예요)</div>`:"")+(psDiff()?`<div class="psnote">저장할 때 설정(단가·가게 정보)으로 보여 주고 있어요. 지금 설정과 달라요. <button class="sm" onclick="unfreeze()">지금 단가로 다시 계산</button></div>`:"")+`
@@ -1428,7 +1459,7 @@ function render(){clearTimeout(RTM);if(JSON.stringify(S.types)!==typesSig&&!(doc
    <div class="tot big"><span>고객 견적가</span><span>${won(R.grand)}</span></div>${vatLine(R)?`<div class="mini" style="text-align:right">${vatLine(R)}</div>`:""}`;
   if(Q.rvAsk){const bx=$("rvBox");if(bx){$("totals").innerHTML="";$("totals").appendChild(bx)}}   /* 규칙을 고르기 전에는 합계를 보여 주지 않음 */
   $("sumbarTotal").textContent=Q.rvAsk?"규칙 선택 필요":won(R.grand);
-  const v=validate(R),ck=$("checks");
+  const v=validate(R),ck=$("checks");paintFix(v);
   {const mk={};v.forEach(x=>{const m=/^(\d+)번 창/.exec(x[1]);if(m){const k=+m[1]-1;if(x[0]==="err")mk[k]="err";else if(!mk[k])mk[k]="warn"}});document.querySelectorAll("#wins .win").forEach(box=>{const i=+box.dataset.i,w=Q.wins[i],st=mk[i]||"";if(st==="err"&&w&&COLL.has(w.id)){COLL.delete(w.id);box.classList.remove("col")}   /* 고칠 것이 있는 창은 접지 않음 */
     const c=box.querySelector(".wsC");if(c){c.textContent=st==="warn"?"확인 필요":"펼치기";c.classList.toggle("wsW",st==="warn")}})}
   ck.classList.toggle("hidden",!v.length||!R.grand&&!Q.wins.some(w=>num(w.w)||num(w.h)||w.fab||w.bl));
@@ -1517,12 +1548,32 @@ function quoteText(){const R=calcAll(),rows=dispRows(R);
   let t=`[${C.shopName}] 견적서${Q.no?` (${Q.no})`:""}\n받는 분: ${Q.cust.name||"-"} ${Q.cust.suffix||"님"}\n현장: ${Q.cust.addr||"-"}\n견적일: ${Q.cust.date}\n\n`;
   rows.forEach((r,k)=>t+=`${k+1}. ${r[0]}  ${won(r[2])}\n${r[1]?`   ${r[1]}\n`:""}`);
   t+=(R.total!==R.grand?`\n합계: ${won(R.total)}`:"")+(R.vat?`\n부가세: ${won(R.vat)}`:"")+`\n총 견적 금액: ${won(R.grand)}${vatLine(R)?`\n${vatLine(R)}`:""}\n유효일자: ${addDays(Q.cust.date,C.validDays)}\n\n${C.note}`+(C.account?`\n* 계좌: ${C.account}`:"")+`\n문의: ${C.shopPhone}`;return t}
-function goFix(errs){go("quote");const e=errs.find(x=>/^\d+번 창/.test(x[1]))||errs[0],m=e&&/^(\d+)번 창/.exec(e[1]);   /* 문제 있는 창·칸으로 바로 이동 */
-  const box=m&&document.querySelectorAll("#wins .win")[+m[1]-1];if(!box){$("checks").scrollIntoView({behavior:"smooth",block:"center"});return}
+/* 고치러 가기: 고쳐야 하는 입력칸마다 빨간 테두리 + 짧은 이유. 고친 칸만 표시가 지워지고, 다른 견적을 열면 모두 지움 (금액·저장·보내기 규칙은 그대로) */
+const FIXSET=new Set(),TOUCH=new Set();let FIX_DID=null;   /* TOUCH: 이 견적에서 직접 값을 넣어 본 칸 (칸을 벗어날 때 그 칸의 필수 오류만 표시) */
+const fixKey=t=>{if(t.g)return"g|"+t.g;if(t.e!=null)return`x|${t.e}|${t.k}`;const w=Q.wins[t.i];return w?`${w.id}|${t.k}|${t.j??""}`:""},fixEl=t=>{if(t.g)return $(t.g);if(t.e!=null){const r=document.querySelector(`#extras [data-e="${t.e}"]`);return r?r.querySelector(`[data-x="${t.k}"]`):null}const box=document.querySelectorAll("#wins .win")[t.i];return box?box.querySelector(t.k==="spw"?`[data-k=spw][data-j="${t.j}"]`:`[data-k="${t.k}"]`):null};   /* 표시 대상: 창 입력칸(창 고유번호) · 추가 항목(줄 번호) · 할인 칸 */
+function paintFix(v){if(FIX_DID!==Q.did){FIXSET.clear();TOUCH.clear();FIX_DID=Q.did}const W=$("tab-quote");W.querySelectorAll(".fixMsg").forEach(x=>x.remove());W.querySelectorAll(".fixL").forEach(x=>x.classList.remove("fixL"));W.querySelectorAll("[data-ph]").forEach(x=>{x.placeholder=x.dataset.ph;delete x.dataset.ph});W.querySelectorAll(".fixE").forEach(x=>{x.classList.remove("fixE");x.removeAttribute("aria-invalid")});if(!FIXSET.size)return;
+  const live=new Set();v.forEach(x=>{if(x[0]==="err"&&x[2])x[2].forEach(t=>{const key=fixKey(t);if(!FIXSET.has(key))return;live.add(key);const el=fixEl(t);if(!el)return;if(el.classList.contains("fixE")){if(FIX_NOW.has(t.s)&&el._fm&&!FIX_NOW.has(el._fm.textContent))el._fm.textContent=t.s;return}   /* 한 칸에 오류가 둘이면 '지금 확정된' 이유(글자·마이너스 등)를 먼저 보여 줌 */
+    if(!el.offsetParent&&$("tab-quote").offsetParent){const host=el.closest("[data-e],.win");if(host&&!host.querySelector(".fixHid")){const m=document.createElement("div");m.className="fixMsg fixHid";m.textContent="사장님 화면에서만 보이는 칸에 고칠 것이 있어요. 사장님 화면을 열어 고쳐 주세요";host.appendChild(m)}return}   /* 숨겨진 칸(원가): 값은 보여 주지 않고 어디서 고치는지만 안내 */
+    el.classList.add("fixE");el.setAttribute("aria-invalid","true");const m=document.createElement("div");m.className="fixMsg";m.textContent=t.s;el._fm=m;const lb=(el.closest(".pick")||el).previousElementSibling;   /* 이유는 칸 바로 위 이름 줄에 겹쳐 보여 줌: 줄이 늘지 않아 아래 칸들이 밀리지 않고, 아래로 열리는 목록에도 가려지지 않음 */
+    if(lb&&lb.tagName==="LABEL"){lb.classList.add("fixL");lb.appendChild(m)}else if(t.k==="spw"&&!String(el.value).trim()){el.dataset.ph=el.placeholder;el.placeholder="⚠ "+t.s;m.remove()}else(el.closest(".spRow")||el).insertAdjacentElement("afterend",m)})});
+  [...FIXSET].forEach(k=>{if(!live.has(k))FIXSET.delete(k)})}
+function fixShift(id,d){[FIXSET,TOUCH].forEach(S0=>[...S0].forEach(k=>{const a=k.split("|");if(a[0]!==String(id)||a[1]!=="spw")return;S0.delete(k);if(+a[2]>d)S0.add(`${id}|spw|${+a[2]-1}`);else if(+a[2]<d)S0.add(k)}))}   /* 분할 칸을 지우면 뒤 칸 번호가 당겨지므로 표시도 같이 당김. 지운 칸의 표시는 버림 */
+function fixShiftX(d){[FIXSET,TOUCH].forEach(S0=>[...S0].forEach(k=>{const a=k.split("|");if(a[0]!=="x")return;S0.delete(k);if(+a[1]>d)S0.add(`x|${+a[1]-1}|${a[2]}`);else if(+a[1]<d)S0.add(k)}))}   /* 추가 항목 줄을 지우면 뒷줄 표시를 같이 당김 */
+/* 값을 넣어 본 칸을 벗어나면 그 칸의 필수 오류만 표시 (빈 새 양식·손대지 않은 칸은 그대로, 초점은 건드리지 않음). 고치면 render 의 paintFix 가 바로 지움 */
+const fixElKey=el=>{if(!el||!el.dataset)return"";if(el.id==="dVal")return"g|dVal";const x=el.closest("#extras [data-e]");if(x)return el.dataset.x?`x|${x.dataset.e}|${el.dataset.x}`:"";const b=el.closest("#wins .win"),w=b&&Q.wins[+b.dataset.i];return w&&el.dataset.k?`${w.id}|${el.dataset.k}|${el.dataset.j??""}`:""};
+const FIX_NOW=new Set(["숫자만 입력","마이너스 불가","소수점 불가","15m 초과","6m 초과","100% 이하","합계보다 커요"]);   /* 더 입력해도 고쳐지지 않는 오류: 입력하는 중에 바로 표시. 나머지(빈칸·너무 작은 값 등)는 칸을 벗어날 때 */
+$("tab-quote").addEventListener("input",e=>{const k=fixElKey(e.target),did=Q.did;if(!k)return;if(FIX_DID!==Q.did){FIXSET.clear();TOUCH.clear();FIX_DID=Q.did}TOUCH.add(k);
+  setTimeout(()=>{if(Q.did!==did||FIXSET.has(k))return;const v=validate(calcAll());if(v.some(x=>x[0]==="err"&&(x[2]||[]).some(t=>FIX_NOW.has(t.s)&&fixKey(t)===k))){FIXSET.add(k);paintFix(v)}},0)},true);
+$("tab-quote").addEventListener("focusout",e=>{const k=fixElKey(e.target),did=Q.did;if(!k||!TOUCH.has(k))return;setTimeout(()=>{if(Q.did!==did||FIX_DID!==did||FIXSET.has(k)||!TOUCH.has(k))return;const v=validate(calcAll());if(v.some(x=>x[0]==="err"&&(x[2]||[]).some(t=>fixKey(t)===k))){FIXSET.add(k);paintFix(v)}},0)});
+function fixMark(all){FIXSET.clear();FIX_DID=Q.did;all.forEach(x=>(x[2]||[]).forEach(t=>{if(fixEl(t))FIXSET.add(fixKey(t))}))}
+function goFix(errs){go("quote");const all=validate(calcAll()).filter(x=>x[0]==="err");fixMark(all);
+  Q.wins.forEach((w,i)=>{if(all.some(x=>(x[2]||[]).some(t=>t.i===i))&&COLL.has(w.id)){COLL.delete(w.id);const b=document.querySelectorAll("#wins .win")[i];if(b)b.classList.remove("col")}});paintFix(all);
+  const el=[...document.querySelectorAll("#tab-quote .fixE")].find(x=>x.offsetParent);if(el){const box=el.closest(".win")||el;box.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{try{el.focus({preventScroll:true});el.scrollIntoView({block:"center"})}catch(x){}},350);return}
+  {const hm=document.querySelector("#tab-quote .fixHid");if(hm){hm.scrollIntoView({behavior:"smooth",block:"center"});return}}
+  const e=(all.length?all:errs).find(x=>/^\d+번 창/.test(x[1])),m=e&&/^(\d+)번 창/.exec(e[1]),box=m&&document.querySelectorAll("#wins .win")[+m[1]-1];   /* 입력칸을 짚을 수 없는 오류: 엉뚱한 칸을 표시하지 않고 그 창(없으면 확인 목록)만 보여 줌 */
+  if(!box){$("checks").scrollIntoView({behavior:"smooth",block:"center"});return}
   {const wi=Q.wins[+m[1]-1];if(wi&&COLL.has(wi.id)){COLL.delete(wi.id);box.classList.remove("col")}}
-  const pm=/(\d+)칸 가로/.exec(e[1]),pe=pm&&box.querySelector(`[data-k=spw][data-j="${+pm[1]-1}"]`);if(pe){box.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{try{pe.focus()}catch(x){}},300);return}
-  const k=/가로/.test(e[1])?"w":/세로/.test(e[1])?"h":/수량/.test(e[1])?"qty":/1폭/.test(e[1])?"pokOverride":/원단/.test(e[1])?"fabq":/블라인드|금액/.test(e[1])?"bprice":"w";
-  const el=box.querySelector(`[data-k=${k}]`)||box.querySelector("input");box.scrollIntoView({behavior:"smooth",block:"center"});box.classList.add("flash");setTimeout(()=>box.classList.remove("flash"),1600);if(el)setTimeout(()=>el.focus({preventScroll:true}),350)}
+  box.scrollIntoView({behavior:"smooth",block:"center"});box.classList.add("flash");setTimeout(()=>box.classList.remove("flash"),1600)}
 function askRv(){dlg("예전 버전에서 만든 견적이라 계산 규칙을 먼저 골라야 해요.\n합계 아래 노란 상자에서 손님께 보낸 견적서와 똑같은 쪽을 눌러 주세요.",{only:true,ok:"고르러 가기"}).then(()=>{go("quote");const b=$("rvBox");if(b)b.scrollIntoView({behavior:"smooth",block:"center"})})}
 /* 보내기 전 자동 검산: 틀린 건 아니지만 한 번 볼 만한 것만 모아서 보여 줌 (없으면 묻지 않음, 같은 내용은 한 번만 물음) */
 const SEND_OK=new Set();
@@ -1542,7 +1593,7 @@ async function checkBeforeSend0(){if(Q.rvAsk){askRv();return false}const errs=va
     const go1=await dlg(`보내기 전에 한 번 확인해 주세요 (${N.length}가지)\n\n${N.map(x=>"• "+x[1]).join("\n")}\n\n합계 ${won(R.grand)}`,{ok:"이대로 보내기",no:"고치러 가기"});
     if(go1){SEND_OK.add(sig);return true}goFix(N);return false}
   await dlg("고쳐야 보낼 수 있어요:\n\n"+errs.map(x=>"• "+x[1]).join("\n"),{only:true,ok:"고치러 가기"});goFix(errs);return false}
-async function shareText(){if(!await checkBeforeSend())return;autoSave();const t=quoteText();
+async function shareText(){if(!await checkBeforeSend())return;if(!await lockGate())return;autoSave();const t=quoteText();
   if(navigator.share&&!inFrame){try{await navigator.share({text:t});return}catch(e){if(e.name==="AbortError")return}}
   try{await navigator.clipboard.writeText(t);toast("복사했어요. 카톡 대화방에 붙여넣으세요")}catch(e){dlg("아래 글을 복사해서 카톡에 붙여넣으세요",{text:t,only:true})}}
 /* 아이폰: 이미지·파일을 오래 만들고 나면 '보내기' 창이 안 열림(누른 지 오래돼서 Safari가 막음, 23차 실기기). 먼저 바로 열어 보고, 막히면 '보내기' 버튼을 한 번 더 누르게 함 */
@@ -1557,7 +1608,7 @@ async function iosImgDlg(blob,file,msg){const url=URL.createObjectURL(blob);cons
   const bt=document.getElementById("shTap");if(bt)bt.onclick=()=>{navigator.share({files:[file]}).then(()=>{const k=document.querySelector("#dlg .ok");if(k)k.click()}).catch(e=>{if(e&&e.name==="AbortError")return;toast("보내기 창을 열지 못했어요. 이미지를 길게 눌러 저장해 주세요")})};
   await p;URL.revokeObjectURL(url)}
 async function shareFile(file,msg,html){if(inFrame||!navigator.canShare||!navigator.canShare({files:[file]}))return"none";try{await navigator.share({files:[file]});return"shared"}catch(e){if(e&&e.name==="AbortError")return"cancel";return shareTap(file,msg||"준비됐어요. 아래 '보내기'를 눌러 주세요.",html)}}
-async function shareImage(){if(!await checkBeforeSend())return;autoSave();toast("이미지 만드는 중…");
+async function shareImage(){if(!await checkBeforeSend())return;if(!await lockGate())return;autoSave();toast("이미지 만드는 중…");
   try{await loadScript("lib/html2canvas.min.js")}catch(e){dlg("견적서를 이미지로 만들려면 인터넷 연결이 필요해요. (이미지 만드는 도구를 인터넷에서 받아와요)\n인터넷이 없을 땐 '카톡 글로 보내기'나 화면 캡처를 써 주세요.",{only:true});return}
   if($("tab-sheet").classList.contains("hidden"))go("sheet");renderSheet();const el=$("sheet"),ow=el.style.width;el.style.width="720px";el.classList.remove("narrow");let c;try{c=await html2canvas(el,{scale:imgScale(el),backgroundColor:"#ffffff",windowWidth:800})}finally{el.style.width=ow;fitSheet()}   // 폰에서도 넓은 견적서 모양으로 이미지 만들기
   const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob||blob.size<100){dlg("견적서 이미지를 만들지 못했어요. '견적서' 화면에서 다시 눌러 주세요.\n안 되면 '카톡 글로 보내기'를 써 주세요.",{only:true});return}   // 빈 이미지가 손님에게 가지 않게
@@ -1569,7 +1620,7 @@ async function shareImage(){if(!await checkBeforeSend())return;autoSave();toast(
   if(!inFrame&&!IOS){const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();toast("이미지를 저장했어요");return}
   await dlg("이미지를 길게 누르거나(폰) 오른쪽 클릭(PC)해서 저장하세요.",{html:`<img class="shot" src="${url}" alt="견적서 이미지">`,only:true});URL.revokeObjectURL(url)}
 async function doPrint(){if(!await checkBeforeSend())return;if(inFrame){dlg("이 미리보기 화면에서는 인쇄가 막혀 있어요.\n가게 폰·컴퓨터에서 직접 열면 이 버튼으로 PDF 저장·인쇄가 돼요.\n지금은 '이미지로 보내기'를 써 주세요.",{only:true});return}
-  renderSheet();autoSave();window.print()}
+  if(!await lockGate())return;renderSheet();autoSave();window.print()}
 
 /* ============ 저장함 ============ */
 function freshSaved(){let raw=null;try{raw=localStorage.getItem("cq_saved2")}catch(e){return SAVED}if(raw==null)return[];const cur=LS.get("saved2",null);return Array.isArray(cur)?cur.filter(q=>q&&typeof q==="object").map(q=>fixQuote(q)):SAVED}   // 다른 창에서 저장한 견적을 덮어쓰지 않게 저장 직전에 다시 읽음
@@ -1594,9 +1645,19 @@ if(Q.id&&(Q.base||Q.sv||Q.savedAt)){const f=freshSaved().find(s=>s.id===Q.id),mi
   if(i>=0){const pv=SAVED[i],rv0=Array.isArray(pv.revs)?pv.revs:[];if(pv.grand!==rec.grand||JSON.stringify(pv.snap||null)!==JSON.stringify(rec.snap)){rec.revs=rv0.concat({n:(rv0.length?num(rv0[rv0.length-1].n)||rv0.length:0)+1,at:txt(pv.savedAt),grand:num(pv.grand),d:qDiff(pv,rec).replace(/^\s*달라진 곳[^\n]*\n/,"").trim().slice(0,600)}).slice(-20)}else if(rv0.length)rec.revs=rv0}   /* 금액이 바뀐 저장마다 이전 판(v1, v2…)을 요약으로 남김 */
   Q.revs=rec.revs;if(i>=0)SAVED[i]=rec;else SAVED.unshift(rec);const ok=LS.set("saved2",SAVED);
   if(!ok){SAVED=prevS;for(const[k,v]of Object.entries(flags)){if(v===undefined)delete Q[k];else Q[k]=v}render();toast("저장하지 못했어요. 설정 → 백업으로 자료를 먼저 보관해 주세요");return false}render();if(quiet!==true)toast("저장했어요 · "+Q.no);return true}
+/* 지금 화면의 견적에 저장 안 한 내용이 있는지: 빈 견적이 아니고, 저장본과 내용(창·추가 항목·손님·조건)이 하나라도 다르면 true */
+const workSig=q=>JSON.stringify([q.wins,q.extras,q.cust,q.dType,tx(q.dVal),q.vat,String(q.round??"1"),q.instFree===true]);
+/* 저장 상태 한 줄: 저장됨 / 초안으로만 보관(아직 저장 안 함·바뀐 내용 있음) / 저장 실패. 실패했을 때는 '저장됨'으로 보이지 않게 */
+function saveStateDraw(){const el=document.getElementById("saveState");if(!el)return;let t="",c="";try{if(SFAIL.has("saved2")||SFAIL.has("draft3")){t=SFAIL.has("saved2")?"⚠ 저장 실패: 저장함에 들어가지 않았어요":"⚠ 저장 실패: 작성 중인 내용이 이 기기에 보관되지 않고 있어요";c="bad"}else if(emptyQ(Q))t="";else if(Q.id&&recOf(Q.id)&&!workDirty()){t="저장됨";c="ok"}else t=Q.id&&recOf(Q.id)?"저장 뒤 바뀐 내용이 있어요 · 지금은 초안으로만 보관 중 (저장을 눌러야 저장함에 들어가요)":"아직 저장 안 함 · 초안으로만 보관 중"}catch(e){}el.textContent=t;el.className="mini"+(c?" "+c:"")}
+function workDirty(){if(emptyQ(Q))return false;const rec=Q.id&&recOf(Q.id);if(!rec)return true;try{return workSig(Q)!==workSig(fixQuote(structuredClone(rec)))}catch(e){return true}}
+/* 다른 견적을 열기 전에 호출. 저장 안 한 내용이 있으면 '작성 중이던 견적' 목록(oldDrafts)에 옮겨 적고 true. 옮겨 적지 못하면(저장 공간·다른 창 사용 중) false → 전환 중단 */
+function stashWork(){if(!workDirty())return true;const cur=LS.get("oldDrafts",[]).filter(o=>o&&o.q&&typeof o.q==="object"&&!Array.isArray(o.q)),sig=workSig(Q);
+  if(cur.some(o=>{try{return o.q.id===Q.id&&workSig(o.q)===sig}catch(e){return false}})){OLD=cur;return true}   /* 같은 내용이 이미 목록에 있으면 또 넣지 않음 */
+  const n=cur.concat({q:structuredClone(Q),t:Date.now()});if(!LS.set("oldDrafts",n)){dlg("작성 중인 견적에 저장하지 않은 내용이 있는데, 안전하게 옮겨 둘 수 없었어요. 그래서 다른 견적을 열지 않았어요.\n\n지금 견적을 먼저 '저장'하거나, 다른 창·탭에 이 앱이 열려 있으면 닫고 다시 해 주세요.",{only:true});return false}
+  OLD=n;setTimeout(()=>toast("작성 중이던 견적은 관리 → 저장 견적 맨 위 '작성 중이던 견적'에 옮겨 뒀어요"),350);return true}
 async function newQuote(){if(!await dlg("지금 견적을 비우고 새로 시작할까요?\n저장하지 않은 내용은 사라져요. (바로 뒤 '되돌리기'로 살릴 수 있어요)",{ok:"새로 시작"}))return;pushUndo("새 견적 시작");SEND_OK.clear();Q=blankQuote();ownerOpen=false;$("ownerBtn").textContent="원가·마진 보기";bindCust();renderWins();renderExtras();render();window.scrollTo(0,0)}
-function oldHTML(){if(!OLD.length)return"";return`<div class="psnote warnbox" style="margin-bottom:10px"><b>업데이트 전에 작성 중이던 견적 ${OLD.length}개</b><br><span class="mini">아직 저장하지 않은 견적이에요. 열면 지금 작성 중인 견적은 이 목록으로 옮겨져서 사라지지 않아요.</span>${OLD.map((o,i)=>{const q=o.q,c=q.cust&&typeof q.cust==="object"?q.cust:{},ws=Array.isArray(q.wins)?q.wins.filter(w=>w&&typeof w==="object"):[],w0=ws.find(w=>tx(w.w));
-  return`<div class="win" style="margin-top:8px"><b>${esc(tx(c.name)||"(이름 없음)")}</b> <span class="mini">${esc(tx(c.phone))} ${w0?esc((tx(w0.room)||"창")+" "+tx(w0.w)+"×"+tx(w0.h)):""}${ws.length>1?` 외 ${ws.length-1}줄`:""}</span><div class="btns" style="margin-top:6px"><button class="sm p" data-oldopen="${i}">열기</button><button class="sm x" data-olddel="${i}">지우기</button></div></div>`}).join("")}</div>`}
+function oldHTML(){if(!OLD.length)return"";return`<div class="psnote warnbox" style="margin-bottom:10px"><b>작성 중이던 견적 ${OLD.length}개</b><br><span class="mini">저장하지 않은 채 다른 견적을 열었거나, 업데이트 전에 쓰던 견적이에요. 열면 지금 작성 중인 견적은 이 목록으로 옮겨져서 사라지지 않아요.</span>${OLD.map((o,i)=>{const q=o.q,c=q.cust&&typeof q.cust==="object"?q.cust:{},ws=Array.isArray(q.wins)?q.wins.filter(w=>w&&typeof w==="object"):[],w0=ws.find(w=>tx(w.w));
+  return`<div class="win" style="margin-top:8px"><b>${esc(tx(c.name)||"(이름 없음)")}</b> <span class="mini">${esc(fmtPhone(tx(c.phone)))} ${w0?esc((tx(w0.room)||"창")+" "+tx(w0.w)+"×"+tx(w0.h)):""}${ws.length>1?` 외 ${ws.length-1}줄`:""}</span><div class="btns" style="margin-top:6px"><button class="sm p" data-oldopen="${i}">열기</button><button class="sm x" data-olddel="${i}">지우기</button></div></div>`}).join("")}</div>`}
 function renderSaved(){const q=norm($("savedSearch").value);$("savedCount").textContent=SAVED.length+"건";renderFilters();renderKpi();$("followBox").innerHTML=followHTML();
   const list=SAVED.map((s,i)=>({s,i})).filter(({s})=>(!q||norm(s.cust.name+s.cust.addr+s.no+s.cust.phone).includes(q))&&savedFilter(s));
   const key=q+"|"+MF;if(key!==SKEY){SKEY=key;SHOWN=60}const more=list.length-SHOWN;   /* 한 번에 60건씩만 그림 (수백 건이어도 빠르게) */
@@ -1614,8 +1675,9 @@ $("savedList").addEventListener("click",async e=>{const b=e.target.closest("butt
     let nq;try{nq=fixQuote(structuredClone(o.q))}catch(err){dlg("이 견적을 열지 못했어요.",{only:true});return}
     const n=OLD.filter(x=>x!==o);if(!emptyQ(Q))n.push({q:structuredClone(Q),t:Date.now()});if(!LS.set("oldDrafts",n))return;OLD=n;   /* 지금 견적은 목록으로 (사라지지 않게) */
     Q=nq;Q.did=newDid();resolveDraft();saveDraft();ownerOpen=false;bindCust();renderWins();renderExtras();go("quote");render();toast("열었어요");return}
+  if((b.dataset.open||b.dataset.copy)&&!stashWork())return;   /* 저장 안 한 작성 중 견적은 먼저 '작성 중이던 견적' 목록으로 옮김. 못 옮기면 열지 않음 */
   if(b.dataset.open){Q=fixQuote(structuredClone(SAVED[+b.dataset.open]));Q.did=newDid();Q.base=verOf(SAVED[+b.dataset.open]);protectOpened();after()}   // 저장 금액과 지금 계산이 다르면 원본을 덮어쓰지 않음
-  if(b.dataset.copy){Q=fixQuote(structuredClone(SAVED[+b.dataset.copy]));Q.id=null;Q.no="";delete Q.ps;delete Q.legacy;delete Q.ambig;delete Q.snap;delete Q.grand;delete Q._rvGuess;delete Q.ruleNote;delete Q.savedAt;delete Q.sv;delete Q.base;delete Q.rvAsk;delete Q.rvPicked;Q.did=newDid();Q.rv=RULE_VER;Q.txm=2;Q.cust.date=today();let up=[],miss=0,ren=[];const pp=f=>{try{const r=pokPrice(f);return r&&typeof r==="object"?num(r.v):num(r)}catch(e){return 0}};Q.wins.forEach(w=>{if(!w.fab||typeof w.fab!=="object")return;const f=FAB.find(x=>sameFab(x,w.fab));if(!f){miss++;return}if(String(f.name||"").trim()!==String(w.fab.name||"").trim()){ren.push(`${w.fab.name||w.fab.code} → 지금 단가표: ${f.name||""}`);return}   /* 같은 번호인데 이름이 다르면 다른 원단일 수 있어서 바꾸지 않음 */
+  if(b.dataset.copy){Q=fixQuote(structuredClone(SAVED[+b.dataset.copy]));Q.id=null;Q.no="";delete Q.ps;delete Q.legacy;delete Q.ambig;delete Q.snap;delete Q.grand;delete Q._rvGuess;delete Q.ruleNote;delete Q.savedAt;delete Q.sv;delete Q.base;delete Q.rvAsk;delete Q.rvPicked;delete Q.reo;Q.did=newDid();Q.rv=RULE_VER;Q.txm=2;Q.cust.date=today();let up=[],miss=0,ren=[];const pp=f=>{try{const r=pokPrice(f);return r&&typeof r==="object"?num(r.v):num(r)}catch(e){return 0}};Q.wins.forEach(w=>{if(!w.fab||typeof w.fab!=="object")return;const f=FAB.find(x=>sameFab(x,w.fab));if(!f){miss++;return}if(String(f.name||"").trim()!==String(w.fab.name||"").trim()){ren.push(`${w.fab.name||w.fab.code} → 지금 단가표: ${f.name||""}`);return}   /* 같은 번호인데 이름이 다르면 다른 원단일 수 있어서 바꾸지 않음 */
       const a=pp(w.fab),c=pp(f);if(a!==c)up.push(`${f.name||f.code}: 1폭 ${won(a)} → ${won(c)}`);w.fab=structuredClone(f)});after();
     if(up.length||miss||ren.length)dlg(`복사본으로 새 견적을 시작해요.\n\n${up.length?`단가가 바뀐 원단 ${up.length}줄 (지금 단가표 가격으로 바꿨어요)\n· ${up.slice(0,5).join("\n· ")}\n`:""}${ren.length?`\n번호는 같은데 이름이 바뀐 원단 ${ren.length}줄은 예전 원단 그대로 두었어요. 맞는 원단을 다시 골라 주세요.\n· ${ren.slice(0,5).join("\n· ")}\n`:""}${miss?`\n원단 ${miss}줄은 지금 단가표에 없어서 예전 가격 그대로예요. 금액을 꼭 확인해 주세요.`:""}\n\n원래 저장한 견적은 그대로예요.`,{only:true});else toast("복사본으로 새 견적을 시작해요 (단가 바뀐 원단 없음)")}
   if(b.dataset.del){const t=SAVED[+b.dataset.del];if(!t)return;const id=t.id;   // 확인창 전에 대상 id를 잡아 둠 (다른 창에서 목록이 바뀌어도 이 견적만 지움)
@@ -1820,13 +1882,16 @@ function parseBld(rows){rows=rows.map(r=>r.map(c=>String(c??"").trim())).filter(
   let hi=-1,m=null;for(let i=0;i<Math.min(5,rows.length)&&!m;i++){m=bldHead(rows[i]);if(m)hi=i}
   const head=!!m,M=head?m:{cat:0,name:1,gen:2,fr:3,hb:4,ht:5,pw:6,memo:7},g=(r,k)=>M[k]>=0?(r[M[k]]??""):"";
   return(head?rows.slice(hi+1):rows).map(r=>({cat:g(r,"cat"),name:g(r,"name"),gen:num(g(r,"gen")),fr:num(g(r,"fr")),hb:num(g(r,"hb"))||"",ht:num(g(r,"ht"))||"",perWin:num(g(r,"pw"))||"",memo:g(r,"memo")})).filter(b=>b.name&&(b.gen||b.fr))}
+function bldWarn(b){const o=[];if(num(b.gen)<0||num(b.fr)<0||num(b.hb)<0||num(b.ht)<0||num(b.perWin)<0)o.push("마이너스 값");[["일반",b.gen],["방염",b.fr]].forEach(([l,v])=>{v=num(v);if(v>0&&v<1000)o.push(`${l} ${won(v)} (너무 작음)`);else if(v>1000000)o.push(`${l} ${won(v)} (너무 큼)`)});if(num(b.hb)>20)o.push(`최소해베 ${b.hb} (20 초과)`);if(num(b.ht)>0&&(num(b.ht)<50||num(b.ht)>600))o.push(`기본높이 ${b.ht}cm (50~600 밖)`);if(num(b.gen)>0&&num(b.fr)>0&&num(b.fr)<num(b.gen))o.push("방염이 일반보다 쌈");return o}   /* 단가표 넣기 전 확인만: 값은 바꾸지 않고, 가격 정책도 안 건드림 */
 function previewBld(text){showBld(parseBld(toRows(text)))}
 function showBld(items){BPEND=items;const el=$("bldPrev");
   if(!items.length){el.innerHTML=`<p class="mini" style="color:var(--red)">읽을 수 있는 줄이 없어요.</p>`;return}
   el.innerHTML=`<p class="mini"><b>${items.length}개</b> 읽었어요. 처음 5개:</p><div class="scroll"><table><tr><th>종류</th><th>이름</th><th class="n">일반</th><th class="n">방염</th><th class="n">최소</th></tr>${items.slice(0,5).map(b=>`<tr><td>${esc(b.cat)}</td><td>${esc(b.name)}</td><td class="n">${b.gen?won(b.gen):"-"}</td><td class="n">${b.fr?won(b.fr):"-"}</td><td class="n">${b.hb||"-"}</td></tr>`).join("")}</table></div>
+   ${(()=>{const w=items.map(b=>[b,bldWarn(b)]).filter(x=>x[1].length);return w.length?`<div class="psnote warnbox" id="bldWarn" style="margin-top:8px"><b>확인이 필요한 줄 ${w.length}개</b><div class="mini">값이 이상해 보여요. 맞으면 그대로 넣어도 되고, 아니면 파일을 고친 뒤 다시 넣어 주세요.</div>${w.slice(0,8).map(([b,o])=>`<div class="mini">· ${esc(b.name)}: ${esc(o.join(", "))}</div>`).join("")}${w.length>8?`<div class="mini">· 그 밖에 ${w.length-8}줄</div>`:""}</div>`:""})()}
    <div class="btns"><button class="p" id="bldAdd">목록에 더하기</button><button class="x" id="bldRep">전체를 이걸로 바꾸기</button></div>`;
   $("bldAdd").onclick=()=>doBld(false);$("bldRep").onclick=()=>doBld(true)}
-async function doBld(replace){if(replace&&!await dlg(`블라인드 단가표 ${BLD.length}개를 지우고 ${BPEND.length}개로 바꿀까요?`,{ok:"바꾸기"}))return;
+async function doBld(replace){const nW=BPEND.filter(b=>bldWarn(b).length).length;if(nW&&!await dlg(`확인이 필요한 줄이 ${nW}개 있어요. 이 값 그대로 단가표에 넣을까요?\n넣으면 견적 금액이 이 값으로 계산돼요.`,{ok:"그대로 넣기",no:"취소",focusNo:true}))return;
+  if(replace&&!await dlg(`블라인드 단가표 ${BLD.length}개를 지우고 ${BPEND.length}개로 바꿀까요?`,{ok:"바꾸기"}))return;
   if(replace)BLD=BPEND.slice();else BPEND.forEach(x=>{const i=BLD.findIndex(b=>b.cat===x.cat&&b.name===x.name);if(i>=0)BLD[i]=x;else BLD.push(x)});
   if(!LS.set("blinds1",BLD))return;$("bldPrev").innerHTML="";$("bldIn").value="";$("bldFile").value="";renderBlinds();toast(`${BPEND.length}개 넣었어요`);BPEND=[]}
 $("bldSearch").addEventListener("input",renderBlinds);
@@ -1848,7 +1913,10 @@ function renderTiers0(){const T=(S.tiers||[]).slice().sort((a,b)=>num(a.from)-nu
     `<br>예: 세로 2650mm(265cm), 4폭 → 4 × ${won(tierAdd(tierFor(265)))} = ${won(4*tierAdd(tierFor(265)))} 추가`}
 function addTier(){const T=S.tiers||(S.tiers=[]);T.push({from:(T.length?num(T[T.length-1].from)+20:260),add:0,cost:0});renderTiers()}
 function renderSettings(){C=S;FORCE_VAT="incl";try{renderSettings0()}finally{FORCE_VAT=null}}
-function renderSettings0(){showLastBk();renderSec();$("verNow").textContent=APP_VER;document.querySelectorAll("[data-s]").forEach(el=>el.value=S[el.dataset.s]??"");renderTiers();
+/* 디자인 고르기: 대표 3개를 먼저, 나머지는 펼치기. 고른 값은 숨은 칸(data-s="skin")에 담아 '설정 저장'을 눌러야 적용 (기존과 같음) */
+function skinSync(){const h=document.querySelector('[data-s="skin"]'),bx=$("skinPick");if(!h||!bx)return;let on=null;bx.querySelectorAll(".skinB").forEach(b=>{const o=b.dataset.skin===h.value;b.setAttribute("aria-pressed",o?"true":"false");if(o)on=b});const d=$("skinMore");if(on&&d&&d.contains(on))d.open=true}
+$("skinPick").addEventListener("click",e=>{const b=e.target.closest(".skinB");if(!b)return;document.querySelector('[data-s="skin"]').value=b.dataset.skin;skinSync()});
+function renderSettings0(){showLastBk();renderSec();$("verNow").textContent=APP_VER;document.querySelectorAll("[data-s]").forEach(el=>el.value=S[el.dataset.s]??"");skinSync();renderTiers();
   const ex={maCost:18743};$("costExplain").innerHTML=`예: 마가 ${won(ex.maCost)}인 원단 → 손님 1폭 <b>${won(pokPrice(ex).v)}</b>, 1폭 원가 ${won(pokCost(ex))} (원단+가공비)<br>레일 원가는 창 가로로 따로: 가로 370cm → ${Math.ceil(370/(num(S.jaCm)||30))}자 × ${won(S.railPerJa)} = ${won(Math.ceil(370/(num(S.jaCm)||30))*num(S.railPerJa))}<br>폭당 공급가 단가표: 85,000 → (85,000 + 수공비 ${won(S.procPerPok??9000)}) × 배수 = 손님 1폭 <b>${won(pokPrice({pokSup:85000}).v)}</b><br>단가표에 '1폭 판매가'를 적은 원단은 부가세 별도 금액으로 보고, 포함 견적이면 1.1배(1,000원 반올림)해요. 예: 7만 → 77,000원<br><span class="mini">위 예시는 지금 설정, 부가세 포함 견적 기준이에요.</span>`;
   {const b={cat:"예시",name:"콤비",gen:16500,hb:2,ht:150},r=calcWindow(blankWin({type:"B",w:S.sizeUnit==="mm"?1500:150,h:S.sizeUnit==="mm"?2000:200,bl:b})),r2=calcWindow(blankWin({type:"B",w:S.sizeUnit==="mm"?800:80,h:S.sizeUnit==="mm"?1200:120,bl:b}));
    $("blindExplain").innerHTML=`예: 가로 1.5m × 세로 2m = 3해베, ㎡원가 ${won(b.gen)} → 원가 ${won(r.cost)}, 손님 1개 <b>${won(r.price)}</b> (× ${mult()}, 부가세 포함 견적 기준)<br>작은 창 가로 0.8m × 세로 1.2m → ${r2.calc.split(" · ")[0]}`}
@@ -1863,7 +1931,13 @@ $("typeList").addEventListener("input",e=>{const r=e.target.closest("[data-t]");
 $("typeList").addEventListener("change",()=>persistS());
 $("typeList").addEventListener("click",e=>{if(e.target.matches("[data-tdel]")&&S.types.length>1){S.types.splice(+e.target.closest("[data-t]").dataset.t,1);renderSettings();persistS()}});
 function addType(){S.types.push({name:"새 종류",mult:2});renderSettings()}
-function saveSettings(){EXOK=false;STOWN=false;try{closeSrch()}catch(e){}   /* 비밀번호가 바뀔 수 있으니 가림을 다시 */document.querySelectorAll("[data-s]").forEach(el=>{const k=el.dataset.s;S[k]=TEXT_KEYS.includes(k)?el.value:num(el.value)});
+function saveSettings(){EXOK=false;STOWN=false;try{closeSrch()}catch(e){}   /* 비밀번호가 바뀔 수 있으니 가림을 다시 */const bad=[];document.querySelectorAll("#tab-set .setBad").forEach(el=>el.classList.remove("setBad"));
+  document.querySelectorAll("[data-s]").forEach(el=>{const k=el.dataset.s;if(TEXT_KEYS.includes(k))return;const t=String(el.value??"").trim();if(t===String(S[k]??"").trim()||(t!==""&&!badNum(t)&&num(t)===num(S[k])&&String(S[k]??"")!==""))return;   /* 바꾼 칸만 검사: 예전부터 있던 값 때문에 다른 저장이 막히지 않게 */
+    const n=num(t),rg=RANGES[k],lab=((el.closest("div")||el).querySelector("label")||{}).firstChild,nm=(lab&&lab.textContent||k).trim().replace(/\s*\($/,"");let why="";
+    if(badNum(t))why="숫자가 아닌 글자나 잘못된 쉼표가 있어요";else if(n<0)why="마이너스는 넣을 수 없어요";else if(POS_KEYS.includes(k)&&!(n>0))why="0보다 커야 해요";else if(rg&&t!==""&&(n<rg[0]||n>rg[1]))why=`${rg[0].toLocaleString()} ~ ${rg[1].toLocaleString()} 사이여야 해요`;else if(rg&&rg[2]&&t!==""&&n!==Math.round(n))why="소수점 없이 넣어 주세요";
+    if(why)bad.push([el,`${nm}: "${t}" → ${why}`])});
+  if(bad.length){bad.forEach(([el])=>el.classList.add("setBad"));const f=bad[0][0],c=f.closest(".fold");try{if(c&&c.classList.contains("closed"))foldSet(c,false,1)}catch(e){}dlg(`설정을 저장하지 않았어요. 예전 값 그대로예요.\n\n${bad.slice(0,5).map(x=>"· "+x[1]).join("\n")}${bad.length>5?`\n· 그 밖에 ${bad.length-5}곳`:""}\n\n빨간 칸을 고친 뒤 다시 저장해 주세요.`,{only:true}).then(()=>{try{f.scrollIntoView({block:"center"});f.focus()}catch(e){}});return false}   /* 복원과 같은 범위 검사 (RANGES). 하나라도 틀리면 아무것도 저장하지 않음 */
+  document.querySelectorAll("[data-s]").forEach(el=>{const k=el.dataset.s;S[k]=TEXT_KEYS.includes(k)?el.value:num(el.value)});
   if(LS.set("settings2",S))toast("설정을 저장했어요");applyLook();vatLabels();$("hdrShop").textContent=S.shopName;renderWins();render()}
 /* 백업 파일: 아이폰은 공유 → '파일에 저장'(iCloud Drive), 맥·PC는 다운로드 폴더 */
 const hasSp=q=>!!(q&&Array.isArray(q.wins)&&q.wins.some(w=>w&&Array.isArray(w.sp)&&w.sp.length>=2));   /* 분할 창이 든 백업은 v5: 예전 앱(분할을 모름)이 잘못된 금액으로 되살리지 않게 */
@@ -1932,10 +2006,29 @@ async function backupFile0(){if(inFrame){if(num(S.bkEnc)&&!await dlg("이 미리
   if(await dlg(`백업 파일(${name})이 ${where}에 저장됐나요?\n\n내려받기를 취소했거나 막혔으면 저장되지 않았어요.`,{ok:"네, 저장됐어요",no:"아니요"})){markBackup(BK);toast(part?"사진이 빠진 백업을 저장했어요":"백업했어요");return true}
   toast("백업이 아직 안 됐어요. '지금 백업하기'를 다시 눌러 주세요");return}
 async function backup(asked){if(num(S.bkEnc)&&asked!==1&&!await dlg("백업 글 복사는 암호 없이 그대로 복사돼요. (암호는 백업 파일에만 걸려요)\n계속할까요?",{ok:"암호 없이 복사"}))return;let t=bkData();try{const o=JSON.parse(t);o.textOnly=1;t=JSON.stringify(o)}catch(e){}   /* 글 백업에는 사진이 없다는 표시를 내용에도 남김 (27차) */navigator.clipboard.writeText(t).then(()=>toast("백업 글을 복사했어요. 사진·서명은 빠져 있어서, 폰 바꿀 때는 '지금 백업하기'(파일)를 쓰세요"),()=>dlg("아래 글을 복사해 보관하세요 (사진·서명은 빠져요)",{text:t,only:true}))}
+/* 백업에는 있는데 되살린 뒤에는 남지 않는 칸 찾기 (이 앱이 모르는 칸 = 되살리면 사라짐). 목록을 따로 두지 않고, 실제 되살리기 결과(n)와 견줘서 찾음 */
+function lostKeys(d,n){const out=new Set(),isO=x=>x&&typeof x==="object"&&!Array.isArray(x),nz=v=>v!=null&&v!==""&&!(Array.isArray(v)&&!v.length)&&!(isO(v)&&!Object.keys(v).length);
+  /* 검사를 끝까지 못 한 곳(너무 깊음, 짝이 없음, 모양이 바뀜)은 '정상'으로 넘기지 않고 손실로 셈 */
+  const walk=(a,b,p,dp)=>{if(out.size>=30)return;if(dp>40){if(nz(a))out.add(p+" → 너무 깊어 확인하지 못한 자료");return}
+    if(Array.isArray(a)){if(!Array.isArray(b)){if(nz(a))out.add(p+" → 목록이 다른 모양으로 바뀜");return}if(a.filter(nz).length>b.length){out.add(`${p} → 목록 항목 ${a.filter(nz).length-b.length}개 빠짐`);return}a.forEach((x,i)=>{if(b[i]===undefined){if(nz(x))out.add(p+" → 목록 항목 빠짐")}else walk(x,b[i],p+" 목록",dp+1)})}
+    else if(isO(a)){if(!isO(b)){if(nz(a))out.add(p+" → 묶음이 다른 모양으로 바뀜");return}for(const k of Object.keys(a)){if(k.startsWith("_"))continue;if(!(k in b)){if(nz(a[k]))out.add(p+" → "+k)}else walk(a[k],b[k],p+" → "+k,dp+1)}}
+    else if(nz(a)&&(Array.isArray(b)||isO(b)||b==null))out.add(p+" → 값이 다른 모양으로 바뀜")};
+  try{const KT=new Set(["v","app","appVer","at","shop","S","FAB","BLD","SAVED","Q","OLD","USE","qseq","JOBS","STOCK","X","M","partial","textOnly"]);Object.keys(d).forEach(k=>{if(!KT.has(k)&&nz(d[k]))out.add("백업 → "+k)});
+    walk(d.SAVED||[],n.SAVED,"저장 견적",0);if(d.Q)walk(d.Q,n.Q,"작성 중 견적",0);
+    if(n.hasJ&&isO(d.JOBS)){const ids=new Set((d.SAVED||[]).map(q=>String(q&&q.id)));Object.keys(d.JOBS).forEach(id=>{if(n.JOBS[id])walk(d.JOBS[id],n.JOBS[id],"진행 기록",0);else if(ids.has(id)&&nz(d.JOBS[id]))out.add("진행 기록 → 견적 1건의 기록 전체")})}   /* 견적이 없는 진행 기록은 붙일 곳이 없어 일부러 뺌 → 세지 않음 */
+    if(Array.isArray(d.OLD)&&d.OLD.filter(nz).length>(n.OLD||[]).length)out.add(`작성 중이던 견적 ${d.OLD.filter(nz).length-(n.OLD||[]).length}개`);if(Array.isArray(d.STOCK)&&d.STOCK.filter(nz).length>(n.STOCK||[]).length)out.add(`재고 ${d.STOCK.filter(nz).length-(n.STOCK||[]).length}줄`);
+    if(isO(d.X))walk(d.X,n.X,"부가 자료",0);walk(d.S,n.S,"설정",0);walk(d.FAB,n.FAB,"원단",0);walk(d.BLD||[],n.BLD,"블라인드",0);if(isO(d.M))Object.keys(d.M).forEach(k=>{if(nz(d.M[k])&&!(k in n.M))out.add("사진 → "+k)})}catch(e){out.add("확인하지 못한 자료")}return[...out]}
+const verLt=(a,b)=>{const A=String(a).split(".").map(Number),B=String(b).split(".").map(Number);for(let i=0;i<3;i++){if((A[i]||0)!==(B[i]||0))return(A[i]||0)<(B[i]||0)}return false};
 async function restore(t0){try{return await restore0(t0)}finally{if(RESTORING){RESTORING=false;rbDone();if(document.hidden)away()}}}   /* 사진을 넣는 동안은 화면을 내려도 잠금을 넘기지 않고, 끝난 뒤에 넘김 (14차) */
 async function restore0(t0){if(typeof t0==="string"){t0=await maybeDecrypt(t0);if(t0==null)return}if(rjPending()){dlg("지난번 되살리기가 아직 다 정리되지 않았어요. 지금 자료를 잃지 않게 새로 되살리기는 잠시 막아 둘게요.\n\n1. 설정 → 지금 백업하기으로 지금 자료를 먼저 보관해 주세요.\n2. 저장 공간을 비운 뒤 앱을 다시 열면 자동으로 정리돼요.",{only:true});return}let t=typeof t0==="string"?t0:await dlg("백업 글을 붙여넣으세요",{area:true});if(!t)return;if(typeof t0!=="string"){t=await maybeDecrypt(t);if(t==null)return}
-  let n,pt0=false,tx0=false;try{const j0=JSON.parse(t);pt0=!!j0.partial;tx0=!!j0.textOnly}catch(e){}try{n=buildRestore(t)}catch(e){dlg((e&&e.msg)||"백업 글이 올바르지 않아요. 지금 자료는 그대로 두었어요.",{only:true});return}
-  if(!await dlg(`백업을 되살릴까요?${n.at?`\n백업 시각: ${n.at&&!isNaN(new Date(n.at))?new Date(n.at).toLocaleString("ko-KR"):"알 수 없음"}`:""}\n원단 ${n.FAB.length}개 · 블라인드 ${n.BLD.length}개 · 저장 견적 ${n.SAVED.length}건${Object.keys(n.M).length?` · 사진 ${Object.keys(n.M).length}장`:""}${n.hasJ?"":"\n(예전 백업이라 진행·입금 기록은 지금 것을 그대로 둬요)"}${pt0?"\n⚠ 사진이 빠진 부분 백업이에요. 되살리면 사진은 이 폰에 있던 것만 남아요.":tx0?"\n(글 백업이라 사진·서명은 들어 있지 않아요. 이 폰에 있던 사진만 남아요)":""}\n\n지금 이 폰: 원단 ${FAB.length}개 · 저장 견적 ${SAVED.length}건\n지금 자료는 위 백업 내용으로 바뀌어요. 이 폰에만 있는 견적은 사라져요. (걱정되면 취소하고 이 폰 자료를 먼저 백업하세요)`,{ok:"되살리기"}))return;
+  let n,pt0=false,tx0=false,j0v="";try{const j0=JSON.parse(t);pt0=!!j0.partial;tx0=!!j0.textOnly;j0v=typeof j0.appVer==="string"?j0.appVer:""}catch(e){}try{n=buildRestore(t)}catch(e){dlg((e&&e.msg)||"백업 글이 올바르지 않아요. 지금 자료는 그대로 두었어요.",{only:true});return}
+  let LK=[];try{LK=lostKeys(JSON.parse(t),n)}catch(e){}
+  if(LK.length&&j0v&&!verLt(j0v,APP_VER)){dlg(`${verLt(APP_VER,j0v)?`더 새 버전 앱(${j0v})에서 만든 백업이에요. `:""}이 앱(${APP_VER})이 되살릴 수 없는 자료가 들어 있어서, 되살리면 그 자료가 사라져요.\n\n${LK.slice(0,8).map(x=>"· "+x).join("\n")}${LK.length>8?`\n· 그 밖에 ${LK.length-8}종`:""}\n\n그래서 되살리지 않았어요. 지금 자료는 그대로예요.\n${verLt(APP_VER,j0v)?"설정 → 업데이트 확인으로 앱을 먼저 업데이트한 뒤 다시 되살려 주세요.":"백업 파일이 고쳐졌거나 다른 앱에서 만든 것일 수 있어요. 원래 백업 파일로 다시 해 보세요."}`,{only:true});return}   /* 같은 버전·더 새 버전 백업 + 되살리면 없어지는 칸 = 손실 확정 → 아무것도 쓰기 전에 멈춤. 예전 버전 백업은 일부러 옮기거나 버리는 옛 칸이 있어 아래 확인창에 목록만 */
+  let LOSS="";try{const idS=new Set(n.SAVED.map(x=>x.id)),only=SAVED.filter(x=>!idS.has(x.id)),sg=q=>{try{return workSig(q)+"|"+num(q.grand)}catch(e){return""}},chg=SAVED.filter(x=>{const y=n.SAVED.find(z=>z.id===x.id);return y&&sg(x)!==sg(y)}).length,
+    pl=n.hasJ?Object.entries(JOBS).filter(([id,j])=>{const b=n.JOBS&&n.JOBS[id];return j&&((j.pays||[]).length>((b&&b.pays)||[]).length||(j.sig&&!(b&&b.sig)))}).length:0,fk=f=>[txt(f.book),txt(f.code),txt(f.name)].join("|"),FS=new Set(n.FAB.map(fk)),fl=FAB.filter(f=>!FS.has(fk(f))).length,bk=b=>txt(b.cat)+"|"+txt(b.name),BS=new Set(n.BLD.map(bk)),bl=BLD.filter(b=>!BS.has(bk(b))).length,av=txt(j0v);
+    const L=[only.length?`· 이 폰에만 있는 저장 견적 ${only.length}건: ${only.slice(0,3).map(x=>`${txt(x.cust&&x.cust.name)||"이름 없음"} ${txt(x.no)}`.trim()).join(", ")}${only.length>3?" 등":""}`:"",pl?`· 입금·서명 기록이 백업보다 더 있는 견적 ${pl}건`:"",fl||bl?`· 백업에 없는 원단 ${fl}개 · 블라인드 ${bl}개`:"",chg?`· 내용이 달라 백업 쪽 내용으로 바뀌는 견적 ${chg}건`:""].filter(Boolean);
+    if(L.length)LOSS=`\n\n⚠ 되살리면 이 폰에서 사라지거나 바뀌는 것\n${L.join("\n")}`;if(av&&av!==APP_VER&&verLt(av,APP_VER))LOSS+=`\n\n(예전 버전 ${av}에서 만든 백업이에요. 그 뒤에 생긴 기능의 자료는 들어 있지 않아요)`;if(LK.length)LOSS+=`\n\n⚠ 이 앱이 쓰지 않는 칸 ${LK.length}종은 되살릴 때 버려져요\n${LK.slice(0,6).map(x=>"· "+x).join("\n")}${LK.length>6?"\n· …":""}`}catch(e){}   /* 되살리기 전에 무엇을 잃는지 보여 주고, 취소를 기본으로 */
+  if(!await dlg(`백업을 되살릴까요?${n.at?`\n백업 시각: ${n.at&&!isNaN(new Date(n.at))?new Date(n.at).toLocaleString("ko-KR"):"알 수 없음"}`:""}\n원단 ${n.FAB.length}개 · 블라인드 ${n.BLD.length}개 · 저장 견적 ${n.SAVED.length}건${Object.keys(n.M).length?` · 사진 ${Object.keys(n.M).length}장`:""}${n.hasJ?"":"\n(예전 백업이라 진행·입금 기록은 지금 것을 그대로 둬요)"}${pt0?"\n⚠ 사진이 빠진 부분 백업이에요. 되살리면 사진은 이 폰에 있던 것만 남아요.":tx0?"\n(글 백업이라 사진·서명은 들어 있지 않아요. 이 폰에 있던 사진만 남아요)":""}\n\n지금 이 폰: 원단 ${FAB.length}개 · 저장 견적 ${SAVED.length}건\n지금 자료는 위 백업 내용으로 바뀌어요. 이 폰에만 있는 견적은 사라져요. (걱정되면 취소하고 이 폰 자료를 먼저 백업하세요)${LOSS}`,{ok:LOSS.includes("⚠")?"사라져도 되살리기":"되살리기",focusNo:true}))return;
   const W=[["settings2",n.S],["fabrics2",n.FAB],["blinds1",n.BLD],["saved2",n.SAVED],["draft3",n.Q],["oldDrafts",n.OLD],["fabuse",n.USE],["qseq",n.qseq],["jobs",n.JOBS],["stock",n.STOCK],...Object.entries(n.X).map(([k,v])=>[k,v])].map(([k,v])=>[k,JSON.stringify(v)]);
   const raw={};try{W.forEach(([k])=>raw[k]=localStorage.getItem("cq_"+k))}catch(e){dlg("지금 저장된 자료를 읽지 못해서 되살리기를 멈췄어요. 지금 자료는 그대로예요.",{only:true});return}
   let prev="";try{prev=bkData()}catch(e){}   // 되살리기 전 자료 (실패하면 이 글로 되돌릴 수 있게)
@@ -2033,7 +2126,7 @@ function buildRestore(t){const bad=m=>{const e=new Error(m);e.msg=m;throw e};let
   const nJ={};Object.entries(fixJobs(d.JOBS||{})).forEach(([k,j])=>{if(idMap[k]!=null)nJ[String(idMap[k])]=j});   /* 견적 번호표가 바뀐 견적은 진행 기록을 붙이지 않음 (엉뚱한 견적에 붙지 않게) */
   const nM={};Object.entries(d.M||{}).forEach(([k,v])=>{if(/^[\w-]{1,40}$/.test(k)&&okImg(v))nM[k]=v});
   return{OLD:nOld,S:nS,FAB:nF,BLD:d.BLD?structuredClone(d.BLD):BLD,SAVED:nSaved,Q:nQ,USE:isObj(d.USE)?d.USE:USE,qseq:qs,at:d.at||null,JOBS:d.JOBS!=null?nJ:JOBS,STOCK:d.STOCK!=null?fixStock(d.STOCK):STOCK,M:nM,hasJ:d.JOBS!=null,X:(()=>{const X=isObj(d.X)?d.X:{},o={};const okA=(a,f)=>Array.isArray(a)&&a.every(f);if(okA(X.bundles,b=>isObj(b)&&typeof b.name==="string"&&Array.isArray(b.items)))o.bundles=X.bundles;if(okA(X.drules,isObj))o.drules=X.drules;if(okA(X.msgtpl,m=>isObj(m)&&typeof m.t==="string"))o.msgtpl=X.msgtpl;if(okA(X.cktpl,x=>typeof x==="string"))o.cktpl=X.cktpl;if(isObj(X.gallery))o.gallery=X.gallery;if(Array.isArray(X.exp))o.exp=fixExp(X.exp);if(Array.isArray(X.loans))o.loans=fixLoans(X.loans);return o})()}}
-async function resetAll(){if(!await dlg("이 폰의 단가표·설정·저장 견적·사진·서명·진행/입금 기록을 모두 지우고 처음 상태로 돌릴까요?\n\n되돌릴 수 없어요. 먼저 '지금 백업하기'로 백업 파일을 저장해 두세요.",{ok:"모두 지우기",no:"취소"}))return;
+async function resetAll(){if(!await dlg("이 기기의 단가표·설정·저장 견적·사진·서명·진행/입금 기록을 모두 지우고 처음 상태로 돌릴까요?\n\n되돌릴 수 없어요. 먼저 '지금 백업하기'로 백업 파일을 저장해 두세요.",{ok:"모두 지우기",no:"취소"}))return;
   if(!stillOwn())return;const g1=genNow()+1;
   clearUndo();["oldDrafts","settings2","fabrics2","blinds1","draft3","draft3Meta","fabuse","lastBackup","lastBkInfo","lastBkPart","draftTabs","draftSup","rjournal","jobs","stock","fabUndo","bundles","drules","msgtpl","cktpl","gallery","exp","loans","recentS"].forEach(LS.del);mClear();BAD_KEYS=[];LS.set("saved2",[]);try{Object.keys(localStorage).filter(k=>/^cq_(draftT_|bad_)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}BAD_KEYS=[];if(LS.set("gen",g1))GEN0=g1;takeLock();   /* 지운 뒤에 번호를 바꿔 다른 창이 옛 내용을 다시 쓰지 못하게 (지우기를 먼저 해서 저장 공간이 꽉 차도 됨). 손님 자료가 남지 않게 예전 버전의 창별 초안·격리본까지 지움. 저장함은 빈 목록으로 써서 다른 창이 되살리지 않게 */S=structuredClone(SAMPLE_SETTINGS);LS.set("settings2",S);FAB=sampleFabrics();BLD=sampleBlinds();SAVED=[];USE={};Q=blankQuote();OLD=[];JOBS={};STOCK=[];reloadX();boot()}
 
@@ -2158,7 +2251,16 @@ async function viewPhoto(i,k){const w=Q.wins[i];if(!w||!Array.isArray(w.ph))retu
 function sigHash(R){return fnv(JSON.stringify([Q.no,txt(Q.cust.name),txt(Q.cust.addr),R.grand,sheetRows(R).map(r=>[r[0],r[1],r[2]])]))}
 function sigOK(R){if(!Q.id)return null;const j=jobOf(Q.id);if(!j||!j.sig)return null;return j.sig.h===sigHash(R)?j.sig:false}
 function sameAsSaved(){const rec=Q.id&&recOf(Q.id);if(!rec)return false;const R=calcAll();return R.grand===rec.grand&&Array.isArray(rec.snap)&&JSON.stringify(sheetRows(R).map(r=>r[2]))===JSON.stringify(rec.snap)&&txt(rec.cust.name)===txt(Q.cust.name)&&txt(rec.cust.addr)===txt(Q.cust.addr)&&rec.no===Q.no}
-async function ensureSaved(why){if(Q.rvAsk){askRv();return false}if(Q.id&&sameAsSaved())return true;
+/* 계약·발주·설치·완료 단계이거나 서명을 받은 견적: 저장본과 내용이 달라졌으면(합계가 같아도 치수·수량·제품이 다르면 포함) 무엇이 바뀌는지 보여 주고 확인받은 뒤에만 원본을 바꿈.
+   취소하면 false → 저장도, 뒤따르는 보내기·인쇄도 하지 않음. 발주 뒤 변경은 견적에 표시(reo)를 남겨 진행 관리에서 계속 보이게 함 */
+async function lockGate(){const rec=Q.id&&recOf(Q.id);if(!rec)return true;const j=jobOf(rec.id),st=j?j.st:"quote",signed=!!(j&&j.sig);const G0=num(rec.grand),G1=calcAll().grand,big=G0>0&&G1>=G0*2;   /* 같은 견적의 저장된 합계보다 2배 이상: 자릿수 실수일 수 있어 한 번 확인 (막지 않음, 금액은 안 바꿈) */
+  if(!(ST_I[st]>=ST_I.contract&&st!=="cancel")&&!signed)return!big||await dlg(`합계가 저장된 금액의 2배 이상이에요.\n\n저장된 합계 ${won(G0)} → 지금 ${won(G1)}\n\n치수·수량·금액의 자릿수를 확인해 주세요. 맞으면 그대로 진행하면 돼요.`,{ok:"맞아요, 진행",no:"취소 (확인하기)",focusNo:true});
+  let same=true;try{same=workSig(Q)===workSig(fixQuote(structuredClone(rec)))}catch(e){same=false}if(same)return true;
+  const d=qDiff(rec,Q),ord=ST_I[st]>=ST_I.order&&st!=="cancel",g=calcAll().grand;
+  const ok=await dlg(`${signed&&st==="quote"?"서명을 받은":ST_N[st]+" 단계"} 견적이에요. 저장하면 저장된 원본이 지금 화면 내용으로 바뀌어요.\n\n저장된 금액 ${won(rec.grand)} → 지금 ${won(g)}${rec.grand===g?" (합계는 같아요)":""}${big?"\n⚠ 합계가 저장된 금액의 2배 이상이에요. 자릿수를 확인해 주세요.":""}${d||"\n\n달라진 곳: 메모·연락처 같은 손님 정보"}${ord?"\n\n이미 발주했다면 바뀐 내용으로 다시 발주해야 해요.":""}${signed?"\n받은 서명은 바뀐 견적서에는 들어가지 않아요.":""}`,{ok:"바뀐 내용으로 저장",no:"취소 (원본 그대로)",focusNo:1});
+  if(!ok)return false;if(ord)Q.reo={at:new Date().toLocaleString("ko-KR"),st,d:d.replace(/^\s*달라진 곳[^\n]*\n/,"").trim().slice(0,400)};return true}
+async function saveQuoteAsk(){if(!await lockGate())return false;const ok=saveQuote();if(ok===false&&Q.reo&&!(recOf(Q.id)||{}).reo)delete Q.reo;setTimeout(saveStateDraw,0);return ok}
+async function ensureSaved(why){if(Q.rvAsk){askRv();return false}if(Q.id&&sameAsSaved())return true;if(!await lockGate())return false;
   {const g=calcAll().grand;if(Q.legacy!=null&&Q.legacy!==g){if(!await dlg(`${why} 먼저 저장해야 해요.\n\n이 견적은 저장된 금액 ${won(Q.legacy)}과 지금 계산 ${won(g)}이 달라요.\n저장하면 저장함의 금액이 ${won(g)}으로 바뀌어요.`,{ok:`${won(g)}으로 바꿔 저장`}))return false}   /* 예전 견적: 금액이 바뀌는 걸 분명히 묻고 저장 */
   else if(!await dlg(`${why} 먼저 지금 견적을 저장할게요.`,{ok:"저장하고 계속"}))return false}const ok=saveQuote(false);if(!ok)return false;return sameAsSaved()}
 async function takeSign(){if(!await checkBeforeSend())return;if(!await ensureSaved("서명은 저장된 견적에만 받을 수 있어요."))return;
@@ -2180,43 +2282,51 @@ function renderJob(){const box=$("jobBox");if(!box)return;setTimeout(loadJobMedi
   if(!rec){box.innerHTML=`<h2>진행 관리</h2><div class="mini">견적을 <b>저장</b>하면 계약·발주·설치 단계, 계약금·잔금, 설치 일정, 손님 서명, 발주서를 여기서 관리해요.</div>`;return}
   const j=jobOf(rec.id)||blankJob(),paid=paidOf(j),bal=num(rec.grand)-paid,same=sameAsSaved(),sg=sigOK(calcAll()),si=ST_I[j.st],g=groupRecs(rec),d=j.ckd||{},cki=[...new Set([...CKT,...Object.keys(d)])],ckn=cki.filter(t=>d[t]).length,nba=((j.ba&&j.ba.b)||[]).length+((j.ba&&j.ba.a)||[]).length,asOpen=(j.as||[]).filter(a=>!a.done).length,we=warrEnd(j);
   box.innerHTML=`<h2>진행 관리 <span class="chip st-${j.st}">${ST_N[j.st]}</span></h2>
-   <div class="stepper">${ST.filter(x=>x[0]!=="cancel").map(([k,l],n)=>`<button class="${k===j.st?"on":j.st!=="cancel"&&n<si?"done":""}" data-jst="${k}"><i>${j.st!=="cancel"&&n<si?"✓":n+1}</i>${l}</button>`).join("")}</div>
+   <div class="mini" id="stHint">지금 단계: <b>${ST_N[j.st]}</b> · 다른 단계 이름을 누르면 그 단계로 바뀌어요</div>
+   <div class="stepper">${ST.filter(x=>x[0]!=="cancel").map(([k,l],n)=>`<button class="${k===j.st?"on":j.st!=="cancel"&&n<si?"done":""}" data-jst="${k}" ${k===j.st?'aria-current="step"':`aria-label="${l} 단계로 바꾸기"`}><i>${j.st!=="cancel"&&n<si?"✓":n+1}</i>${l}</button>`).join("")}</div>
    <div class="btns" style="margin:4px 0 8px;justify-content:flex-end"><button class="sm ghost${j.st==="cancel"?" x":""}" data-jst="cancel">${j.st==="cancel"?"취소됨":"취소로 표시"}</button></div>
    ${same?"":`<div class="psnote">화면 내용이 저장된 견적과 달라요. 입금·잔금·서명은 <b>저장된 견적(${won(rec.grand)})</b> 기준이에요.</div>`}
    <div class="money"><div><span>견적 금액</span><b>${won(rec.grand)}</b></div><div><span>받은 돈</span><b>${won(paid)}</b></div><div class="${bal>0?"due":""}"><span>${bal<0?"더 받은 돈":"남은 잔금"}</span><b>${won(Math.abs(bal))}</b></div></div>
    ${sec("pay","입금 기록",j.pays.length?`${j.pays.length}건`:"없음",`${j.pays.map(p=>`<div class="tot pay"><span>${esc(p.d)} · ${esc(p.kind)}${p.how?` · ${esc(p.how)}`:""}${p.rc?` · ${esc(p.rc)}`:p.how==="현금"&&p.amt>0?` <span class="chip warn">증빙?</span>`:""}${p.memo?` <span class="mini">${esc(p.memo)}</span>`:""}</span><span>${won(p.amt)} <button class="sm x ghost" data-jpdel="${esc(p.id)}" aria-label="입금 기록 지우기">×</button></span></div>`).join("")}
      <div class="btns"><button class="sm p" data-jact="pay">+ 입금 기록</button>${num(S.depPct)>0&&!paid?`<button class="sm" data-jact="dep">계약금 ${num(S.depPct)}% 받음</button>`:""}${bal>0&&paid?`<button class="sm" data-jact="rest">잔금 ${won(bal)} 받음</button>`:""}<button class="sm" data-jact="depreq">입금 요청 글</button></div>`)}
-   ${sec("inst","설치 일정",j.idt?`${esc(j.idt)} ${esc(j.itm)}`:"정하지 않음",`<div class="row"><div><input type="date" id="jIdt" value="${esc(j.idt)}" aria-label="설치 날짜"></div><div style="flex:0 0 120px"><input type="time" id="jItm" value="${esc(j.itm)}" aria-label="설치 시각"></div></div>
+   ${sec("inst","설치 일정",j.idt?`${esc(j.idt)} ${esc(j.itm)}`:"정하지 않음",`<div class="instDT"><div><label for="jIdt">설치 날짜</label><input type="date" id="jIdt" value="${esc(j.idt)}"></div><div><label for="jItm">설치 시간 (선택) <span class="mini">· 시작 시각</span></label><input type="time" id="jItm" value="${esc(j.itm)}"></div></div>
      <input id="jImemo" value="${esc(j.imemo)}" placeholder="설치 메모 (예: 오전 기사님 2명)" style="margin-top:6px" aria-label="설치 메모">
+     ${j.idt?`<div class="mini" id="icsHint" style="margin-top:8px">캘린더에 추가하면 <b>알림 포함</b>: ${j.itm?"하루 전과 1시간 전":"전날 저녁"}에 알려 줘요.${j.itm?"":" (시간을 넣으면 하루 전·1시간 전)"}</div>`:""}
      <div class="btns">${j.idt?`<button class="sm" data-jact="ics">아이폰 캘린더에 추가 (알림 포함)</button>`:""}${digits(rec.cust.phone).length>=9?`<a class="btnl sm" href="tel:${digits(rec.cust.phone)}">전화</a>`:""}${rec.cust.addr?mapLinks(rec.cust.addr):""}</div>`)}
    ${sec("fu","다시 연락할 날",j.fu?esc(j.fu):"없음",`<div class="mini">그날 앱을 열면 '연락할 손님'에 나와요.</div><div class="row"><div style="flex:0 0 46%"><input type="date" id="jFu" value="${esc(j.fu)}" aria-label="다시 연락할 날"></div><div><input id="jFmemo" value="${esc(j.fmemo)}" placeholder="예: 원단 샘플 보고 연락 주기로" aria-label="연락 메모"></div></div>${j.fu?`<div class="btns"><button class="sm" data-jact="fuics">이 날 알림을 캘린더에</button></div>`:""}`)}
    ${sec("send","손님께 보내기",`서명 ${sg?"받음":sg===false?"다시 필요":"전"}`,`<div class="mini">${sg?`서명 받음 · ${esc(new Date(sg.t).toLocaleString("ko-KR"))} · 견적서 아래에 들어가요.`:sg===false?`<b style="color:var(--amber)">서명을 받은 뒤 견적이 바뀌었어요.</b> 바뀐 견적서에는 서명이 들어가지 않아요.`:"화면을 손님께 보여 드리고 손가락으로 서명을 받아요."}</div>
      <div class="btns"><button class="sm p" data-jact="sign">${sg?"서명 다시 받기":"서명 받기"}</button><button class="sm" data-jact="msg">문자 문구로 보내기</button><button class="sm" data-jact="qr">QR로 보여 주기</button></div>`)}
    ${sec("opt","여러 안 비교",g.length>1?`${g.length}개 안 · 지금 ${esc(lblOf(rec))}`:"없음",`<div class="mini">기본·중급·고급처럼 원단을 바꾼 견적을 한 장으로 비교해요.</div><div class="btns"><button class="sm" data-jact="variant">+ 다른 안 만들기</button>${g.length>1?`<button class="sm p" data-jact="compare">비교 견적서 보기</button>`:""}</div>`)}
-   ${sec("work","작업 · 발주",`할 일 ${ckn}/${cki.length}`,`<div class="ck">${cki.map(t=>`<label class="chk"><input type="checkbox" data-ck="${esc(t)}" ${d[t]?"checked":""}> ${esc(t)}${d[t]?` <span class="mini">${esc(String(d[t]).slice(5,10).replace("-","/"))}</span>`:""}</label>`).join("")}</div><div class="btns"><button class="sm" data-jact="order">이 견적 발주서</button></div>`)}
+   ${sec("work","작업 · 발주",`할 일 ${ckn}/${cki.length}${rec.reo?" · 다시 발주 확인":""}`,`${rec.reo&&typeof rec.reo==="object"?`<div class="psnote warnbox" id="reoBox"><b>${esc(ST_N[rec.reo.st]||"발주")} 뒤에 견적이 바뀌었어요</b> <span class="mini">${esc(txt(rec.reo.at))}</span><br>바뀐 내용으로 다시 발주했는지 확인해 주세요.<div class="mini" style="white-space:pre-wrap">${esc(txt(rec.reo.d))}</div><div class="btns"><button class="sm" data-jact="reoOk">다시 발주했어요 (안내 지우기)</button></div></div>`:""}<div class="ck">${cki.map(t=>`<label class="chk"><input type="checkbox" data-ck="${esc(t)}" ${d[t]?"checked":""}> ${esc(t)}${d[t]?` <span class="mini">${esc(String(d[t]).slice(5,10).replace("-","/"))}</span>`:""}</label>`).join("")}</div><div class="btns"><button class="sm" data-jact="order">이 견적 발주서</button></div>`)}
    ${sec("ba","시공 전 · 후 사진",nba?`${nba}장`:"없음",baHTML(j).replace(/^<label[^>]*>.*?<\/label>/,"")+`<div class="btns"><button class="sm" data-jact="report">설치 완료 확인서</button><button class="sm" data-jact="rsign">설치 확인 서명</button></div>`)}
    ${sec("as","A/S · 불만 · 보증",asOpen?`처리 안 한 것 ${asOpen}건`:we?`보증 ${esc(we)}까지`:"",asHTML(j).replace(/^<label[^>]*>.*?<\/label>/,""))}
    ${Array.isArray(rec.revs)&&rec.revs.length?sec("rev","수정 이력",`지금 v${rec.revs.length+1}`,rec.revs.map(r=>`<div class="tot pay" style="display:block"><b>v${r.n}</b> ${esc(r.at)} · ${won(r.grand)}<div class="mini" style="white-space:pre-wrap">${esc(r.d)||"(금액만 바뀜)"}</div></div>`).join("")):""}`}
 $("jobBox").addEventListener("toggle",e=>{const d=e.target.closest&&e.target.closest("details.sec");if(!d)return;if(d.open)OPENSEC.add(d.dataset.sec);else OPENSEC.delete(d.dataset.sec)},true);
 const digits=s=>String(s??"").replace(/\D/g,"");
+/* 전화번호 보기 좋게 (표시만: 저장된 글자는 그대로). 국내 번호가 숫자로만 적혔을 때만 하이픈. 이미 기호·글자가 있거나(내선, +82 등) 모양이 다르면 손대지 않음 */
+function fmtPhone(v){const t=txt(v);if(!/^\d+$/.test(t))return t;let m;if((m=t.match(/^(01[016789])(\d{3,4})(\d{4})$/))||(m=t.match(/^(02)(\d{3,4})(\d{4})$/))||(m=t.match(/^(0[3-9]\d)(\d{3,4})(\d{4})$/))||(m=t.match(/^(050\d)(\d{3,4})(\d{4})$/)))return m.slice(1).join("-");if((m=t.match(/^(1[5-8]\d{2})(\d{4})$/)))return m[1]+"-"+m[2];return t}
 async function payDlg(rec,preset){const p=dlg("입금 기록",{html:`<div class="row"><div><label for="pD">날짜</label><input type="date" id="pD" value="${today()}"></div><div><label for="pK">구분</label><select id="pK"><option>계약금</option><option>중도금</option><option>잔금</option><option>입금</option><option>환불</option></select></div></div>
    <div class="row"><div><label for="pA">금액 (원)</label><input id="pA" inputmode="numeric" value="${preset?preset.amt:""}"></div><div><label for="pH">방법</label><select id="pH"><option>계좌이체</option><option>카드</option><option>현금</option><option>기타</option></select></div></div><div class="row"><div><label for="pR">증빙</label><select id="pR"><option value="">안 함 · 모름</option><option>현금영수증</option><option>세금계산서</option><option>카드</option></select></div></div><label for="pM">메모</label><input id="pM" placeholder="예: 입금자명 다름">`,ok:"기록"});
   const el=k=>$(k),D=el("pD"),K=el("pK"),A=el("pA"),H=el("pH"),M=el("pM"),Rc=el("pR");if(preset)K.value=preset.kind;A.focus();if(!await p)return;
   const t=A.value.trim();if(badNum(t)||!num(t)){dlg("금액을 숫자로 넣어 주세요. 기록하지 않았어요.",{only:true});return}let amt=Math.round(num(t));if(K.value==="환불")amt=-Math.abs(amt);
   if(setJob(rec.id,j=>{j.pays.push({id:newId(),d:isDate(D.value)?D.value:today(),amt,kind:K.value,how:H.value,memo:M.value.trim(),rc:RC.includes(Rc.value)?Rc.value:""});if(j.st==="quote"&&amt>0&&K.value!=="환불"){j.st="contract";j.cd=j.cd||D.value||today();j.hist.push({st:"contract",t:Date.now()})}}))toast("입금을 기록했어요");renderJob();if(CUR==="saved")renderManage()}
 async function setStatus(rec,st){const j0=jobOf(rec.id);if(st===(j0?j0.st:"quote"))return;
-  if(st==="cancel"&&!await dlg(`${rec.cust.name||"이 견적"}을 취소로 바꿀까요? 통계의 계약에서 빠져요.`,{ok:"취소로 바꾸기",no:"그대로"}))return;
+  if(st==="cancel"&&!await dlg(`${rec.cust.name||"이 견적"}을 취소로 바꿀까요? 통계의 계약에서 빠져요.`,{ok:"취소로 바꾸기",no:"그대로",focusNo:true}))return;
+  {const cur=j0?j0.st:"quote",m=[];if(st!=="cancel"&&cur!=="cancel"){const d=ST_I[st]-ST_I[cur];if(d>1)m.push(`${ST_N[cur]} → ${ST_N[st]}: 중간 단계(${ST.slice(ST_I[cur]+1,ST_I[st]).map(x=>x[1]).join("·")})를 건너뛰어요.`);else if(d<0)m.push(`${ST_N[cur]} → ${ST_N[st]}: 이전 단계로 되돌려요.`)}
+    if(st==="done"){const bal=num(rec.grand)-paidOf(j0);if(bal>0)m.push(`받을 돈 ${won(bal)}이 남아 있어요. (입금 기록 기준)`)}
+    if(m.length&&!await dlg(`${m.join("\n")}\n\n${ST_N[st]} 단계로 바꿀까요?`,{ok:`${ST_N[st]}로 바꾸기`,no:"취소",focusNo:true}))return}   /* 단계 건너뛰기·되돌리기·미수 완료는 한 번 확인 (취소 기본) */
   if(setJob(rec.id,j=>{j.st=st;if(isDeal(st)&&!j.cd)j.cd=today();j.hist.push({st,t:Date.now()})}))toast(`${ST_N[st]} 단계로 바꿨어요`);renderJob();if(CUR==="saved")renderManage()}
 $("jobBox").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const rec=Q.id&&recOf(Q.id);if(!rec)return;
   if(b.dataset.jst){setStatus(rec,b.dataset.jst);return}
   if(b.dataset.jpdel){if(!await dlg("이 입금 기록을 지울까요?",{ok:"지우기"}))return;setJob(rec.id,j=>{j.pays=j.pays.filter(p=>p.id!==b.dataset.jpdel)});renderJob();return}
   const a=b.dataset.jact;if(a==="pay")payDlg(rec);if(a==="dep")payDlg(rec,{kind:"계약금",amt:depOf(rec.grand)});if(a==="rest")payDlg(rec,{kind:"잔금",amt:balOf(rec)});
+  if(a==="reoOk"){const prev=SAVED,L2=freshSaved(),r=L2.find(x=>x.id===rec.id);if(r){delete r.reo;if(LS.set("saved2",L2)){SAVED=L2;if(Q.id===rec.id){delete Q.reo;saveDraft()}}else{SAVED=prev;toast("저장하지 못했어요. 저장 공간을 확인해 주세요")}}renderJob();return}
   if(a==="ics")exportIcs([rec]);if(a==="fuics")exportIcs([rec],"fu");if(a==="map")openMap(rec.cust.addr);if(a==="sms")smsQuote(rec);if(a==="sign")takeSign();if(a==="order")showOrder([rec]);if(a==="variant")makeVariant(rec);if(a==="compare")showCompare(groupRecs(rec))});
 $("jobBox").addEventListener("change",e=>{const rec=Q.id&&recOf(Q.id);if(!rec)return;const id=e.target.id;
   if(["jIdt","jItm","jImemo","jFu","jFmemo"].includes(id)){const v=e.target.value;setJob(rec.id,j=>{if(id==="jFu")j.fu=isDate(v)?v:"";if(id==="jFmemo")j.fmemo=v.slice(0,300);if(id==="jIdt")j.idt=isDate(v)?v:"";if(id==="jItm")j.itm=/^\d{2}:\d{2}$/.test(v)?v:"";if(id==="jImemo")j.imemo=v.slice(0,500)});renderJob();if(id==="jIdt"||id==="jItm")calAskLater(rec.id)}});
 /* 설치일·시각을 정하면 아이폰 캘린더에 넣을지 물어봄 (설정에서 끌 수 있음, '다시 묻지 않음') */
 let CALT=0;function calAskLater(id){clearTimeout(CALT);CALT=setTimeout(()=>calAsk(id),1500)}
-async function calAsk(id){if(num(S.calAsk)===0||document.querySelector("#dlg"))return;{const jb=$("jobBox");if(!jb||!jb.offsetParent)return}   /* 다른 화면으로 넘어갔으면 묻지 않음 (다음에 날짜를 고칠 때 다시) */const ae=document.activeElement;if(ae&&(ae.id==="jIdt"||ae.id==="jItm")){calAskLater(id);return}const rec=recOf(id),j=rec&&jobOf(id);if(!j||!isDate(j.idt))return;const k=j.idt+" "+(j.itm||"");if(j.icsK===k)return;let never=false;const P=dlg(`설치 일정 ${j.idt}${j.itm?" "+j.itm:""}을(를) 캘린더에 넣을까요?\n하루 전${j.itm?"과 1시간 전":""}에 알림이 와요.\n(캘린더 화면이 열리면 '추가'를 눌러 주세요. 날짜를 바꿨다면 예전 일정은 캘린더에서 지워 주세요.)`,{ok:"캘린더에 넣기",no:"이번엔 안 함",focusOk:1,html:`<label class="mini" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="calNever" style="width:22px;height:22px;min-height:0;flex:0 0 22px;padding:0;margin:0;-webkit-appearance:checkbox;appearance:auto"> 다시 묻지 않음 (설정에서 다시 켤 수 있어요)</label>`});{const c=document.getElementById("calNever");if(c)c.onchange=()=>{never=c.checked}}const ok=await P;setJob(id,x=>{x.icsK=k});if(never){S.calAsk=0;LS.set("settings2",S)}if(ok)exportIcs([rec])}
+async function calAsk(id){if(num(S.calAsk)===0||document.querySelector("#dlg"))return;{const jb=$("jobBox");if(!jb||!jb.offsetParent)return}   /* 다른 화면으로 넘어갔으면 묻지 않음 (다음에 날짜를 고칠 때 다시) */const ae=document.activeElement;if(ae&&(ae.id==="jIdt"||ae.id==="jItm")){calAskLater(id);return}const rec=recOf(id),j=rec&&jobOf(id);if(!j||!isDate(j.idt))return;const k=j.idt+" "+(j.itm||"");if(j.icsK===k)return;let never=false;const P=dlg(`설치 일정 ${j.idt}${j.itm?" "+j.itm:""}을(를) 캘린더에 넣을까요?\n${j.itm?"하루 전과 1시간 전":"전날 저녁"}에 알림이 와요.\n(캘린더 화면이 열리면 '추가'를 눌러 주세요. 날짜를 바꿨다면 예전 일정은 캘린더에서 지워 주세요.)`,{ok:"캘린더에 넣기",no:"이번엔 안 함",focusOk:1,html:`<label class="mini" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="calNever" style="width:22px;height:22px;min-height:0;flex:0 0 22px;padding:0;margin:0;-webkit-appearance:checkbox;appearance:auto"> 다시 묻지 않음 (설정에서 다시 켤 수 있어요)</label>`});{const c=document.getElementById("calNever");if(c)c.onchange=()=>{never=c.checked}}const ok=await P;setJob(id,x=>{x.icsK=k});if(never){S.calAsk=0;LS.set("settings2",S)}if(ok)exportIcs([rec])}
 const depOf=g=>Math.round(num(g)*num(S.depPct)/100/1000)*1000;   /* 계약금 안내: 1,000원 단위 반올림 */
 function openMap(addr){const u="https://maps.apple.com/?q="+encodeURIComponent(addr);if(inFrame){dlg("지도 주소: "+addr,{only:true});return}window.open(u,"_blank")}
 async function smsQuote(rec){const keep=Q;let t="";try{Q=fixQuote(structuredClone(rec));if(Q._rvGuess){Q=keep;dlg("예전 버전 견적이라 먼저 견적 화면에서 열어 확인해 주세요.",{only:true});return}syncC();t=quoteText()}finally{Q=keep;syncC()}
@@ -2242,21 +2352,28 @@ async function exportIcs(recs,mode){recs=recs.filter(r=>{const j=jobOf(r.id);ret
 
 /* ---------- 발주서 (금액 없이 규격·수량만) ---------- */
 let ORD_RECS=[],ORD_NAME=false;
-function orderGroups(recs){const G=new Map();const put=(k,x)=>{if(!G.has(k))G.set(k,[]);G.get(k).push(x)};
-  recs.forEach(rec=>{const ws=(rec.wins||[]).filter(w=>w&&typeof w==="object");ws.forEach((w,i)=>{const sz=`가로 ${txt(w.w)||"?"} × 세로 ${txt(w.h)||"?"}${w.u==="cm"?"cm":"mm"}`,q=Math.max(1,Math.round(num(w.qty)||1)),who=`${rec.no||""}${ORD_NAME&&txt(rec.cust.name)?" "+txt(rec.cust.name):""}`;
-    if(w.type==="B"){if(!w.bl&&!num(w.bprice))return;const nm=w.bl?`${w.bl.cat?w.bl.cat+" ":""}${w.bl.name}${(!!w.bfr&&num(w.bl.fr)>0)||!num(w.bl.gen)?" (방염)":""}`:(txt(w.bname)||"블라인드(직접 입력)");const sp=spOf(w);if(sp){sp.forEach((p,j)=>put("블라인드"+(w.bl&&w.bl.cat?" · "+w.bl.cat:""),{who,room:`${txt(w.room)} ${j+1}/${sp.length}칸`.trim(),nm,sz:`가로 ${txt(p.w)||"?"} × 세로 ${txt(w.h)||"?"}${w.u==="cm"?"cm":"mm"}`,etc:spSide(p.s)?"줄 "+spSide(p.s):"줄 위치 미정",q,note:txt(w.note)}));return}put("블라인드"+(w.bl&&w.bl.cat?" · "+w.bl.cat:""),{who,room:txt(w.room),nm,sz,etc:"",q,note:txt(w.note)});return}
-    if(!w.fab||!num(w.w))return;const t=w.tm||{name:"",mult:1},pc=Math.ceil(toCmW(w)*num(t.mult)/(num((rec.ps||S).pokCm)||150)-1e-9);
+function orderGroups(recs){const G=new Map();G.skip=[];G.n=[];let RI=0;const sk=(rec,w,i,why)=>G.skip.push(`${rec.no?rec.no+" ":""}${i+1}번 창${txt(w.room)?"("+txt(w.room)+")":""}: ${why}`);const put=(k,x)=>{if(!G.has(k))G.set(k,[]);G.get(k).push(x);G.n[RI]=(G.n[RI]||0)+1};   /* G.n[i]: i번째 견적에서 발주서에 실제로 실린 줄 수 */
+  recs.forEach((rec,ri)=>{RI=ri;const ws=(rec.wins||[]).filter(w=>w&&typeof w==="object");ws.forEach((w,i)=>{const sz=`가로 ${txt(w.w)||"?"} × 세로 ${txt(w.h)||"?"}${w.u==="cm"?"cm":"mm"}`,q=Math.max(1,Math.round(num(w.qty)||1)),who=`${rec.no||""}${ORD_NAME&&txt(rec.cust.name)?" "+txt(rec.cust.name):""}`;
+    if(w.type==="B"){if(!w.bl&&!num(w.bprice)){sk(rec,w,i,"블라인드 제품이 없어요");return}{const s0=spOf(w);if(!num(w.h)||(s0?s0.some(p=>!num(p.w)):!num(w.w))){sk(rec,w,i,!num(w.h)?"세로가 비어 있어요":"가로가 비어 있어요");return}}const nm=w.bl?`${w.bl.cat?w.bl.cat+" ":""}${w.bl.name}${(!!w.bfr&&num(w.bl.fr)>0)||!num(w.bl.gen)?" (방염)":""}`:(txt(w.bname)||"블라인드(직접 입력)");const sp=spOf(w);if(sp){sp.forEach((p,j)=>put("블라인드"+(w.bl&&w.bl.cat?" · "+w.bl.cat:""),{who,room:`${txt(w.room)} ${j+1}/${sp.length}칸`.trim(),nm,sz:`가로 ${txt(p.w)||"?"} × 세로 ${txt(w.h)||"?"}${w.u==="cm"?"cm":"mm"}`,etc:spSide(p.s)?"줄 "+spSide(p.s):"줄 위치 미정",q,note:txt(w.note)}));return}put("블라인드"+(w.bl&&w.bl.cat?" · "+w.bl.cat:""),{who,room:txt(w.room),nm,sz,etc:"",q,note:txt(w.note)});return}
+    if(!w.fab||!num(w.w)||!num(w.h)){sk(rec,w,i,!w.fab?"원단이 없어요":!num(w.w)?"가로가 비어 있어요":"세로가 비어 있어요");return}const t=w.tm||{name:"",mult:1},pc=Math.ceil(toCmW(w)*num(t.mult)/(num((rec.ps||S).pokCm)||150)-1e-9);
     put("원단 · "+(txt(w.fab.book)||"책 이름 없음"),{who,room:txt(w.room)+(w.inner?" (속지)":""),nm:`${w.fab.code?w.fab.code+" ":""}${txt(w.fab.name)}`,sz,etc:`${t.name} ${num(t.mult)}배 · ${pc}폭`,q,note:txt(w.note)})})});return G}
 const toCmW=w=>num(w.w)*(w.u==="cm"?1:.1);
-function orderText(){const G=orderGroups(ORD_RECS);let t=`[발주서] ${S.shopName||""}\n발주일: ${today()}\n`;
+function orderText(){const G=orderGroups(ORD_RECS);let t=`[발주서] ${S.shopName||""}\n발주일: ${today()}\n`;if(G.skip.length)t+=`\n※ 발주서에 넣지 못한 줄 ${G.skip.length}개 (보내기 전에 견적을 확인하세요)\n${G.skip.map(x=>"  - "+x).join("\n")}\n`;   /* 3.4.2: 치수·품목이 빠진 줄을 말없이 빼지 않음 */
   for(const[k,list]of G){t+=`\n■ ${k}\n`;list.forEach((x,n)=>{t+=`${n+1}. ${x.room?x.room+" · ":""}${x.nm}\n   ${x.sz}${x.etc?" · "+x.etc:""} · ${x.q}개${x.who?" · "+x.who:""}\n${x.note?"   메모: "+x.note+"\n":""}`})}
   if(!G.size)t+="\n(발주할 원단·블라인드가 없어요)\n";return t+`\n문의: ${S.shopPhone||""}`}
-function orderHTML(){const G=orderGroups(ORD_RECS);return`<h3 style="letter-spacing:8px">발 주 서</h3><div class="qno">발주일 : ${today()} · ${esc(S.shopName)} · TEL ${esc(S.shopPhone)}</div>${[...G].map(([k,list])=>`<div class="ogrp"><b>${esc(k)}</b><table class="items"><thead><tr><th class="c">NO</th><th>위치</th><th>품목</th><th>규격</th><th class="n">수량</th></tr></thead><tbody>${list.map((x,n)=>`<tr><td class="c">${n+1}</td><td>${esc(x.room)}${x.who?`<div class="mini">${esc(x.who)}</div>`:""}</td><td>${esc(x.nm)}</td><td>${esc(x.sz)}${x.etc?`<br>${esc(x.etc)}`:""}${x.note?`<div class="mini">메모: ${esc(x.note)}</div>`:""}</td><td class="n">${x.q}</td></tr>`).join("")}</tbody></table></div>`).join("")||`<div class="mini">발주할 원단·블라인드가 없어요.</div>`}`}
+function orderHTML(){const G=orderGroups(ORD_RECS);return`<h3 style="letter-spacing:8px">발 주 서</h3><div class="qno">발주일 : ${today()} · ${esc(S.shopName)} · TEL ${esc(S.shopPhone)}</div>${G.skip.length?`<div class="psnote warnbox" id="ordSkip"><b>발주서에 넣지 못한 줄 ${G.skip.length}개</b> (보내기 전에 견적을 확인하세요)<br>${G.skip.map(x=>"• "+esc(x)).join("<br>")}</div>`:""}${[...G].map(([k,list])=>`<div class="ogrp"><b>${esc(k)}</b><table class="items"><thead><tr><th class="c">NO</th><th>위치</th><th>품목</th><th>규격</th><th class="n">수량</th></tr></thead><tbody>${list.map((x,n)=>`<tr><td class="c">${n+1}</td><td>${esc(x.room)}${x.who?`<div class="mini">${esc(x.who)}</div>`:""}</td><td>${esc(x.nm)}</td><td>${esc(x.sz)}${x.etc?`<br>${esc(x.etc)}`:""}${x.note?`<div class="mini">메모: ${esc(x.note)}</div>`:""}</td><td class="n">${x.q}</td></tr>`).join("")}</tbody></table></div>`).join("")||`<div class="mini">발주할 원단·블라인드가 없어요.</div>`}`}
 function showOrder(recs){ORD_RECS=recs;go("doc");renderDoc()}
-function renderDoc(){$("docOpts").innerHTML=`<label class="chk"><input type="checkbox" id="ordName" ${ORD_NAME?"checked":""}> 손님 이름 넣기</label>${ORD_RECS.length>1||ORD_RECS.some(r=>stOf(r)==="contract")?`<button class="sm" onclick="markOrdered()">발주 단계로 표시</button>`:""}`;$("docView").innerHTML=orderHTML();$("ordName").onchange=e=>{ORD_NAME=e.target.checked;renderDoc()}}
-function markOrdered(){let n=0;ORD_RECS.forEach(r=>{if(stOf(r)==="contract"||stOf(r)==="quote"){if(setJob(r.id,j=>{j.st="order";if(!j.cd)j.cd=today();j.hist.push({st:"order",t:Date.now()})}))n++}});toast(n?`${n}건을 발주 단계로 바꿨어요`:"바꿀 견적이 없어요");renderDoc()}
+function renderDoc(){$("docOpts").innerHTML=`<label class="chk"><input type="checkbox" id="ordName" ${ORD_NAME?"checked":""}> 손님 이름 넣기</label>${ORD_RECS.length>1||ORD_RECS.some(r=>stOf(r)==="contract")?`<button class="sm" onclick="markOrdered()">발주 단계로 표시</button>`:""}${(()=>{const d=ordDup(),x=ordExtras();return(d.length?`<div class="psnote warnbox" id="ordDup" style="flex-basis:100%"><b>이미 발주한 견적 ${d.length}건</b>이 들어 있어요 (${esc(d.slice(0,3).map(r=>txt(r.cust&&r.cust.name)||txt(r.no)||"이름 없음").join(", "))}${d.length>3?" 등":""}). 중복 발주가 아닌지 확인하세요.</div>`:"")+(x.length?`<div class="psnote" id="ordExtra" style="flex-basis:100%">추가 항목 ${x.length}개(${esc(x.slice(0,4).join(", "))}${x.length>4?" 등":""})는 발주서에 들어가지 않아요. 필요하면 따로 주문하세요.</div>`:`<div class="mini" id="ordExtra" style="flex-basis:100%">추가 항목은 없어요. 발주서에는 원단·블라인드만 들어가요.</div>`)})()}`;$("docView").innerHTML=orderHTML();$("ordName").onchange=e=>{ORD_NAME=e.target.checked;renderDoc()}}
+function markOrdered(){let n=0,z=0,f=0;const G=orderGroups(ORD_RECS);ORD_RECS.forEach((r,i)=>{if(stOf(r)==="contract"||stOf(r)==="quote"){if(!G.n[i]){z++;return}   /* 발주서에 한 줄도 안 실린 견적은 단계를 바꾸지 않음 */
+  if(setJob(r.id,j=>{j.st="order";if(!j.cd)j.cd=today();j.hist.push({st:"order",t:Date.now()})}))n++;else f++}});   /* f: 저장하지 못한 건수. setJob 의 안내를 마지막 안내가 덮지 않게 여기서 함께 알림 */
+  const msg=[n?`${n}건을 발주 단계로 바꿨어요`:"",f?`${f}건은 저장하지 못해 그대로예요. 저장 공간을 확인해 주세요`:"",z?`발주서에 실린 줄이 없는 ${z}건은 그대로 뒀어요`:""].filter(Boolean).join(" · ");toast(msg||"바꿀 견적이 없어요");renderDoc()}
 async function shareOrder(){const t=orderText();if(navigator.share&&!inFrame){try{await navigator.share({text:t});return}catch(e){if(e.name==="AbortError")return}}try{await navigator.clipboard.writeText(t);toast("복사했어요. 공장 카톡방에 붙여넣으세요")}catch(e){dlg("아래 글을 복사해서 보내세요",{text:t,only:true})}}
-function printDoc(){if(inFrame){dlg("이 미리보기 화면에서는 인쇄가 막혀 있어요. 가게 폰·컴퓨터에서 직접 열면 돼요.",{only:true});return}document.body.classList.add("printdoc");window.print();setTimeout(()=>document.body.classList.remove("printdoc"),IOS?90000:1500)}   /* 아이폰은 인쇄 미리보기를 나중에 만들어서 바로 지우면 엉뚱한 화면이 인쇄됨 → afterprint 로 지움 */
+const ordDup=()=>ORD_RECS.filter(r=>{const x=stOf(r);return x!=="cancel"&&ST_I[x]>=ST_I.order}),ordExtras=()=>ORD_RECS.flatMap(r=>(Array.isArray(r.extras)?r.extras:[]).filter(e=>e&&txt(e.name)&&!(e.opt===true&&e.on!==true)).map(e=>txt(e.name)));
+async function orderGate(){if(!ORD_RECS.length)return true;const G=orderGroups(ORD_RECS),dup=ordDup();
+  if(!G.n.some(x=>x>0)){dlg(`발주서에 실을 줄이 하나도 없어서 보낼 수 없어요.${G.skip.length?`\n\n${G.skip.slice(0,6).map(x=>"· "+x).join("\n")}${G.skip.length>6?"\n· …":""}`:""}\n\n견적에서 치수·품목을 채운 뒤 다시 열어 주세요.`,{only:true});return false}   /* 모든 줄이 빠진 발주서는 내보내지 않음 */
+  if(G.skip.length&&!await dlg(`발주서에 넣지 못한 줄이 ${G.skip.length}개 있어요.\n${G.skip.slice(0,6).map(x=>"· "+x).join("\n")}${G.skip.length>6?"\n· …":""}\n\n견적에서 치수·품목을 채운 뒤 보내는 게 안전해요.\n빠진 줄은 빼고 이대로 보낼까요?`,{ok:"빠진 줄 빼고 보내기",no:"취소 (견적 고치기)",focusNo:true}))return false;
+  if(dup.length&&!await dlg(`이미 발주 단계를 지난 견적이 ${dup.length}건 들어 있어요.\n${dup.slice(0,6).map(r=>`· ${txt(r.cust&&r.cust.name)||"이름 없음"} ${txt(r.no)} (${ST_N[stOf(r)]})`).join("\n")}\n\n다시 보내면 같은 물건이 두 번 발주될 수 있어요. 보낼까요?`,{ok:"다시 보내기",no:"취소",focusNo:true}))return false;return true}   /* 발주서 내보내기(글·이미지·인쇄) 전: 빠진 줄, 중복 발주 확인. 취소 기본 */
+async function printDoc(){if(!await orderGate())return;if(inFrame){dlg("이 미리보기 화면에서는 인쇄가 막혀 있어요. 가게 폰·컴퓨터에서 직접 열면 돼요.",{only:true});return}document.body.classList.add("printdoc");window.print();setTimeout(()=>document.body.classList.remove("printdoc"),IOS?90000:1500)}   /* 아이폰은 인쇄 미리보기를 나중에 만들어서 바로 지우면 엉뚱한 화면이 인쇄됨 → afterprint 로 지움 */
 addEventListener("afterprint",()=>document.body.classList.remove("printdoc"));
 
 /* ---------- 관리 탭 (목록 · 손님 · 일정 · 발주 · 통계) ---------- */
@@ -2277,7 +2394,7 @@ function renderCust(){const q=norm($("custSearch").value),M=new Map();SAVED.forE
   $("custCount").textContent=M.size+"명";
   $("custList").innerHTML=list.map(a=>{const c=a[0].cust,deal=a.filter(s=>isDeal(stOf(s))),sum=deal.reduce((x,s)=>x+num(s.grand),0),due=deal.reduce((x,s)=>x+Math.max(0,balOf(s)),0),ph=digits(c.phone);
     return`<div class="win"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(c.name||"이름 없음")} <small style="font-weight:400">${esc(c.suffix||"")}</small></b><span class="mini">견적 ${a.length}건${deal.length?` · 계약 ${deal.length}건`:""}</span></div>
-     <div class="mini">${esc(c.phone||"")}${c.addr?" · "+esc(c.addr):""}${sum?`<br>계약 금액 ${won(sum)}`:""}${due?` · <b style="color:var(--red)">받을 돈 ${won(due)}</b>`:""}</div>
+     <div class="mini">${esc(fmtPhone(c.phone||""))}${c.addr?" · "+esc(c.addr):""}${sum?`<br>계약 금액 ${won(sum)}`:""}${due?` · <b style="color:var(--red)">받을 돈 ${won(due)}</b>`:""}</div>
      <details style="margin-top:6px"><summary class="mini">견적 이력 보기</summary>${a.map(s=>`<div class="tot"><span>${esc(s.cust.date)} · ${esc(s.no)} ${savedBadges(s)}</span><span>${won(s.grand)} <button class="sm" data-copen="${s.id}">열기</button></span></div>`).join("")}</details>
      <div class="btns" style="margin-top:6px">${ph.length>=9?`<a class="btnl sm" href="tel:${ph}">전화</a>`:""}<button class="sm" data-cnew="${a[0].id}">이 손님 새 견적</button></div></div>`}).join("")||`<div class="mini">${M.size?"검색 결과가 없어요.":"저장한 견적이 쌓이면 손님별로 모아서 보여 줘요. (같은 전화번호 = 같은 손님)"}</div>`}
 $("custSearch").addEventListener("input",renderCust);
@@ -2291,7 +2408,7 @@ function renderCal(){const now=new Date();if(!CAL)CAL=[now.getFullYear(),now.get
   let cells="";for(let i=0;i<off;i++)cells+=`<div></div>`;for(let k=1;k<=days;k++){const d=ds(k),n=(by[d]||[]).length;cells+=`<button class="cd${d===today()?" td":""}${d===CALSEL?" sel":""}" data-cd="${d}"><span>${k}</span>${n?`<i>${n}</i>`:""}</button>`}
   $("calHead").textContent=`${y}년 ${m+1}월`;$("calGrid").innerHTML=["일","월","화","수","목","금","토"].map(x=>`<div class="cw">${x}</div>`).join("")+cells;
   const up=recs.filter(s=>CALSEL?jobOf(s.id).idt===CALSEL:jobOf(s.id).idt>=today()).sort((a,b)=>jobOf(a.id).idt.localeCompare(jobOf(b.id).idt)||stopSort(a,b));
-  $("calList").innerHTML=`<div class="mini" style="margin:8px 0">${CALSEL?esc(CALSEL)+" 설치":"다가오는 설치"} ${up.length}건</div>`+up.map(s=>{const j=jobOf(s.id);return`<div class="win"><div style="display:flex;justify-content:space-between;gap:8px"><b>${CALSEL&&num(j.ro)?`${num(j.ro)}번째 · `:""}${esc(j.idt)} ${esc(j.itm)}</b>${savedBadges(s)}</div><div>${esc(s.cust.name||"이름 없음")} · ${esc(s.cust.phone||"")}</div><div class="mini">${esc(s.cust.addr||"")}${j.imemo?"<br>"+esc(j.imemo):""}</div><div class="btns" style="margin-top:6px"><button class="sm p" data-copen="${s.id}">열기</button><button class="sm" data-cics="${s.id}">캘린더에 추가</button>${s.cust.addr?mapLinks(s.cust.addr):""}${CALSEL?`<button class="sm" data-cup="${s.id}" aria-label="앞 순서로">▲</button><button class="sm" data-cdn="${s.id}" aria-label="뒤 순서로">▼</button>`:""}</div></div>`}).join("")+(CALSEL&&up.length>1?`<div class="mini">▲▼로 그날 도는 순서를 정해요. 지도 버튼은 네이버·카카오 지도 앱으로 열려요.</div>`:"")}
+  $("calList").innerHTML=`<div class="mini" style="margin:8px 0">${CALSEL?esc(CALSEL)+" 설치":"다가오는 설치"} ${up.length}건</div>`+up.map(s=>{const j=jobOf(s.id);return`<div class="win"><div style="display:flex;justify-content:space-between;gap:8px"><b>${CALSEL&&num(j.ro)?`${num(j.ro)}번째 · `:""}${esc(j.idt)} ${esc(j.itm)}</b>${savedBadges(s)}</div><div>${esc(s.cust.name||"이름 없음")} · ${esc(fmtPhone(s.cust.phone||""))}</div><div class="mini">${esc(s.cust.addr||"")}${j.imemo?"<br>"+esc(j.imemo):""}</div><div class="btns" style="margin-top:6px"><button class="sm p" data-copen="${s.id}">열기</button><button class="sm" data-cics="${s.id}">캘린더에 추가</button>${s.cust.addr?mapLinks(s.cust.addr):""}${CALSEL?`<button class="sm" data-cup="${s.id}" aria-label="앞 순서로">▲</button><button class="sm" data-cdn="${s.id}" aria-label="뒤 순서로">▼</button>`:""}</div></div>`}).join("")+(CALSEL&&up.length>1?`<div class="mini">▲▼로 그날 도는 순서를 정해요. 지도 버튼은 네이버·카카오 지도 앱으로 열려요.</div>`:"")}
 $("calNav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!CAL)return;if(b.dataset.cm==="all"){exportIcs(calRecs().filter(s=>jobOf(s.id).idt>=today()));return}let[y,m]=CAL;m+=+b.dataset.cm;if(m<0){m=11;y--}if(m>11){m=0;y++}CAL=[y,m];CALSEL="";renderCal()});
 $("calGrid").addEventListener("click",e=>{const b=e.target.closest("[data-cd]");if(!b)return;CALSEL=CALSEL===b.dataset.cd?"":b.dataset.cd;renderCal()});
 $("calList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.copen)openSaved(+b.dataset.copen);if(b.dataset.cics){const s=recOf(+b.dataset.cics);if(s)exportIcs([s])}if(b.dataset.cmap){const s=recOf(+b.dataset.cmap);if(s)openMap(s.cust.addr)}if(b.dataset.cup)moveStop(+b.dataset.cup,-1);if(b.dataset.cdn)moveStop(+b.dataset.cdn,1)});
@@ -2368,8 +2485,8 @@ renderDoc=function(){if(RPT&&!CMP.length&&!ORD_RECS.length){$("docTitle").textCo
   $("docTitle").textContent="발주서 (금액 없이 규격·수량만)";renderOrderDoc()};
 const showOrder0=showOrder;showOrder=function(recs){CMP=[];RPT=null;showOrder0(recs)};function signReportCur(){if(RPT)signReport(RPT)}
 $("docOpts").addEventListener("click",e=>{const b=e.target.closest("[data-cpick]");if(!b)return;const r=recOf(+b.dataset.cpick);if(r)pickCompare(r)});
-async function shareDoc(){const t=RPT&&!CMP.length&&!ORD_RECS.length?`[${S.shopName}] 설치 완료 확인\n${txt(RPT.cust.name)}님 (${RPT.no})\n설치일 ${(jobOf(RPT.id)||{}).idt||today()}${warrEnd(jobOf(RPT.id))?"\n보증 "+warrEnd(jobOf(RPT.id))+"까지":""}\n문의: ${S.shopPhone}`:CMP.length&&!ORD_RECS.length?compareText():orderText();if(navigator.share&&!inFrame){try{await navigator.share({text:t});return}catch(e){if(e.name==="AbortError")return}}try{await navigator.clipboard.writeText(t);toast("복사했어요. 카톡에 붙여넣으세요")}catch(e){dlg("아래 글을 복사해서 보내세요",{text:t,only:true})}}
-async function docImage(){try{await loadScript("lib/html2canvas.min.js")}catch(e){dlg("이미지로 만들려면 인터넷 연결이 필요해요. '글로 보내기'를 써 주세요.",{only:true});return}
+async function shareDoc(){if(!await orderGate())return;const t=RPT&&!CMP.length&&!ORD_RECS.length?`[${S.shopName}] 설치 완료 확인\n${txt(RPT.cust.name)}님 (${RPT.no})\n설치일 ${(jobOf(RPT.id)||{}).idt||today()}${warrEnd(jobOf(RPT.id))?"\n보증 "+warrEnd(jobOf(RPT.id))+"까지":""}\n문의: ${S.shopPhone}`:CMP.length&&!ORD_RECS.length?compareText():orderText();if(navigator.share&&!inFrame){try{await navigator.share({text:t});return}catch(e){if(e.name==="AbortError")return}}try{await navigator.clipboard.writeText(t);toast("복사했어요. 카톡에 붙여넣으세요")}catch(e){dlg("아래 글을 복사해서 보내세요",{text:t,only:true})}}
+async function docImage(){if(!await orderGate())return;try{await loadScript("lib/html2canvas.min.js")}catch(e){dlg("이미지로 만들려면 인터넷 연결이 필요해요. '글로 보내기'를 써 주세요.",{only:true});return}
   toast("이미지 만드는 중…");const el=$("docView"),ow=el.style.width;el.style.width="720px";let c;try{c=await html2canvas(el,{scale:imgScale(el),backgroundColor:"#ffffff",windowWidth:800})}finally{el.style.width=ow}
   const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob||blob.size<100){dlg("이미지를 만들지 못했어요. 다시 눌러 주세요.\n안 되면 '글로 보내기'를 써 주세요.",{only:true});return}   /* 빈 파일이 나가지 않게 */
   const name=(CMP.length&&!ORD_RECS.length?"compare":RPT&&!ORD_RECS.length?"report":"order")+"-"+today()+".png",file=new File([blob],name,{type:"image/png"});
@@ -2467,7 +2584,7 @@ async function loanDlg(id){const x=id?LOANS.find(y=>y.id===id):null;if(id&&!x)re
   if(setLoans(a=>{const i=a.findIndex(y=>y.id===o.id);if(i>=0)a[i]=o;else a.push(o)}))toast("대여를 적었어요");renderLoans()}
 function renderLoans(){const td=today(),out=LOANS.filter(l=>!l.back).sort((a,b)=>(a.due||"9").localeCompare(b.due||"9")),back=LOANS.filter(l=>l.back).sort((a,b)=>b.back.localeCompare(a.back)).slice(0,10),late=out.filter(l=>l.due&&l.due<td).length;
   $("loanCount").textContent=out.length?`나가 있음 ${out.length}${late?` · 늦음 ${late}`:""}`:"없음";
-  const row=l=>{const ph=digits(l.phone);return`<div class="win"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(l.item)}</b>${l.back?`<span class="mini">${esc(l.back)} 돌아옴</span>`:l.due&&l.due<td?`<span class="chip warn">${esc(l.due)}까지였어요</span>`:l.due?`<span class="chip">${esc(l.due)}까지</span>`:""}</div><div class="mini">${esc(l.who)}${l.phone?" · "+esc(l.phone):""} · ${esc(l.out)} 빌려줌${l.memo?"<br>"+esc(l.memo):""}</div><div class="btns" style="margin-top:6px">${l.back?"":`<button class="sm p" data-lback="${esc(l.id)}">돌아왔어요</button>`}${!l.back&&ph.length>=9?`<a class="btnl sm" href="tel:${ph}">전화</a>`:""}<button class="sm ghost" data-ledit="${esc(l.id)}">고치기</button></div></div>`};
+  const row=l=>{const ph=digits(l.phone);return`<div class="win"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(l.item)}</b>${l.back?`<span class="mini">${esc(l.back)} 돌아옴</span>`:l.due&&l.due<td?`<span class="chip warn">${esc(l.due)}까지였어요</span>`:l.due?`<span class="chip">${esc(l.due)}까지</span>`:""}</div><div class="mini">${esc(l.who)}${l.phone?" · "+esc(fmtPhone(l.phone)):""} · ${esc(l.out)} 빌려줌${l.memo?"<br>"+esc(l.memo):""}</div><div class="btns" style="margin-top:6px">${l.back?"":`<button class="sm p" data-lback="${esc(l.id)}">돌아왔어요</button>`}${!l.back&&ph.length>=9?`<a class="btnl sm" href="tel:${ph}">전화</a>`:""}<button class="sm ghost" data-ledit="${esc(l.id)}">고치기</button></div></div>`};
   $("loanList").innerHTML=(out.map(row).join("")||`<div class="mini">손님에게 빌려준 샘플 책을 적어 두면 돌려받을 날이 지났을 때 '오늘' 화면에 알려 줘요.</div>`)+(back.length?`<details style="margin-top:6px"><summary class="mini">돌아온 것 ${back.length}건</summary>${back.map(row).join("")}</details>`:"")}
 $("loanList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.lback){const id=b.dataset.lback;setLoans(a=>{const x=a.find(y=>y.id===id);if(x)x.back=today()});toast("돌아온 것으로 적었어요");renderLoans()}if(b.dataset.ledit)loanDlg(b.dataset.ledit)});
 
@@ -2521,15 +2638,15 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden||!(S.pin||
 /* g: "탭" 또는 "탭|찾을 글" , 관리 탭은 "saved:보기|찾을 글" */
 const FEATURES=[
  ["견적 만들기","창 추가","창문 칸의 '+ 창 추가'를 누르고 위치, 가로·세로, 원단, 주름 종류를 고르면 금액이 바로 나와요.","quote|+ 창 추가","창문 사이즈 치수"],
- ["견적 만들기","방 단위로 한꺼번에 추가","'+ 방 단위로 추가'에서 방(거실, 안방…)과 창 개수를 고르면 여러 줄이 한 번에 생겨요. 속커튼도 같이 넣을 수 있어요.","quote|+ 방 단위로 추가","방 거실 안방"],
- ["견적 만들기","레이저 줄자 치수 붙여넣기","줄자 앱에서 치수를 복사한 뒤, 창 오른쪽 '⋯' → '치수 붙여넣기'를 누르면 가로·세로가 들어가요.","quote|창문","레이저 줄자 복사"],
- ["견적 만들기","mm ↔ cm 바꾸기","창 '⋯' → '단위 바꾸기'를 누르면 그 창의 치수가 mm와 cm 사이에서 바뀌어요. 기본 단위는 설정 → 계산 기준에서 정해요.","quote|창문","단위 밀리 센티"],
- ["견적 만들기","모든 창에 같은 원단","창 하나에 원단을 고른 뒤 '⋯' → '모든 창에 적용'을 누르면 다른 창에도 같은 원단·주름이 들어가요.","quote|창문","일괄 전체 적용"],
+ ["견적 만들기","방 단위로 한꺼번에 추가","'방별로 창 여러 개 추가'에서 방(거실, 안방…)과 창 개수를 고르면 여러 줄이 한 번에 생겨요. 속커튼도 같이 넣을 수 있어요.","quote|방별로 창 여러 개 추가","방 거실 안방"],
+ ["견적 만들기","레이저 줄자 치수 붙여넣기","줄자 앱에서 치수를 복사한 뒤, 창 아래 '더 보기' → '측정기 값 붙여넣기'를 누르면 가로·세로가 들어가요.","quote|창문","레이저 줄자 복사"],
+ ["견적 만들기","mm ↔ cm 바꾸기","창 '더 보기' → '단위 바꾸기'를 누르면 그 창의 치수가 mm와 cm 사이에서 바뀌어요. 기본 단위는 설정 → 계산 기준에서 정해요.","quote|창문","단위 밀리 센티"],
+ ["견적 만들기","모든 창에 같은 원단","창 하나에 원단을 고른 뒤 '더 보기' → '이 설정을 다른 창에도 똑같이'를 누르면 다른 창에도 같은 원단·주름이 들어가요.","quote|창문","일괄 전체 적용"],
  ["견적 만들기","속커튼 (속지)","창의 '+속지'를 누르면 같은 크기로 속커튼 줄이 생겨요. 겉지 크기를 바꾸면 속지도 따라가요.","quote|창문","속지 이중"],
- ["견적 만들기","창 복사 · 붙여넣기 · 순서 바꾸기","창 '⋯'에서 복사, 위로·아래로 옮기기를 할 수 있어요. 복사한 창은 다른 견적에서 '복사한 창 붙여넣기'로 넣어요.","quote|창문","복사 순서 이동"],
+ ["견적 만들기","창 복사 · 붙여넣기 · 순서 바꾸기","창 '더 보기'에서 복사, 위로·아래로 옮기기, 줄 삭제를 할 수 있어요. 복사한 창은 다른 견적에서 '복사한 창 붙여넣기'로 넣어요.","quote|창문","복사 순서 이동"],
  ["견적 만들기","실측 사진 · 그리기","창마다 사진을 찍어 두고 화살표·치수·글씨를 그릴 수 있어요. 사진은 이 기기에만 저장되고 백업 파일에 같이 들어가요.","quote|창문","사진 카메라 실측 메모"],
- ["견적 만들기","추가 항목 · 묶음 상품","레일, 철거비 같은 것은 '추가 항목'에 넣어요. 자주 쓰는 묶음은 '묶음'으로 한 번에 넣어요.","quote|추가 항목","레일 철거 부자재 묶음"],
- ["견적 만들기","할인 · 할인 규칙","'할인 · 부가세' 칸에서 금액이나 %로 할인해요. '규칙'에 정해 두면 '할인 규칙 적용' 한 번으로 들어가요.","quote|할인 · 부가세","할인 에누리 규칙"],
+ ["견적 만들기","추가 항목 · 묶음 상품","레일, 철거비 같은 것은 '추가 항목'에 넣어요. 자주 쓰는 묶음은 '묶음 상품 넣기'로 한 번에 넣어요.","quote|추가 항목","레일 철거 부자재 묶음"],
+ ["견적 만들기","할인 · 할인 규칙","'할인 · 부가세' 칸에서 금액이나 %로 할인해요. '할인 규칙 수정'에 정해 두면 '할인 규칙 적용' 한 번으로 들어가요.","quote|할인 · 부가세","할인 에누리 규칙"],
  ["견적 만들기","부가세 포함 · 별도","'할인 · 부가세' 칸에서 고르면 견적서 표시와 금액 계산이 바뀌어요.","quote|할인 · 부가세","부가세 VAT 별도 포함"],
  ["견적 만들기","1폭 단가 직접 넣기","단가표에 없는 원단은 그 창의 '1폭 단가'에 부가세 별도 금액을 직접 적어요.","quote|창문","단가 직접 가격"],
  ["견적 만들기","원가 · 마진 보기 (사장님만)","'원가·마진 보기'를 누르면 원가와 남는 돈이 보여요. 손님에게 보내는 견적서에는 절대 안 나와요.","quote|원가·마진 보기","원가 마진 이익"],
@@ -2583,7 +2700,7 @@ const FEATURES=[
  ["설정","폰 바꿀 때 (자료 옮기기)","설정 맨 위 '백업 · 폰 바꿀 때'에서 옛 폰은 '지금 백업하기' → 파일에 저장(iCloud Drive), 새 폰은 '새 폰에서 불러오기'. 사진까지 옮겨져요.","set|백업","폰 교체 기기 변경 새폰 아이폰 옮기기 이전 분실"],
  ["설정","백업 파일 저장 · 되살리기","설정 → 백업에서 '백업 파일 저장'을 일주일에 한 번 해 주세요. 휴대폰을 바꾸면 '파일에서 불러오기'로 되살려요.","set|백업","백업 복원 휴대폰 교체"],
  ["설정","업데이트","새 버전이 나오면 위에 '업데이트' 안내가 떠요. 설정 → 앱 버전 → '업데이트 확인'으로도 확인해요.","set|앱 버전","업데이트 버전"],
- ["설정","처음 상태로 돌리기","설정 → 백업 맨 아래 '처음 상태로'는 모든 자료를 지워요. 꼭 백업 파일을 먼저 저장하세요.","set|백업","초기화 지우기"]
+ ["설정","이 기기의 모든 자료 지우기","설정 맨 아래 '위험 구역'의 '이 기기의 모든 자료 지우기'는 이 기기에 있는 단가표·설정·견적을 모두 지워요. 꼭 백업 파일을 먼저 저장하세요.","set|위험 구역","초기화 지우기 처음 상태로"]
 ].map(([c,n,h,g,k],i)=>({i,c,n,h,g,k}));
 const CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
 const choOf=s=>{let o="";for(const ch of String(s??"")){const c=ch.charCodeAt(0);o+=c>=0xAC00&&c<=0xD7A3?CHO[Math.floor((c-0xAC00)/588)]:/\s/.test(ch)?"":ch.toLowerCase()}return o};
@@ -2764,7 +2881,11 @@ function styRank(){C=Q&&Q.ps?Object.assign({},S,Q.ps):S;const pool=styPool(),a=S
   const pr=pool.map(x=>({x,v:num(pokPrice(x.f).v)})).filter(y=>y.v>0).sort((p,q)=>p.v-q.v),band=new Map();
   if(pr.length>=3){const first=new Map();pr.forEach((y,i)=>{if(!first.has(y.v))first.set(y.v,i)});pr.forEach(y=>band.set(y.x.k,Math.min(2,Math.floor(first.get(y.v)*3/pr.length))))}   /* 같은 가격은 같은 가격대 (첫 자리 기준, 한 번만 훑음) */
   const sc=pool.map(x=>({...x,s:styScore(x,a,band),v:num(pokPrice(x.f).v),u:USE[x.f.code]||0})).sort((p,q)=>q.s-p.s||(q.f.img?1:0)-(p.f.img?1:0)||q.u-p.u||(p.v>0?p.v:1e15)-(q.v>0?q.v:1e15));
-  if(a.bud)sc.sort((p,q)=>(p.v>0?0:1)-(q.v>0?0:1));const good=sc.filter(x=>x.s>0);return(good.length>=3?good:sc).slice(0,5).map(x=>({...x,alt:x.s<=0&&Object.values(a).some(Boolean)}))}
+  if(a.bud)sc.sort((p,q)=>(p.v>0?0:1)-(q.v>0?0:1));const good=sc.filter(x=>x.s>0);return(good.length>=3?good:sc).slice(0,5).map(x=>({...x,b:band.get(x.k),alt:x.s<=0&&Object.values(a).some(Boolean)}))}
+/* 추천 원단이 손님이 고른 조건과 다른 점 (표시만. 순위·금액은 그대로) */
+function styMiss(x){const a=STY.a,o=[],N={mood:"분위기",tone:"색",light:"빛 가림"};["mood","tone","light"].forEach(k=>{if(a[k]&&!x.t.includes(a[k]))o.push(N[k])});
+  if(a.room&&!a.light){const rl=ROOM_LIGHT[a.room],lt=x.t.find(c=>TG_G[c]==="light");if(rl&&lt&&lt!==rl)o.push(`${ROOM_N[a.room]}에 권하는 빛 가림`)}
+  if(a.bud){const bi={lo:0,mid:1,hi:2}[a.bud];if(!(x.v>0))o.push("가격대 (가격 상담 필요)");else if(x.b!=null&&x.b!==bi)o.push("가격대")}return o}
 async function styleRec(){if(STY)closeSty();if(styBlocked())return;if(Q.rvAsk){askRv();return}closeOwner();const pool=styPool();
   if(!pool.length){if(await dlg("손님 추천에 쓸 원단이 아직 없어요.\n원단 화면 → '스타일 태그·사진'에서 많이 쓰는 원단에 분위기·색·빛 가림을 눌러 주세요.",{ok:"태그 넣으러 가기"})){go("fabric");openTagBox()}return}
   const sw=sizedWins();STY={step:0,a:{},size:{w:"",h:"",n:1,t:0},mode:sw.length?"quote":"size",pick:null,list:[],ph:{}};
@@ -2780,8 +2901,8 @@ const styBlocked=()=>!!($("appLk")||$("rjBlk")||($("lockBlk")&&!$("lockBlk").cla
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&STY&&!$("dlg")&&!styBlocked()){const d=$("styl");if(d&&!d.classList.contains("hidden")){e.preventDefault();closeSty()}}});
 function closeSty(){clearTimeout(STY_T);const d=$("styl");if(d)d.classList.add("hidden");document.body.classList.remove("stylOpen");if(STY&&STY.inert&&!styBlocked())STY.inert.forEach(c=>c.inert=false);STY=null}   /* 잠금 화면이 떠 있으면 뒤 화면은 그대로 막아 둠 */
 function styReinert(){if(STY&&STY.inert)STY.inert.forEach(c=>c.inert=true)}
-const styImg=(f,big)=>{if(STY&&f.img&&STY.ph[f.img])return`<img src="${esc(STY.ph[f.img])}" alt="">${big?"":`<em class="swl">견본 사진</em>`}`;const t=tgOf(f).find(c=>TG_G[c]==="tone"),sp=t&&t!=="co"?SPH(t):"";   /* 컬러 원단은 한 가지 색 방 사진이 오해를 줘서 색 그림으로 */   /* 견본 사진이 없으면: 같은 색 계열 방 사진 + 이 원단 색 동그라미 + '분위기 예시' (진짜 견본이 아님을 꼭 표시) */
-  return sp?`<img src="${sp}" alt=""><i class="swdot" style="background:${swCol(f)}"></i><em class="swl">분위기 예시</em>`:swSvg(swCol(f))+(big?"":`<em class="swl">색상 예시</em>`)};   /* 사진 없는 원단의 그림은 진짜 견본이 아님을 꼭 표시 (20차 A) */
+const styImg=(f,big)=>{if(STY&&f.img&&STY.ph[f.img])return`<img src="${esc(STY.ph[f.img])}" alt=""><em class="swl">견본 사진</em>`;const t=tgOf(f).find(c=>TG_G[c]==="tone"),sp=t&&t!=="co"?SPH(t):"";   /* 컬러 원단은 한 가지 색 방 사진이 오해를 줘서 색 그림으로 */   /* 견본 사진이 없으면: 같은 색 계열 방 사진 + 이 원단 색 동그라미 + '분위기 예시' (진짜 견본이 아님을 꼭 표시) */
+  return sp?`<img src="${sp}" alt=""><i class="swdot" style="background:${swCol(f)}"></i><em class="swl">분위기 예시${big?" (이 원단 사진 아님)":""}</em>`:swSvg(swCol(f))+`<em class="swl">색상 예시${big?" (이 원단 사진 아님)":""}</em>`};   /* 사진 없는 원단의 그림은 진짜 견본이 아님을 꼭 표시 (20차 A) */
 const SPH=k=>{const v=window.STY_PHOTOS&&window.STY_PHOTOS[k];return typeof v==="string"&&/^data:image\/jpeg;base64,/.test(v)?v:""};   /* 질문 사진 (앱 안에 넣은 무료 사진) */
 function optPic(q,c){const sp=SPH(c);if(q.k==="room")return sp?`<img src="${sp}" alt="">`:`<span class="ico">${icoSvg(c)}</span>`;
   if(q.k==="mood"){const f=styPool().find(x=>x.t.includes(c)&&x.f.img&&STY.ph[x.f.img]);if(f)return`<img src="${esc(STY.ph[f.f.img])}" alt=""><em class="swl">견본 사진</em>`;return sp?`<img src="${sp}" alt="">`:moodSvg(c)}
@@ -2801,7 +2922,7 @@ function drawSty(){const d=$("styl");if(!d||!STY)return;const n=SQ.length;
       bN=`<button class="${STY.mode==="quote"?"":"p"}" data-sy="useNew">${szOk?"이 크기로 견적에 추가":"새 창에 이 원단 넣기"}${szOk&&G?`<small>${G.add?`+약 ${man(G.g)} · 넣은 뒤 합계 약 ${man(G.tot)}`:`넣은 뒤 합계 약 ${man(G.tot)}`}</small>`:`<small>가로·세로는 견적 화면에서 넣어요</small>`}</button>`;
     d.innerHTML=`<div class="sbar2"><button class="sm ghost" data-sy="list">‹ 추천 목록</button><span></span><button class="sm ghost" data-sy="close" aria-label="닫기">✕</button></div>
     <div class="sbody sin sdet"><div class="sdl"><div class="sbig">${styImg(x.f,1)}</div><div class="ssrc ${ph?"":"no"}">${ph?"등록한 견본 사진 · 화면 색은 실제와 다를 수 있어요":"분위기 예시예요 (이 원단 사진이 아님) · 동그라미가 대략의 색 · 견본책으로 꼭 확인해 주세요"}</div></div>
-    <div class="sdr"><div class="sname">${esc(x.f.name||x.f.code)}</div><div class="mini">${esc([x.f.book,x.f.code].filter(Boolean).join(" · "))}</div><div class="stags">${x.t.map(c=>`<span>${esc(TG_N.get(c))}</span>`).join("")}</div>
+    <div class="sdr"><div class="sname">${esc(x.f.name||x.f.code)}</div><div class="mini">${esc([x.f.book,x.f.code].filter(Boolean).join(" · "))}</div><div class="stags">${x.t.map(c=>`<span>${esc(TG_N.get(c))}</span>`).join("")}</div>${styMiss(x).length?`<span class="smiss" id="sdMiss">고른 조건과 다른 점: ${esc(styMiss(x).join(" · "))}</span>`:""}
     ${G?`<div class="sprice"><span class="sptl">${STY.mode==="quote"?"지금 견적 전체 예상 금액":G.add?"이 창을 더하면 늘어나는 금액":"이 창 예상 금액"}</span>약 ${man(G.g)} <span class="mini">${R.note}</span></div>`:`<div class="sprice none">${num(pokPrice(x.f).v)>0?(STY.mode==="size"?"가로·세로를 넣으면 금액이 나와요":""):"가격 상담이 필요한 원단이에요"}</div>`}
     <div class="sact">${STY.mode==="quote"?bA+bN:bN+bA}</div>
     <p class="mini" style="margin-top:10px;text-align:center">넣은 뒤에도 '되돌리기'로 원래대로 돌릴 수 있어요.</p></div></div>`;return}STY.pick=null}
@@ -2822,9 +2943,9 @@ function styRes(){STY.list=styRank();STY._base=null;const L=STY.list.map(x=>({..
   const ov=STY.mode==="quote"?curWins().filter(({w})=>num(w.pokOverride)>0).length:0,ins=Q.instFree===true?"설치비 무료":"설치비 포함",dc=num(Q.dVal)>0?" · 할인 반영":"";
   const note=`${STY.mode==="quote"?`창 ${curWins().length}개 · 추가 항목${dc}`:`창 ${styN()}개 · ${esc(tp.name)}${styBase()>0?" · 지금 견적에 더한 차이":""}${dc}`} · ${ins}${vt?" · "+vt:""}${ov?` · 1폭 금액을 직접 넣은 창 ${ov}개는 그 금액 그대로`:""} · 실측 후 달라질 수 있어요`;
   const head=STY.mode==="quote"?"지금 견적 전체 예상 금액":styBase()>0?"이 창을 더하면 늘어나는 금액":"이 창 예상 금액";
-  const range=rng?`<span class="sptl">${head}</span><b>${STY.mode!=="quote"&&styBase()>0?"+":""}${rng}</b><span class="mini">${note}</span>`:`<span class="mini ${z&&z.st==="bad"||half?"warn":""}">${z&&z.st==="bad"?`가로·세로를 확인해 주세요 (${unit==="mm"?"200~15,000mm · 세로 6,000mm까지":"20~1,500cm · 세로 600cm까지"})`:half?"세로가 빈 창이 있어서 금액을 낼 수 없어요. 견적에서 세로를 넣어 주세요":"창 크기를 넣으면 금액 범위가 나와요"}</span>`;
+  const range=rng?`<span class="sptl">${head}${gs.length>1&&mn!==mx?` · 추천 원단 ${gs.length}개 중 가장 낮은 것~높은 것`:gs.length>1?` · 추천 원단 ${gs.length}개 모두 비슷`:""}</span><b>${STY.mode!=="quote"&&styBase()>0?"+":""}${rng}</b><span class="mini">${note}</span>`:`<span class="mini ${z&&z.st==="bad"||half?"warn":""}">${z&&z.st==="bad"?`가로·세로를 확인해 주세요 (${unit==="mm"?"200~15,000mm · 세로 6,000mm까지":"20~1,500cm · 세로 600cm까지"})`:half?"세로가 빈 창이 있어서 금액을 낼 수 없어요. 견적에서 세로를 넣어 주세요":"창 크기를 넣으면 금액 범위가 나와요"}</span>`;
   const sel=Object.values(STY.a);
-  const cards=L.map((x,i)=>`<button class="scard" data-pk="${x.k}"${x.g?` data-g="${x.g.g}" data-t="${x.g.tot}"`:""} style="--i:${i}"><span class="pic">${styImg(x.f)}</span><span class="sct"><b>${esc(x.f.name||x.f.code)}</b><span class="stags">${x.t.filter(c=>sel.includes(c)).map(c=>`<span class="m">✓ ${esc(TG_N.get(c))}</span>`).join("")}${x.t.filter(c=>!sel.includes(c)).map(c=>`<span>${esc(TG_N.get(c))}</span>`).join("")}</span>${x.g?`<span class="scp">${x.g.add?"+":""}약 ${man(x.g.g)}</span>`:num(pokPrice(x.f).v)>0?"":`<span class="scp none">가격 상담 필요</span>`}${x.alt?`<span class="salt">다른 조건의 대안</span>`:""}</span></button>`).join("");
+  const cards=L.map((x,i)=>`<button class="scard" data-pk="${x.k}"${x.g?` data-g="${x.g.g}" data-t="${x.g.tot}"`:""} style="--i:${i}"><span class="pic">${styImg(x.f)}</span><span class="sct"><b>${esc(x.f.name||x.f.code)}</b><span class="stags">${x.t.filter(c=>sel.includes(c)).map(c=>`<span class="m">✓ ${esc(TG_N.get(c))}</span>`).join("")}${x.t.filter(c=>!sel.includes(c)).map(c=>`<span>${esc(TG_N.get(c))}</span>`).join("")}</span>${x.g?`<span class="scp">${x.g.add?"+":""}약 ${man(x.g.g)}</span>`:num(pokPrice(x.f).v)>0?"":`<span class="scp none">가격 상담 필요</span>`}${styMiss(x).length?`<span class="smiss">고른 조건과 다른 점: ${esc(styMiss(x).join(" · "))}</span>`:""}${x.alt?`<span class="salt">다른 조건의 대안</span>`:""}</span></button>`).join("");
   const need=L.map(x=>x.f.img).filter(id=>id&&!(id in STY.ph));if(need.length){const S0=STY;styLoad(need).then(()=>{if(STY!==S0||STY.step<SQ.length)return;if(STY.pick!=null){drawSty();return}const c=document.querySelector("#styl .scards");if(c)c.innerHTML=styRes().cards})}   /* 고른 원단 사진은 그때 불러옴 */
   return{L,sw,tp,unit,vt,man,range,cards,note}}
 let STY_T=0;
@@ -2903,7 +3024,7 @@ async function fabImgPick(file,cb){if(!file)return;try{const d=await shrink(file
 const UNDO=[];
 function pushUndo(label){UNDO.push({q:structuredClone(Q),label,did:Q.did});if(UNDO.length>20)UNDO.shift();showUndo(label)}
 function showUndo(label){let u=$("undoBar");if(!u){u=document.createElement("div");u.id="undoBar";document.body.appendChild(u)}u.innerHTML=`<span>${esc(label)}</span><button onclick="undo()">되돌리기</button>`;u.classList.add("on");clearTimeout(showUndo.t);showUndo.t=setTimeout(()=>u.classList.remove("on"),7000)}
-function undo(){const x=UNDO.pop();const u=$("undoBar");if(u)u.classList.remove("on");if(!x)return;if(x.q&&Q&&x.q.id!=null&&x.q.id===Q.id)["base","sv","savedAt","grand","snap","revs","id","no","ps","rv","txm"].forEach(k=>{if(k in Q)x.q[k]=Q[k];else delete x.q[k]});Q=x.q;syncC();bindCust();renderWins();renderExtras();render();toast("되돌렸어요")}
+function undo(){const x=UNDO.pop();const u=$("undoBar");if(u)u.classList.remove("on");if(!x)return;if(x.q&&Q&&x.q.id!=null&&x.q.id===Q.id)["base","sv","savedAt","grand","snap","revs","id","no","ps","rv","txm"].forEach(k=>{if(k in Q)x.q[k]=Q[k];else delete x.q[k]});const fx=FIXSET.size&&FIX_DID===x.q.did;Q=x.q;syncC();bindCust();renderWins();renderExtras();if(fx)fixMark(validate(calcAll()).filter(e=>e[0]==="err"));render();toast("되돌렸어요")}   /* 되돌리면 칸 번호가 달라질 수 있어, 표시 중이었다면 지금 오류 기준으로 다시 표시 */
 
 /* ---------- 방 단위 빠른 추가 ---------- */
 const ROOMS=["거실","안방","작은방1","작은방2","작은방3","주방","드레스룸","아이방","서재"];
@@ -2972,7 +3093,10 @@ async function bundleMenu(){const p=dlg("묶음: 자주 넣는 추가 항목을 
 /* ---------- 할인 규칙 (적용 버튼을 눌러야만 들어감) ---------- */
 let DRULES=(()=>{const a=LS.get("drules",[]);return Array.isArray(a)?a.filter(r=>r&&typeof r==="object").map(r=>({by:r.by==="amt"?"amt":"win",min:num(r.min),dType:r.dType==="pct"?"pct":"won",dVal:num(r.dVal)})).filter(r=>r.min>0&&r.dVal>0).slice(0,10):[]})();
 function bestRule(R){const nw=Q.wins.filter(w=>!w.inner&&R.wins[Q.wins.indexOf(w)].ok).length;const ok=DRULES.filter(r=>r.by==="win"?nw>=r.min:R.sub>=r.min);if(!ok.length)return null;const val=r=>r.dType==="pct"?R.sub*r.dVal/100:r.dVal;return ok.sort((a,b)=>val(b)-val(a))[0]}
-function applyRule(){const r=bestRule(calcAll());if(!r){toast("맞는 할인 규칙이 없어요");return}pushUndo("할인 규칙 적용");Q.dType=r.dType;Q.dVal=String(r.dVal);bindCust();render();toast(`할인 규칙: ${r.by==="win"?`창 ${r.min}개 이상`:`${won(r.min)} 이상`} → ${r.dType==="pct"?r.dVal+"%":won(r.dVal)}`)}
+async function applyRule(){const r=bestRule(calcAll());if(!r){toast("맞는 할인 규칙이 없어요");return}
+  const o=[Q.dType,Q.dVal],g0=calcAll().grand;let g1=g0;try{Q.dType=r.dType;Q.dVal=String(r.dVal);g1=calcAll().grand}finally{Q.dType=o[0];Q.dVal=o[1]}   /* 미리 보기: 계산만 해 보고 견적은 그대로 */
+  if(!await dlg(`할인 규칙을 적용할까요?\n\n규칙: ${r.by==="win"?`창 ${r.min}개 이상`:`${won(r.min)} 이상`} → ${r.dType==="pct"?r.dVal+"%":won(r.dVal)} 할인\n지금 합계 ${won(g0)} → 적용하면 ${won(g1)} (${g1<=g0?"−"+won(g0-g1):"+"+won(g1-g0)})${num(o[1])>0?`\n지금 넣어 둔 할인(${o[0]==="pct"?o[1]+"%":won(num(o[1]))})은 이 규칙으로 바뀌어요.`:""}\n\n저장된 견적·입금·서명은 저장을 누르기 전까지 그대로예요.`,{ok:"적용",no:"취소",focusNo:true}))return;
+  pushUndo("할인 규칙 적용");Q.dType=r.dType;Q.dVal=String(r.dVal);bindCust();render();toast(`할인 규칙: ${r.by==="win"?`창 ${r.min}개 이상`:`${won(r.min)} 이상`} → ${r.dType==="pct"?r.dVal+"%":won(r.dVal)}`)}
 async function editRules(){const row=(r,k)=>`<div class="row" data-dr="${k}"><div><select data-f="by"><option value="win" ${r.by==="win"?"selected":""}>창 개수 이상</option><option value="amt" ${r.by==="amt"?"selected":""}>합계 금액 이상</option></select></div><div style="flex:0 0 90px"><input data-f="min" inputmode="numeric" value="${r.min||""}" placeholder="기준"></div><div style="flex:0 0 80px"><select data-f="dType"><option value="pct" ${r.dType==="pct"?"selected":""}>%</option><option value="won" ${r.dType==="won"?"selected":""}>원</option></select></div><div style="flex:0 0 90px"><input data-f="dVal" inputmode="numeric" value="${r.dVal||""}" placeholder="할인"></div></div>`;
   const rs=DRULES.concat([{by:"win",min:"",dType:"pct",dVal:""},{by:"amt",min:"",dType:"won",dVal:""}]).slice(0,10);const p=dlg("할인 규칙: 조건이 맞으면 견적 화면의 '할인 규칙 적용' 버튼으로 넣어요. (저절로 바뀌지 않아요) 비운 줄은 지워요.",{html:rs.map(row).join(""),ok:"저장"});const box=$("dlg");if(!await p)return;
   const n=[...box.querySelectorAll("[data-dr]")].map(el=>{const g=f=>el.querySelector(`[data-f=${f}]`).value;return{by:g("by"),min:num(g("min")),dType:g("dType"),dVal:num(g("dVal"))}}).filter(r=>r.min>0&&r.dVal>0&&!(r.dType==="pct"&&r.dVal>100));if(LS.set("drules",n)){DRULES=n;toast(`할인 규칙 ${n.length}개를 저장했어요`)}}
@@ -3000,7 +3124,7 @@ async function addBA(files){const rec=recOf(BA_ID);if(!rec||!files.length)return
   setJob(rec.id,j=>{j.ba=j.ba||{b:[],a:[]};j.ba[BA_SIDE]=(j.ba[BA_SIDE]||[]).concat(ids).slice(-12)});renderJob();toast(`사진 ${ids.length}장을 넣었어요`)}
 function loadJobMedia(){const rec=Q.id&&recOf(Q.id),j=rec&&jobOf(rec.id);if(!j||!j.ba)return;const miss=[...(j.ba.b||[]),...(j.ba.a||[])].filter(id=>!MED.has(id));if(miss.length)Promise.all(miss.map(mGet)).then(()=>renderJob())}
 function reportHTML(rec){const j=jobOf(rec.id)||blankJob(),R=calcFor(rec),items=(rec.wins||[]).filter(w=>w.fab||w.bl||num(w.bprice)),we=warrEnd(j),ph=ids=>(ids||[]).map(id=>MED.get(id)?`<img src="${medSrc(id)}" alt="" style="width:31%;margin:1%;border-radius:4px">`:"").join("");
-  return`<h3 style="letter-spacing:4px">설치 완료 확인서</h3><div class="qno">${esc(S.shopName)} · TEL ${esc(S.shopPhone)}</div><table class="items"><tbody><tr><th style="width:90px">고객</th><td>${esc(rec.cust.name)} ${esc(rec.cust.suffix||"님")} · ${esc(rec.cust.phone)}</td></tr><tr><th>현장</th><td>${esc(rec.cust.addr)}</td></tr><tr><th>설치일</th><td>${esc(j.idt||today())}</td></tr><tr><th>견적번호</th><td>${esc(rec.no)}</td></tr>${we?`<tr><th>보증 기간</th><td>${esc(we)}까지</td></tr>`:""}</tbody></table>
+  return`<h3 style="letter-spacing:4px">설치 완료 확인서</h3><div class="qno">${esc(S.shopName)} · TEL ${esc(S.shopPhone)}</div><table class="items"><tbody><tr><th style="width:90px">고객</th><td>${esc(rec.cust.name)} ${esc(rec.cust.suffix||"님")} · ${esc(fmtPhone(rec.cust.phone))}</td></tr><tr><th>현장</th><td>${esc(rec.cust.addr)}</td></tr><tr><th>설치일</th><td>${esc(j.idt||today())}</td></tr><tr><th>견적번호</th><td>${esc(rec.no)}</td></tr>${we?`<tr><th>보증 기간</th><td>${esc(we)}까지</td></tr>`:""}</tbody></table>
    <div class="ogrp"><b>설치한 품목</b><table class="items"><tbody>${items.map((w,n)=>`<tr><td class="c">${n+1}</td><td>${esc(txt(w.room)||"창")}${w.inner?" (속지)":""}</td><td>${esc(w.type==="B"?(w.bl?w.bl.name:w.bname):(w.fab?`${w.fab.code||""} ${w.fab.name||""}`:""))}</td><td>${esc(txt(w.w))}×${esc(txt(w.h))}${w.u==="cm"?"cm":"mm"}</td></tr>`).join("")}</tbody></table></div>
    ${j.ba&&(j.ba.b||[]).length?`<div class="ogrp"><b>시공 전</b><div>${ph(j.ba.b)}</div></div>`:""}${j.ba&&(j.ba.a||[]).length?`<div class="ogrp"><b>시공 후</b><div>${ph(j.ba.a)}</div></div>`:""}
    ${j.imemo?`<div class="foot">메모 : ${esc(j.imemo)}</div>`:""}<div class="foot">견적 금액 ${won(rec.grand)} · 받은 돈 ${won(paidOf(j))} · 남은 잔금 ${won(num(rec.grand)-paidOf(j))}</div>
@@ -3027,13 +3151,15 @@ const mapLinks=a=>{const q=encodeURIComponent(a);return`<a class="btnl sm" href=
 function moveStop(id,d){const day=jobOf(id).idt,list=calRecs().filter(s=>jobOf(s.id).idt===day).sort(stopSort),k=list.findIndex(s=>s.id===id),t=list[k+d];if(!t)return;const o=list.map(s=>s.id);[o[k],o[k+d]]=[o[k+d],o[k]];o.forEach((sid,n)=>setJob(sid,j=>{j.ro=n+1}));renderCal()}
 const stopSort=(a,b)=>{const A=jobOf(a.id),B=jobOf(b.id);return(num(A.ro)||99)-(num(B.ro)||99)||(A.itm||"99").localeCompare(B.itm||"99")};
 
-/* 창 카드 '⋯' 메뉴 */
+/* 창 카드 '더 보기' 메뉴 */
 async function winMore(i){const w=Q.wins[i];if(!w)return;const p=dlg(`${i+1}번 줄${w.room?` (${w.room})`:""}`,{html:`<div class="menu">
   <button data-m="paste">측정기 값 붙여넣기 (가로·세로)</button><button data-m="unit">단위 바꾸기 (${w.u} → ${w.u==="mm"?"cm":"mm"})</button>
   <button data-m="up">위로 옮기기</button><button data-m="down">아래로 옮기기</button>
-  ${w.type!=="B"?`<button data-m="all">이 설정을 다른 창에도 똑같이</button>`:""}<button data-m="copy">창 복사 (다른 견적에 붙여넣기)</button></div>`,ok:"닫기",only:true});
+  ${w.type!=="B"?`<button data-m="all">이 설정을 다른 창에도 똑같이</button>`:""}<button data-m="copy">창 복사 (다른 견적에 붙여넣기)</button>
+  <div class="menuSep" role="separator"></div><button data-m="del" class="x">이 줄 삭제</button></div>`,ok:"닫기",only:true});
   $("dlg").querySelector(".menu").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;document.querySelector("#dlg .ok").click();const m=b.dataset.m;
-    if(m==="paste")pasteMeasure(i);if(m==="unit")flipUnit(i);if(m==="up")moveWin(i,-1);if(m==="down")moveWin(i,1);if(m==="all")applyAll(i);if(m==="copy")copyWin(i)};await p}
+    if(m==="paste")pasteMeasure(i);if(m==="unit")flipUnit(i);if(m==="up")moveWin(i,-1);if(m==="down")moveWin(i,1);if(m==="all")applyAll(i);if(m==="copy")copyWin(i);
+    if(m==="del"){const box=document.querySelectorAll("#wins .win")[i];if(box){const t=document.createElement("button");t.hidden=true;t.dataset.act="del";box.appendChild(t);setTimeout(()=>t.click(),60)}}};await p}   /* 삭제는 기존 창 삭제 처리(확인 → 되돌리기 가능)를 그대로 탐 */
 /* 측정값을 가로 칸에 바로 붙여 넣어도 알아봄 ("1234mm 2100mm") */
 $("wins").addEventListener("paste",e=>{const el=e.target;if(el.dataset.k!=="w"&&el.dataset.k!=="h")return;const t=(e.clipboardData||window.clipboardData).getData("text");const xs=parseMeasure(t);if(!xs.length||(/^\s*[\d.,]+\s*$/.test(t)))return;e.preventDefault();const box=el.closest(".win"),i=+box.dataset.i,w=Q.wins[i];
   if(el.dataset.k==="w"&&spOf(w))return;if(el.dataset.k==="w"){w.w=toUnit(xs[0],w.u);if(xs[1])w.h=toUnit(xs[1],w.u)}else w.h=toUnit(xs[0],w.u);kidsOf(w.id).forEach(c=>{if(c.link!==false){c.w=w.w;c.h=w.h;c.u=w.u}});renderWins();render()});
@@ -3056,7 +3182,9 @@ async function editCkT(){const p=dlg("할 일 목록 (한 줄에 하나). 견적
 
 function reloadX(){const g=k=>LS.get(k,null);EXP=fixExp(g("exp"));LOANS=fixLoans(g("loans"));const b=g("bundles");BUND=Array.isArray(b)?b.filter(x=>x&&typeof x==="object"&&typeof x.name==="string"&&Array.isArray(x.items)).map(b=>({name:b.name.slice(0,40),items:b.items.filter(e=>e&&typeof e==="object").map(e=>({name:txt(e.name),qty:txt(e.qty),price:txt(e.price),cost:txt(e.cost),opt:e.opt===true})).slice(0,30)})).slice(0,30):[];const d=g("drules");DRULES=Array.isArray(d)?d.filter(r=>r&&typeof r==="object").map(r=>({by:r.by==="amt"?"amt":"win",min:num(r.min),dType:r.dType==="pct"?"pct":"won",dVal:num(r.dVal)})).filter(r=>r.min>0&&r.dVal>0):[];const m=g("msgtpl");MSGS=Array.isArray(m)&&m.length?m.filter(x=>x&&typeof x==="object"&&typeof x.t==="string").map(x=>({n:txt(x.n).slice(0,20)||"문구",t:x.t.slice(0,1000)})):structuredClone(MSG0);const c=g("cktpl");CKT=Array.isArray(c)&&c.length?c.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.slice(0,40)).slice(0,30):CK0.slice();const ga=g("gallery")||{};GAL={ph:Array.isArray(ga.ph)?ga.ph.filter(x=>typeof x==="string"&&/^[\w-]{1,40}$/.test(x)).slice(0,12):[],rv:Array.isArray(ga.rv)?ga.rv.filter(r=>r&&typeof r==="object"&&typeof r.t==="string").map(r=>({t:r.t.slice(0,300),by:txt(r.by).slice(0,30)})):[]}}
 const DARKQ=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
-function applyLook(){const t=["auto","light","dark"].includes(S.theme)?S.theme:"auto",dk=t==="dark"||(t==="auto"&&DARKQ&&DARKQ.matches);document.body.classList.toggle("dark",!!dk);document.body.classList.toggle("big",num(S.bigText)===1);document.body.classList.toggle("gated",!!(S.pin||S.appLockH));["white","wood","navy","mono","forest","ocean","slate","teal","wine"].forEach(k=>document.body.classList.toggle("th-"+k,S.skin===k));document.body.classList.toggle("jb",["forest","ocean","slate","teal","wine"].includes(S.skin));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?"#0f1622":getComputedStyle(document.body).getPropertyValue("--g").trim()||"#123a6b"}
+/* 첫 화면 머리줄의 '가가' 버튼: 글씨 크기만 바로 바꿔 저장 (설정 화면에서 고치던 다른 값은 건드리지 않음) */
+function toggleBig(){S.bigText=num(S.bigText)?0:1;const ok=LS.set("settings2",S);applyLook();const el=document.querySelector('[data-s="bigText"]');if(el)el.value=S.bigText;toast((num(S.bigText)?"글씨를 크게 했어요":"글씨를 보통으로 했어요")+(ok?"":" (저장은 못 했어요)"))}
+function applyLook(){{const bb=$("bigBtn");if(bb){bb.setAttribute("aria-pressed",num(S.bigText)?"true":"false");bb.setAttribute("aria-label",num(S.bigText)?"글씨 보통으로":"글씨 크게 보기")}}const t=["auto","light","dark"].includes(S.theme)?S.theme:"auto",dk=t==="dark"||(t==="auto"&&DARKQ&&DARKQ.matches);document.body.classList.toggle("dark",!!dk);document.body.classList.toggle("big",num(S.bigText)===1);document.body.classList.toggle("gated",!!(S.pin||S.appLockH));["white","wood","navy","mono","forest","ocean","slate","teal","wine"].forEach(k=>document.body.classList.toggle("th-"+k,S.skin===k));document.body.classList.toggle("jb",["forest","ocean","slate","teal","wine"].includes(S.skin));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?"#0f1622":getComputedStyle(document.body).getPropertyValue("--g").trim()||"#123a6b"}
 if(DARKQ&&DARKQ.addEventListener)DARKQ.addEventListener("change",applyLook);
 /* 되돌리기 사본: 못 만들면 옛 사본도 지움 (옛 사본으로 되돌려 최근 변경까지 잃지 않게, 1회차 검수) */
 function undoSnap(){if(LS.set("fabUndo",{t:Date.now(),FAB}))return true;LS.del("fabUndo");showFabUndo();return false}
@@ -3066,7 +3194,7 @@ async function fabUndo(){const u=LS.get("fabUndo",null);if(!u||!Array.isArray(u.
 function boot(){cleanNums();applyLook();migrateOld();resolveDraft();if(!OWN)setTimeout(()=>blockTab(genNow()!==GEN0?"reset":WLERR?"wlerr":"other"),0);
   showCredit();trialBoot();initFold();bkNag();firstRunHint();updDone();kakaoHint();if(BAD_KEYS.length&&!boot.told){boot.told=1;setTimeout(async()=>{if(await dlg("저장된 자료 일부("+BAD_KEYS.join(", ")+")를 읽지 못했어요. 원본은 따로 보관해 두었어요.\n샘플로 새로 시작할까요? (백업 글이 있으면 '취소' 후 설정에서 되살리기)",{ok:"새로 시작"}))BAD_KEYS=[]},0)}$("hdrShop").textContent=S.shopName;bindCust();renderWins();renderExtras();go("quote");render();loadBrand();bootFollow();if(!boot.gc){boot.gc=1;setTimeout(()=>mGC().catch(()=>{}),8000);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}}
 $("bkFile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;let t;try{t=await f.text()}catch(err){dlg("파일을 읽지 못했어요. iCloud에서 아직 내려받는 중이면 잠시 뒤 다시 해 주세요.",{only:true});return}t=await maybeDecrypt(t);if(t==null)return;restore(t)});
-Object.assign(window,{openSrch,closeSrch,featGo,expDlg,loanDlg,exportVatCSV,setAppLock,toggleBkEnc,exportFabCheck,fabUndo,undo,addRoom,pasteWins,bundleMenu,applyRule,editRules,editMsgs,editCkT,addReview,signReportCur,present,pvGo,closePresent,overlayTool,exportQuotesCSV,stockDlg,shareDoc,docImage,printDoc,markOrdered,statOwner,clearBrand,lockBlocked,takeHere,pickRv,draftSaved,showUpdate,applyUpdate,checkUpdate,backupFile,unfreeze,previewBld,addTier,addWin,addExtra,go,saveQuote,toggleOwner,newQuote,shareText,shareImage,doPrint,editFabric,previewImport,exportCSV,addType,saveSettings,backup,restore,resetAll});
+Object.assign(window,{saveQuoteAsk,toggleBig,openSrch,closeSrch,featGo,expDlg,loanDlg,exportVatCSV,setAppLock,toggleBkEnc,exportFabCheck,fabUndo,undo,addRoom,pasteWins,bundleMenu,applyRule,editRules,editMsgs,editCkT,addReview,signReportCur,present,pvGo,closePresent,overlayTool,exportQuotesCSV,stockDlg,shareDoc,docImage,printDoc,markOrdered,statOwner,clearBrand,lockBlocked,takeHere,pickRv,draftSaved,showUpdate,applyUpdate,checkUpdate,backupFile,unfreeze,previewBld,addTier,addWin,addExtra,go,saveQuote,toggleOwner,newQuote,shareText,shareImage,doPrint,editFabric,previewImport,exportCSV,addType,saveSettings,backup,restore,resetAll});
 /* 시작: 브라우저 잠금을 먼저 잡고, 그 사이 다른 창이 자료를 바꿨으면 새로 읽음 */
 async function startApp(){if(WL){const l=lockNow(),myN=(()=>{try{const v=sessionStorage.cq_takeN||"";sessionStorage.removeItem("cq_takeN");return v}catch(e){return""}})(),steal=!!(myN&&Date.now()-(+myN.split(":")[1]||0)<10000&&takeRec().n===myN.split(":")[0]);   /* 공용 잠금 칸의 표와도 맞아야 함 → 탭이 복제돼 표가 둘이 돼도 먼저 쓴 쪽만 (12차) */   /* 이 창에서 10초 안에 직접 눌렀을 때만 (표는 이 창에만 있고 한 번 쓰면 버림) */   /* "여기서 이어서 쓰기"를 직접 눌렀을 때만 가져옴 */
     let st=steal;if(st){try{localStorage.setItem("cq_take",JSON.stringify({c:TABID,t:Date.now()}))}catch(e){}await new Promise(r=>setTimeout(r,120));st=takeRec().c===TABID;try{localStorage.removeItem("cq_take")}catch(e){}}   /* 표를 쓴다고 먼저 적고, 잠시 뒤에도 내 이름이 남아 있을 때만 가져옴 (동시에 두 탭이 써도 하나만) */
@@ -3087,7 +3215,7 @@ async function startApp(){if(WL){const l=lockNow(),myN=(()=>{try{const v=session
 startApp();
 }
 </script>
-<script>function fbTxt(){const tab=(document.querySelector("section[id^=tab-]:not(.hidden)")||{}).id||"";return"[커튼견적 맛보기 의견]\n버전 3.4.1 · 화면 "+tab.replace("tab-","")+" · "+(window.innerWidth+"x"+window.innerHeight)+"\n\n불편했던 점 / 틀린 금액 / 있었으면 하는 기능:\n"}
+<script>function fbTxt(){const tab=(document.querySelector("section[id^=tab-]:not(.hidden)")||{}).id||"";return"[커튼견적 맛보기 의견]\n버전 3.4.2 · 화면 "+tab.replace("tab-","")+" · "+(window.innerWidth+"x"+window.innerHeight)+"\n\n불편했던 점 / 틀린 금액 / 있었으면 하는 기능:\n"}
 function fbCopy(t,m){const o=document.querySelector("#fbBox .ok");const done=()=>{if(o)o.textContent=m};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{if(o)o.textContent=t});else if(o)o.textContent=t}
 function fbShare(){const t=fbTxt();if(navigator.share)navigator.share({text:t}).catch(()=>{});else fbCopy(t,"양식을 복사했어요. 카톡 대화창에 붙여넣어 보내 주세요.")}
 function betaFb(){const to="sun12341";if(!to){fbShare();return}let b=document.getElementById("fbBox");if(b)b.remove();b=document.createElement("div");b.id="fbBox";b.innerHTML='<div class="in" role="dialog" aria-modal="true" aria-label="의견 보내기"><h3>의견 보내기</h3>써 보시고 불편한 점이나 틀린 금액을 알려 주시면 고쳐서 업데이트해 드려요.<ol><li>카카오톡에서 ID <b>'+to+'</b> 를 친구 추가해 주세요 (만든 사람이에요).</li><li>아래 \'의견 양식 보내기\'를 눌러 그 대화방에 보내 주세요.</li></ol><div class="row"><button class="g" onclick="fbCopy(\''+to+'\',\'카카오톡 ID를 복사했어요\')">ID 복사</button><button class="p" onclick="fbShare()">의견 양식 보내기</button><button class="g" onclick="fbClose()">닫기</button></div><div class="ok"></div></div>';b.addEventListener("click",e=>{if(e.target===b)fbClose()});b.addEventListener("keydown",e=>{if(e.key==="Escape")fbClose()});FB_RET=document.activeElement;document.querySelectorAll("body>*:not(#fbBox):not(script)").forEach(x=>{if(!x.inert){x.inert=true;x.dataset.fbi=1}});document.body.appendChild(b);b.querySelector(".p").focus()}
@@ -3100,7 +3228,7 @@ const API="https://daol-quote.pages.dev/api/fb",KC="cqfb_cid",KR="cqfb_room",KS=
 const ls={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const T=m=>{try{if(typeof toast==="function")toast(m)}catch(e){}};
-const ver=()=>"3.4.1";   // 빌드 때 채움 (앱 스크립트 안 값은 밖에서 안 보임)
+const ver=()=>"3.4.2";   // 빌드 때 채움 (앱 스크립트 안 값은 밖에서 안 보임)
 const cred=()=>"만든이: 전범선 · 문의: 카카오톡 ID sun12341";
 function cid(){let c=ls.g(KC,"");if(typeof c==="string"&&/^[A-Za-z0-9]{32}$/.test(c))return c;const a="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789",r=new Uint8Array(32);crypto.getRandomValues(r);c=[...r].map(x=>a[x%a.length]).join("");ls.s(KC,c);return c}
 const room=()=>{const n=ls.g(KR,0);return n>0?n:0};
