@@ -472,7 +472,7 @@ header>div:first-child{flex:1 1 auto;min-width:0}.hdrBtn{flex-shrink:0}#hdrShop{
 body.dark.th-white,body.dark.th-wood,body.dark.th-navy,body.dark.th-mono{--bg:#0e1311;--card:#171e1b;--card2:#1c2420;--ink:#e6ebe8;--sub:#9aa7a1;--line:#2a3430;--inbg:#121815;--g2:#22302b}
 body.dark.th-white{--g:#60a5fa;--g3:#93c5fd}body.dark.th-wood{--g:#c48a5a;--g3:#d9a577}body.dark.th-navy{--g:#8fa8d8;--g3:#c9a65a}body.dark.th-mono{--g:#d6d6d2;--g3:#bdbdb8}body.dark.th-mono button.p{color:#111}
 body.dark.th-white header{background:#121a17;color:#fff;border-color:#2a3430}body.dark.th-white .hdrBtn{background:rgba(255,255,255,.16);color:#fff}body.dark.th-wood header,body.dark.th-wood .sumbar{background:#2a1d13}body.dark.th-navy header{background:#101828}body.dark.th-mono header,body.dark.th-mono .sumbar{background:#000}
-#styl .sopt,#styl .scard,#styl .sact button,#styl .sany,#fbBox button{white-space:normal}#styl .sct b,#styl .sname{word-break:keep-all;overflow-wrap:anywhere}
+#styl .sopt,#styl .scard,#styl .sact button,#styl .sany{white-space:normal}#styl .sct b,#styl .sname{word-break:keep-all;overflow-wrap:anywhere}
 #undoBar span{white-space:normal;line-height:1.35}#undoBar{border-radius:18px}#undoBar button{min-height:44px}
 #styl .seg2 button{min-height:44px}#styl:focus{outline:none}
 body.big #styl{font-size:18px}body.big #styl .mini,body.big #styl .stags,body.big #styl .swl{font-size:15px}body.big #styl .sopt b,body.big #styl .sct b{font-size:19px}body.big #styl button{font-size:17px}
@@ -487,6 +487,11 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
 .trinfo{text-align:left;max-height:60vh;overflow:auto;font-size:14.5px;line-height:1.5;word-break:keep-all}.trinfo h4{margin:12px 0 4px;font-size:15.5px}.trinfo ul{margin:0;padding-left:18px}.trinfo li{margin:3px 0}
 #srchBtn{flex-direction:column;gap:1px;min-width:46px;padding:2px 4px}#srchBtn .hbl{font-size:11px;line-height:1;font-weight:600;letter-spacing:-.2px}
 .updNotes ul{padding-left:18px;margin:6px 0}
+label[data-fk]:focus-visible{outline:3px solid var(--hi,#1a73e8);outline-offset:2px}
+/* 3.4.3 (M342-16·17): 어두운 화면에서 안 보이던 글자 — 오류 표시 칸, 다른 창 사용 중 안내, 네이비 디자인의 주 버튼 */
+body.dark input.setBad,body.dark select.setBad,body.dark input.fixE,body.dark input.fixE:focus{background:#3a1f1b;color:#fff}body.dark input.fixE::placeholder{color:#ffb4a8}
+body.dark #lockBlk{background:rgba(14,19,17,.97)}body.dark #lockBlk .lbx{background:var(--card);color:var(--ink)}
+body.dark.th-navy button.p,body.dark.th-navy .stepper button.on{background:var(--g);color:#0e1311}
 #betaBar{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#fff7d6;color:#6b4e00;border-bottom:1px solid #f0dc8c;padding:6px 12px;font-size:13px;line-height:1.35}#betaBar button{flex:none;font-size:13px;padding:5px 10px;min-height:32px;border-radius:8px;border:1px solid #d9b84a;background:#fff;color:#6b4e00}@media print{#betaBar{display:none!important}}#fbBox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}#fbBox .in{background:#fff;color:#1d2420;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));font-size:15px;line-height:1.5}#fbBox h3{margin:0 0 8px;font-size:18px}#fbBox ol{padding-left:20px;margin:8px 0 14px}#fbBox li{margin:6px 0}#fbBox button{min-height:44px;border-radius:12px;font-size:15px;font-weight:700;padding:8px 14px}#fbBox .in{word-break:keep-all}#fbBox .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fbBox .row .p{grid-column:1/-1;order:-1}body.dark #fbBox .in{background:#171e1b;color:#e6ebe8}body.dark #fbBox .g{background:#222b27;color:#e6ebe8;border-color:#3a4540}body.dark #fbBox .ok{color:#8fd1a6}#fbBox .p{background:#123a6b;color:#fff;border:0}#fbBox .g{background:#fff;border:1px solid #ccc;color:#333}#fbBox .ok{color:#1f6b3a;font-size:13px;min-height:1em}</style>
 </head>
 <body>
@@ -522,7 +527,7 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
     </div>
     <details class="more"><summary>소개해 준 분 · 세금계산서 정보</summary>
       <div class="row"><div><label for="cRef">소개해 준 분</label><input id="cRef" placeholder="예: 101동 이OO님" autocomplete="off"></div></div>
-      <div class="row"><div><label for="cBiz">받는 분 사업자번호</label><input id="cBiz" inputmode="numeric" autocomplete="off"></div><div><label for="cMail">계산서 받을 이메일</label><input id="cMail" inputmode="email" autocomplete="off"></div></div>
+      <div class="row"><div><label for="cBiz">받는 분 사업자번호</label><input id="cBiz" inputmode="numeric" autocomplete="off"></div><div><label for="cMail">계산서 받을 이메일 <span class="mini">넣으면 견적서에 표시</span></label><input id="cMail" inputmode="email" autocomplete="off"></div></div>
       <div class="mini">사업자번호를 넣으면 견적서 받는 분 칸에 같이 나와요. 세금계산서 발행은 홈택스에서 해 주세요.</div>
     </details>
   </div>
@@ -584,7 +589,7 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
 <section id="tab-fabric" class="hidden">
   <div class="card">
     <h2>원단 단가표 <span class="chip" id="fabCount"></span></h2>
-    <input id="fabSearch" placeholder="코드나 이름으로 검색 (예: 32번, 린넨)" autocomplete="off">
+    <input id="fabSearch" aria-label="원단 검색" placeholder="코드나 이름으로 검색 (예: 32번, 린넨)" autocomplete="off">
     <div class="scroll" style="margin-top:8px"><table id="fabTable"></table></div>
     <div class="mini" id="fabMore" style="margin-top:6px"></div>
     <div class="btns"><button class="p" onclick="editFabric(-1)">+ 원단 하나 추가</button><button onclick="openTagBox()">스타일 태그·사진</button></div>
@@ -597,20 +602,20 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
       제목 줄(책, 코드, 이름, 원단폭, 폭당 공급가, 마가, 1폭 판매가, 1폭 원가, 최대 높이, 10cm당 추가, 메모)을 보고 칸 뜻을 추측해요. 넣기 전에 칸마다 뜻을 보여 주니, 틀리면 바꿔 주세요.<br>제목 줄이 없으면 <b>코드 · 이름 · 1폭 판매가 · 1폭 원가 · 메모</b> 순서로 읽어요. 여러 줄에 합쳐진(병합) 가격 칸은 각 줄에 채워 읽어요.</div>
     <div class="btns"><button class="sm" onclick="fabTemplate()">빈 양식 받기 (엑셀)</button><button class="sm" onclick="bulkPrice()">가격 한 번에 올리기·내리기</button></div>
     <div class="mini">종이·사진 단가표만 있으면: 빈 양식에 <b>코드 · 이름 · 가격</b>만 적어도 돼요. 공장 단가표의 '폭당 금액'은 <b>폭당 공급가</b> 칸에 적어요.</div>
-    <div class="btns"><label class="sm" style="margin:0;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;min-height:44px;cursor:pointer;background:var(--g);color:#fff;font-size:15px">원단 단가표 파일 고르기 (엑셀·CSV)<input type="file" id="fabFile" multiple accept=".xlsx,.xls,.csv,.tsv,.txt,.numbers" style="display:none"></label></div>
-    <textarea id="csvIn" rows="4" placeholder="dim d 32번	린넨 아이보리	70000	38000" style="margin-top:8px"></textarea>
+    <div class="btns"><label tabindex="0" role="button" data-fk class="sm" style="margin:0;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;min-height:44px;cursor:pointer;background:var(--g);color:#fff;font-size:15px">원단 단가표 파일 고르기 (엑셀·CSV)<input type="file" id="fabFile" multiple accept=".xlsx,.xls,.csv,.tsv,.txt,.numbers" style="display:none"></label></div>
+    <textarea id="csvIn" aria-label="원단 단가표 붙여넣기" rows="4" placeholder="dim d 32번	린넨 아이보리	70000	38000" style="margin-top:8px"></textarea>
     <div class="btns"><button onclick="previewImport(csvIn.value)">붙여넣은 내용 확인</button><button id="fabUndoBtn" class="hidden" onclick="fabUndo()"></button></div>
     <div class="mini" style="margin-top:6px"><b>카톡으로 받은 단가표 넣는 법</b>: 카톡에서 파일을 열고 → 공유(↑) → '파일에 저장' → 여기서 '파일 고르기'로 그 파일을 골라요. 책 하나씩 필요할 때마다 넣으면 돼요.</div>
     <div id="impPrev"></div>
   </div>
   <div class="card">
     <h2>블라인드 단가표 <span class="mini">㎡(해베)당 원가</span> <span class="chip" id="bldCount"></span></h2>
-    <input id="bldSearch" placeholder="이름으로 검색 (예: 콤비, 우드)" autocomplete="off">
+    <input id="bldSearch" aria-label="블라인드 검색" placeholder="이름으로 검색 (예: 콤비, 우드)" autocomplete="off">
     <div class="scroll" style="margin-top:8px"><table id="bldTable"></table></div>
     <div class="mini" id="bldMore" style="margin-top:6px"></div>
     <div class="mini" style="margin-top:10px">한 번에 넣기: 엑셀·CSV 파일을 고르거나 칸을 복사해 붙여넣으세요. 칸 이름(종류, 이름, 일반, 방염, 최소해베, 기본높이, 창당 추가, 메모)을 보고 맞춰요.</div>
-    <div class="btns"><label class="sm" style="margin:0;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;min-height:44px;cursor:pointer;background:var(--g);color:#fff;font-size:15px">블라인드 단가표 파일 고르기 (엑셀·CSV)<input type="file" id="bldFile" multiple accept=".xlsx,.xls,.csv,.tsv,.txt" style="display:none"></label></div>
-    <textarea id="bldIn" rows="3" placeholder="종류	이름	일반(㎡)	방염(㎡)	최소해베	기본높이(cm)" style="margin-top:8px"></textarea>
+    <div class="btns"><label tabindex="0" role="button" data-fk class="sm" style="margin:0;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;min-height:44px;cursor:pointer;background:var(--g);color:#fff;font-size:15px">블라인드 단가표 파일 고르기 (엑셀·CSV)<input type="file" id="bldFile" multiple accept=".xlsx,.xls,.csv,.tsv,.txt" style="display:none"></label></div>
+    <textarea id="bldIn" aria-label="블라인드 단가표 붙여넣기" rows="3" placeholder="종류	이름	일반(㎡)	방염(㎡)	최소해베	기본높이(cm)" style="margin-top:8px"></textarea>
     <div class="btns"><button onclick="previewBld(bldIn.value)">붙여넣은 내용 확인</button></div>
     <div id="bldPrev"></div>
   </div>
@@ -661,12 +666,12 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
   </div>
   <div class="card bkCard">
     <h2>백업 · 폰 바꿀 때</h2>
-    <div class="mini">모든 자료(단가표·설정·저장 견적·사진)는 <b>이 폰 안에만</b> 있어요. 폰을 바꾸거나 잃어버리면 백업 파일이 있어야 되살릴 수 있어요. <b>일주일에 한 번</b> 백업해 두세요.</div>
+    <div class="mini">단가표·설정·저장 견적·사진은 <b>이 폰 안에</b> 저장돼요. 앱이 견적·단가표·손님 정보를 알아서 올리지 않아요. 문의는 직접 보낼 때만 그 글·파일이 관리자에게 가고, 문의방이 생기면 답장 확인을 위해 기기 구분 번호와 문의방 번호를 자동으로 보내고, 읽은 답장이 있으면 그 답장 번호도 함께 보내요. 폰을 바꾸거나 잃어버리면 백업 파일이 있어야 되살릴 수 있어요. <b>일주일에 한 번</b> 백업해 두세요.</div>
     <div class="mini" id="lastBk" style="margin-top:6px"></div>
     <div class="mini" id="bkStore" style="margin-top:4px"></div>
     <div class="btns bkBig">
       <button class="p" onclick="backupFile()">지금 백업하기</button>
-      <label class="sm bkLoad">새 폰에서 불러오기 (백업 파일)<input type="file" id="bkFile" accept=".json,application/json,text/plain" style="display:none"></label>
+      <label tabindex="0" role="button" data-fk class="sm bkLoad">새 폰에서 불러오기 (백업 파일)<input type="file" id="bkFile" accept=".json,application/json,text/plain" style="display:none"></label>
     </div>
     <details class="bkHow"><summary>폰 바꿀 때 순서 보기 (3단계)</summary>
     <ol>
@@ -695,7 +700,7 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
     <label>사업장 주소</label><input data-s="shopAddr">
     <div class="row"><div><label>업태</label><input data-s="bizType"></div><div><label>종목</label><input data-s="bizItem"></div></div>
     <label>입금 계좌</label><input data-s="account">
-    <div class="row"><div><label>이메일</label><input data-s="email" inputmode="email"></div><div><label>견적번호 앞글자</label><input data-s="qPrefix"></div></div>
+    <div class="row"><div><label>이메일 <span class="mini">넣으면 견적서 아래에 표시</span></label><input data-s="email" inputmode="email"></div><div><label>견적번호 앞글자</label><input data-s="qPrefix"></div></div>
     <label>견적서 아래 안내문</label><textarea data-s="note" rows="3"></textarea>
   </div>
   <div class="card">
@@ -708,14 +713,14 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
     <div class="row"><div><label>서식</label><select data-s="tpl"><option value="basic">기본 (표 양식)</option><option value="clean">깔끔하게 (선 적게)</option><option value="band">색 띠 (가게 색)</option></select></div><div style="flex:0 0 110px"><label>가게 색</label><input type="color" data-s="accent" style="padding:4px"></div></div>
     <label>로고 · 도장 <span class="mini">로고는 견적서 위, 도장은 대표자 이름 옆에 찍혀요</span></label>
     <div id="brandPrev" style="display:flex;gap:12px;align-items:center;min-height:44px"></div>
-    <div class="btns" style="margin-top:4px"><label class="fbtn">로고 넣기<input type="file" id="logoFile" accept="image/*" hidden></label><label class="fbtn">도장 넣기<input type="file" id="sealFile" accept="image/*" hidden></label><button class="sm ghost" onclick="clearBrand('logo')">로고 빼기</button><button class="sm ghost" onclick="clearBrand('seal')">도장 빼기</button></div>
+    <div class="btns" style="margin-top:4px"><label tabindex="0" role="button" data-fk class="fbtn">로고 넣기<input type="file" id="logoFile" accept="image/*" hidden></label><label tabindex="0" role="button" data-fk class="fbtn">도장 넣기<input type="file" id="sealFile" accept="image/*" hidden></label><button class="sm ghost" onclick="clearBrand('logo')">로고 빼기</button><button class="sm ghost" onclick="clearBrand('seal')">도장 빼기</button></div>
     <div class="row"><div><label>계약금 안내 (%) <span class="mini">0이면 안 보임 · 1,000원 단위 반올림</span></label><input data-s="depPct" inputmode="numeric" placeholder="0"></div></div>
     <div class="row"><div><label>견적서에 입금 내역</label><select data-s="sheetPays"><option value="1">보이기</option><option value="0">숨기기</option></select></div><div><label>빈 서명란</label><select data-s="signLine"><option value="0">안 넣음</option><option value="1">넣음 (종이로 서명 받을 때)</option></select></div></div>
   </div>
   <div class="card">
     <h2>시공 사례 · 후기 <span class="mini">손님께 보여 주기 마지막 화면에 나와요</span></h2>
     <div id="galBox"></div>
-    <div class="btns"><label class="fbtn">사례 사진 넣기<input type="file" id="galFile" accept="image/*" multiple hidden></label><button class="sm" onclick="addReview()">+ 후기</button></div>
+    <div class="btns"><label tabindex="0" role="button" data-fk class="fbtn">사례 사진 넣기<input type="file" id="galFile" accept="image/*" multiple hidden></label><button class="sm" onclick="addReview()">+ 후기</button></div>
   </div>
   <div class="card">
     <h2>작업 도구</h2>
@@ -784,7 +789,7 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
   </div>
   <div class="card dangerCard" id="dangerCard">
     <h2>위험 구역</h2>
-    <div class="mini">아래 버튼은 <b>이 기기에 있는</b> 단가표·설정·저장 견적·사진·서명·진행 기록을 모두 지워요. 되돌릴 수 없어요. 먼저 위의 <b>'지금 백업하기'</b>로 백업 파일을 저장해 두세요.</div>
+    <div class="mini">아래 버튼은 <b>이 기기에 있는</b> 단가표·설정·저장 견적·사진·서명·진행 기록과 문의 대화를 모두 지워요. 관리자에게 이미 보낸 문의 글은 이 버튼으로 지워지지 않아요. 되돌릴 수 없어요. 먼저 위의 <b>'지금 백업하기'</b>로 백업 파일을 저장해 두세요.</div>
     <div class="btns"><button class="x" onclick="resetAll()">이 기기의 모든 자료 지우기</button></div>
   </div>
   <div class="setSave" id="setSave"><span class="mini">바꾼 내용은 저장을 눌러야 적용돼요</span><button class="p" onclick="saveSettings()">설정 저장</button></div>
@@ -804,7 +809,9 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
     </ol>
     <h3>폰 바꿀 때 (자료 옮기기)</h3>
     <ol>
-      <li>자료는 이 폰 안에만 있어요. <b>설정 → '지금 백업하기'</b>를 일주일에 한 번 눌러 <b>iCloud Drive</b>(파일 앱)나 카카오톡 '나와의 채팅'에 저장해 두세요.</li>
+      <li>금액은 <b>우리 가게에 넣은 단가표와 규칙</b>으로 계산돼요. 다른 가게와 다를 수 있어요.</li>
+      <li>저장한 견적은 저장할 때의 금액과 가게 이름·계좌 그대로 다시 열려요. 설정을 바꿔도 예전 견적은 바뀌지 않아요.</li>
+      <li>견적·손님 정보·사진은 이 폰 안에 저장돼요. 앱이 견적·단가표·손님 정보를 알아서 올리지 않아요. 문의는 직접 보낼 때만 그 글·파일이 관리자에게 가고, 문의방이 생기면 답장 확인을 위해 기기 구분 번호와 문의방 번호를 자동으로 보내고, 읽은 답장이 있으면 그 답장 번호도 함께 보내요 (자세한 항목은 문의 창 아래 안내). 백업 파일에는 손님 정보·사진·서명·원가가 모두 들어가니 손님께 보내지 마세요. <b>설정 → '지금 백업하기'</b>를 일주일에 한 번 눌러 <b>iCloud Drive</b>(파일 앱)나 카카오톡 '나와의 채팅'에 저장해 두세요.</li>
       <li>새 폰: 사파리로 같은 주소 → 홈 화면에 추가 → 아이콘으로 열기.</li>
       <li>설정 → <b>'새 폰에서 불러오기'</b> → 백업 파일 고르기. 사진까지 그대로 옮겨져요.</li>
     </ol>
@@ -830,10 +837,10 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
     <h3>계약부터 잔금까지 (견적 아래 '진행 관리')</h3>
     <ol>
       <li>단계 버튼으로 <b>견적 → 계약 → 발주 → 설치 → 완료</b>를 표시해요. 관리 탭에서 단계별로 모아 볼 수 있어요.</li>
-      <li><b>손님께 보여 주기</b>로 화면을 손님 쪽으로 돌려 보여 주고, 화면에 바로 <b>서명</b>을 받아요. 서명한 뒤 금액이나 내용이 바뀌면 서명은 견적서에 안 나와요.</li>
+      <li><b>손님께 보여 주기</b>로 화면을 손님 쪽으로 돌려 보여 주고, 화면에 바로 <b>서명</b>을 받아요. 서명한 뒤 금액이나 창 내용이 바뀌면 서명은 견적서에 안 나와요. 계좌·계약금·전화번호를 바꿔도 기존 서명이 표시될 수 있으니, 바꾼 뒤에는 다시 확인하고 서명을 받아 주세요.</li>
       <li>계약금·잔금은 '입금 기록'에 적어요. 남은 돈이 자동으로 계산되고, 관리 탭 '받을 돈'에 모여요. 계약금 요청 글도 바로 보낼 수 있어요.</li>
-      <li>설치일을 정하면 <b>아이폰 캘린더에 추가 (알림 포함)</b>로 아이폰 캘린더에 들어가요. 관리 → 일정에서 하루 동선 순서를 정하고 네이버·카카오 지도로 열 수 있어요.</li>
-      <li>창마다 <b>실측 사진</b>(화살표·치수 그리기 가능)과 메모를 남길 수 있어요. 사진은 이 기기에만 저장되고 <b>백업 파일</b>에 같이 들어가요.</li>
+      <li>설치일을 정하면 <b>아이폰 캘린더에 추가 (알림 포함)</b>로 아이폰 캘린더에 들어가요. 관리 → 일정에서 하루 동선 순서를 정하고 네이버·카카오 지도로 열 수 있어요. 지도 버튼을 누르면 손님 주소가 그 지도 서비스로 넘어가요.</li>
+      <li>창마다 <b>실측 사진</b>(화살표·치수 그리기 가능)과 메모를 남길 수 있어요. 사진은 이 기기에 저장되고 <b>백업 파일</b>에 같이 들어가요.</li>
       <li>발주서(공장에 보내는 표, 가격 없음), 설치 체크리스트, 설치 완료 보고서, A/S 기록, 시공 전·후 사진도 진행 관리 안에 있어요.</li>
     </ol>
     <h3>단가표 넣기 (언제든)</h3>
@@ -864,7 +871,7 @@ body.dark #bkNag{background:#3a3220;color:#f0dcae;border-color:#5a4a28}
 
 <div class="sumbar" id="sumbar"><div><div class="mini" style="color:#cfe0d9">합계</div><b id="sumbarTotal">0원</b></div><button onclick="go('sheet')">견적서 보기</button></div>
 <nav class="tabs" id="tabs"></nav>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="phFile" accept="image/*" multiple hidden><input type="file" id="baFile" accept="image/*" multiple hidden>
 <div id="updBar" class="hidden"><dialog aria-labelledby="updTitle" aria-describedby="updHint" oncancel="event.preventDefault()"><div class="ut"><span id="updTitle">새 업데이트가 준비됐어요</span><ul id="updN"></ul><small id="updHint" role="status">업데이트를 눌러야 계속 쓸 수 있어요. 작성 중인 견적은 먼저 저장해요.</small></div><div class="ub"><button type="button" onclick="applyUpdate()">지금 업데이트</button></div></dialog></div>
 
@@ -1044,14 +1051,14 @@ let C=S;function syncC(){C=Q&&Q.ps?Object.assign({},S,Q.ps):S}
 const psDiff=()=>!!Q.ps&&PS_KEYS.some(k=>JSON.stringify(Q.ps[k])!==JSON.stringify(S[k]));   // 항목 순서와 상관없이 비교
 function unfreeze(){delete Q.ps;delete Q._rvGuess;Q.rv=RULE_VER;syncC();renderWins();render();toast("지금 단가로 다시 계산했어요")}
 /* ============ 앱 버전 · 업데이트 (배포판에서 서비스워커가 window.swReg 를 넣어 줌) ============ */
-const APP_VER="3.4.2";
+const APP_VER="3.4.3";
 const CREDIT="만든이: 전범선 · 문의: 카카오톡 ID sun12341";   /* 배포판에서만 채움 (만든이·문의). 손님 견적서에는 안 나감 */
 function trialOk(k,v){if(!Array.isArray(v))return true;const lim=k==="fabrics2"?TR_FAB:k==="saved2"?TR_Q:0;if(!lim||v.length<=lim)return true;
   let cur=0;try{const o=JSON.parse(localStorage.getItem("cq_"+k)||"[]");cur=Array.isArray(o)?o.length:0}catch(e){}if(v.length<=cur)return true;   /* 줄이거나 그대로면 됨 (예전 맛보기 자료) */
   if(!trialOk.t||Date.now()-trialOk.t>1500){trialOk.t=Date.now();setTimeout(()=>dlg(`체험판은 ${k==="fabrics2"?`원단 ${TR_FAB}개`:`저장 견적 ${TR_Q}건`}까지만 쓸 수 있어요.\n\n계속 쓰시려면 정식판을 신청해 주세요. 체험판에서 넣은 자료는 백업 파일로 정식판에 그대로 옮길 수 있어요.`,{no:"닫기",ok:"정식판 안내 보기"}).then(y=>{if(y)trialInfo()}),0)}return false}
 const TRIAL_HTML=`<div class="trinfo"><h4>체험판으로 할 수 있는 것</h4><ul><li>견적 계산, 견적서, 카톡 보내기, 스타일 추천, 저장·백업까지 <b>정식판과 똑같이</b> 써 볼 수 있어요.</li><li>사장님 단가표 파일도 넣어 볼 수 있어요 (원단 ${TR_FAB}개까지).</li></ul>
 <h4>체험판 제한</h4><ul><li>원단은 <b>${TR_FAB}개</b>, 저장 견적은 <b>${TR_Q}건</b>까지예요.</li><li>손님에게 보내는 견적서와 카톡 글은 그대로 상담에 쓸 수 있어요.</li><li>여러 사장님이 같이 써 보는 시험용 주소라, 여기 넣은 자료는 보관을 책임지지 않아요.</li></ul>
-<h4>정식판에서 달라지는 것</h4><ul><li>원단과 저장 견적의 <b>개수 제한이 없어져요</b>.</li><li>사장님 가게 <b>전용 주소</b>와 가게 이름이 들어간 앱 아이콘을 드려요.</li><li>처음 <b>단가표 넣기를 도와드려요</b> (단가표 사진을 보내 주시면 옮겨 드려요).</li><li>체험판에서 넣은 자료는 <b>백업 파일로 그대로</b> 옮겨져요.</li><li>고친 내용은 앱 안 '업데이트' 버튼 한 번으로 받아요.</li><li>자료는 사장님 폰 안에만 저장돼요. 단가·원가가 밖으로 나가지 않아요.</li></ul>
+<h4>정식판에서 달라지는 것</h4><ul><li>원단과 저장 견적의 <b>개수 제한이 없어져요</b>.</li><li>사장님 가게 <b>전용 주소</b>와 가게 이름이 들어간 앱 아이콘을 드려요.</li><li>처음 <b>단가표 넣기를 도와드려요</b> (단가표 사진을 보내 주시면 옮겨 드려요).</li><li>체험판에서 넣은 자료는 <b>백업 파일로 그대로</b> 옮겨져요.</li><li>고친 내용은 앱 안 '업데이트' 버튼 한 번으로 받아요.</li><li>단가표·견적·손님 정보·사진은 사장님 폰 안에 저장돼요. 앱이 견적·단가표·손님 정보를 알아서 올리지 않아요. <b>문의는 직접 보낼 때만</b> 그 글·파일이 관리자에게 가고, 문의방이 생기면 답장 확인을 위해 기기 구분 번호와 문의방 번호를 자동으로 보내고, 읽은 답장이 있으면 그 답장 번호도 함께 보내요. 백업 파일과 손님 정보가 든 파일은 문의로 보내지 마세요.</li></ul>
 <h4>가격</h4><ul><li>정식판 <b>22만원</b> (부가세 포함, 한 번 결제)</li><li>2년차부터 업데이트·문의 연 12만원 (선택, 안 내도 계속 쓸 수 있어요)</li></ul>${CREDIT?`<p class="mini">${esc(CREDIT)}</p>`:""}</div>`;
 function trialInfo(){dlg("체험판 · 정식판 안내",{html:TRIAL_HTML,only:true,ok:"확인"})}
 function trialBoot(){if(!TRIAL)return;["tab-set","tab-help"].forEach(t=>{const sec=$(t);if(!sec||sec.querySelector(".trCard"))return;const c=document.createElement("div");c.className="card trCard";c.innerHTML=`<h2>체험판 안내</h2><div class="mini">원단 ${TR_FAB}개 · 저장 견적 ${TR_Q}건까지 써 볼 수 있어요.</div><div class="btns"><button class="p" onclick="trialInfo()">체험판 · 정식판 차이 보기</button></div>`;sec.prepend(c)});
@@ -1072,7 +1079,7 @@ function initFold(){const hc=document.querySelectorAll("#tab-help .card.help")[1
     h.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target===h){e.preventDefault();foldSet(w,!w.classList.contains("closed"),1)}})});
   const b=$("foldAllS");if(b)b.textContent=[...document.querySelectorAll("#tab-set .fold")].every(w=>w.classList.contains("closed"))?"모두 펴기":"모두 접기"}
 function foldOpenFor(el){let w=el&&el.closest(".fold.closed");while(w){foldSet(w,false,1);w=w.parentElement&&w.parentElement.closest(".fold.closed")}}
-const REL_NOTES={"3.2.7": ["새 버전이 나오면 화면 위에 '바뀐 점'과 함께 알려 드려요", "앱을 다시 열거나 다른 앱에서 돌아올 때도 새 버전을 확인해요", "돋보기 아래에 '검색' 글자를 넣었어요"], "3.2.8": ["단가표 파일을 넣으면 예시(샘플) 원단은 저절로 지워져요", "백업 파일을 내려받을 때 '저장됐나요?'를 물어봐요. 사진이 빠진 백업은 백업 완료로 치지 않아요", "견적 복제할 때 단가가 실제로 바뀐 원단만 알려 드려요"], "3.2.9": ["아이폰에서 '이미지로 보내기'가 안 되던 문제를 고쳤어요 (보내기 버튼이 한 번 더 나오면 눌러 주세요)"], "3.2.10": ["아이폰 '이미지로 보내기': 견적서 이미지가 크게 나와요. '카톡으로 보내기'를 누르거나 이미지를 길게 눌러 저장·공유하세요"], "3.2.12": ["이제 견적서에서 설치비가 따로 줄로 나오지 않고 각 창 금액에 포함돼서 보여요 (합계는 같아요). 예전처럼 따로 보이게 하려면 설정 → 계산 기준 → '견적서에 설치비 보이기' → '따로 한 줄로'", "아이폰 점검: 발주서·보고서 이미지, 캘린더 파일, 인쇄를 아이폰에 맞게 고쳤어요", "카톡 안에서 열면 '사파리로 열기' 안내가 나와요"], "3.2.13": ["설정 맨 위나 '문의' 버튼에서 만든 사람에게 바로 문의할 수 있어요 (사진·엑셀 파일도 보낼 수 있어요)"], "3.2.14": ["견적서에 '설치비'라는 이름의 추가 항목을 넣어도 설치비를 합칠 때 사라지지 않게 고쳤어요", "로고·도장만 바꿔도 '백업 이후 바뀐 자료'로 알려 줘요", "블라인드만 등록한 가게도 백업 알림이 나와요"], "3.2.15": ["문의에서 답변을 기다리는 동안 '보통 5분 안에 답변드려요'가 보여요"], "3.2.16": ["백업하는 동안 자료가 바뀌면 사진이 어긋난 백업이 '완전 백업'으로 기록되지 않게 고쳤어요", "켜 둔 로고·도장이 백업에서 빠지면 알려 줘요"], "3.2.17": ["문의에서 파일을 보내기 전에 한 번 더 확인해요 (손님 정보가 든 파일은 보내지 마세요)"], "3.2.18": ["사진이 빠진 백업 파일은 되살리기 전에 미리 알려 줘요", "백업 버튼을 두 번 눌러도 한 번만 만들어요", "문의 답변 안내를 '보통 15분 안에'로 바꿨어요"], "3.2.19": ["백업 글을 붙여넣어 되살릴 때 '사진은 들어 있지 않아요'라고 알려 드려요", "문의 채팅에 '밤·휴일엔 답이 늦을 수 있어요' 안내를 넣었어요"], "3.3.0": ["블라인드 '칸 나누기(분할 창)': 한 창을 여러 칸으로 나눠 칸마다 가로와 줄 위치(좌/우)를 넣을 수 있어요", "관리 → 오늘 화면에서 견적·발주·시공·결제·A/S 대기 건수를 한눈에 볼 수 있어요"], "3.3.1": ["견적 화면이 짧아졌어요: 입력이 끝난 창은 한 줄(위치·크기·금액)로 접히고, 누르면 다시 펼쳐져요"], "3.3.2": ["분할 창 발주서에서 줄 위치를 안 고른 칸은 '줄 위치 미정'으로 표시해요", "접힌 창에 확인할 것이 있으면 '확인 필요'로 보여 주고, 고칠 것이 있으면 자동으로 펼쳐요"], "3.3.3": ["새 버전이 준비되면 ‘지금 업데이트’를 눌러야 견적을 계속 작성할 수 있어요."], "3.3.4": ["체험판에 저장할 수 있는 견적이 5건에서 10건으로 늘었어요. 원단은 20개까지 등록할 수 있어요.", "손님용 견적서·이미지·인쇄물과 카톡 글에서 ‘체험판’ 문구를 뺐어요."], "3.4.0": ["보내기 전에 앱이 한 번 더 살펴봐요: 설치가 빠진 줄, 원가보다 싼 줄, 큰 할인 같은 것이 있으면 합계와 함께 물어봐요 (없으면 바로 보내요)", "위치(거실·안방…)를 버튼으로 바로 넣을 수 있어요. 자주 쓰는 위치가 앞에 나와요", "관리 → 오늘에 '단계 확인'이 생겼어요: 설치일이 지난 건, 잔금이 다 들어온 건을 알려 주고, 누르면 다음 단계로 넘겨요 (저절로 바뀌지 않아요)"], "3.4.1": ["예전 견적을 보낼 때도 '보내기 전 확인'(빠진 것 요약)을 거쳐요", "같은 금액이라도 치수·수량·손님이 바뀌면 보내기 전에 다시 확인해요", "고칠 것이 남은 견적서는 견적서 화면에 '미완성'으로 표시돼요"], "3.4.2": ["'고치러 가기'를 누르면 고쳐야 하는 입력칸마다 빨간 테두리와 이유가 보이고, 고친 칸부터 표시가 사라져요", "수량을 1.5처럼 넣으면 실제로 몇 개로 계산되는지 수량 칸 아래에 보여요", "값을 넣은 칸을 벗어날 때 고칠 것이 있으면 바로 빨간 테두리로 알려 드려요", "블라인드 칸 나누기의 계산 설명에 칸마다 실제 넓이, 반올림, 최소 해베가 따로 보여요", "진행 관리의 설치 일정에 '설치 날짜', '설치 시간(선택)' 이름이 보이고 두 칸 크기가 같아졌어요", "창 아래 버튼을 정리했어요. 줄 삭제는 '더 보기' 안으로 옮겼고, 지운 뒤에도 되돌리기가 돼요", "설정 저장 버튼이 설정 화면 아래에 항상 보여요. 모든 자료 지우기는 설정 맨 아래 '위험 구역'으로 옮겼어요", "머리줄의 '가가' 버튼으로 글씨를 바로 크게 볼 수 있어요", "발주서에 넣지 못한 줄(치수나 품목이 빠진 줄)이 있으면 발주서 위에 알려 드려요", "발주서에 한 줄도 실리지 않은 견적은 '발주 단계로 표시'를 눌러도 단계가 바뀌지 않아요", "다른 견적을 열 때 저장하지 않은 내용은 '작성 중이던 견적'에 따로 남아요", "계약·발주·서명된 견적을 고쳐 저장하면 먼저 바뀐 내용을 보여 주고, 발주 뒤에 바뀌면 다시 발주하라고 알려 줘요", "블라인드 1개 금액이 마이너스이거나 너무 작아 0원이 되면 알려 주고 막아요", "'1,,000'처럼 쉼표가 잘못 들어간 숫자는 받지 않아요", "설정 저장할 때 범위를 벗어난 값(계약금 150% 등)은 저장하지 않고 어느 칸인지 알려 줘요", "블라인드 단가표를 넣을 때 이상해 보이는 값(최소해베 99 등)을 먼저 보여 줘요", "백업을 되살리기 전에 이 기기에서 사라지거나 바뀌는 것을 먼저 보여 줘요", "저장이 안 됐을 때는 다시 저장될 때까지 화면 위에 계속 알려 줘요", "단계를 건너뛰거나 되돌릴 때, 받을 돈이 남았는데 완료로 바꿀 때 한 번 물어봐요", "발주서: 치수가 빠진 줄과 이미 발주한 견적은 보내기 전에 확인하고, 추가 항목이 들어가지 않는다고 알려 줘요", "확인 창은 '취소'가 먼저 선택돼 있어요 (실수로 지우거나 바꾸지 않게)", "원가·마진 보기 버튼을 손님께 보여 주는 버튼들과 따로 뒀어요", "스타일 추천: 고른 조건과 다른 점, 금액 범위의 뜻, 예시 사진 표시를 더 분명하게 했어요", "저장 버튼 아래에 '저장됨 / 초안으로만 보관 중 / 저장 실패'를 보여 줘요", "합계가 저장된 금액의 2배 이상이면 저장·보내기 전에 한 번 확인해요", "가로를 넣고 키보드의 '다음'을 누르면 세로로 넘어가요", "원단 고를 때 최근에 고른 원단이 먼저 나와요", "창을 복제하면 새 창의 위치 칸으로 바로 가요", "할인 규칙은 적용 전후 금액을 먼저 보여 줘요", "설치 목록·완료 확인서의 전화번호를 010-0000-0000 모양으로 보여 줘요", "더 새 버전 앱에서 만든 백업에 이 앱이 모르는 자료가 있으면 되살리지 않고 업데이트를 안내해요", "실을 줄이 하나도 없는 발주서는 보낼 수 없어요"]};   /* 배포할 때 app/release-notes.json 내용으로 바뀜: {"버전":["바뀐 점",…]} */
+const REL_NOTES={"3.2.7": ["새 버전이 나오면 화면 위에 '바뀐 점'과 함께 알려 드려요", "앱을 다시 열거나 다른 앱에서 돌아올 때도 새 버전을 확인해요", "돋보기 아래에 '검색' 글자를 넣었어요"], "3.2.8": ["단가표 파일을 넣으면 예시(샘플) 원단은 저절로 지워져요", "백업 파일을 내려받을 때 '저장됐나요?'를 물어봐요. 사진이 빠진 백업은 백업 완료로 치지 않아요", "견적 복제할 때 단가가 실제로 바뀐 원단만 알려 드려요"], "3.2.9": ["아이폰에서 '이미지로 보내기'가 안 되던 문제를 고쳤어요 (보내기 버튼이 한 번 더 나오면 눌러 주세요)"], "3.2.10": ["아이폰 '이미지로 보내기': 견적서 이미지가 크게 나와요. '카톡으로 보내기'를 누르거나 이미지를 길게 눌러 저장·공유하세요"], "3.2.12": ["이제 견적서에서 설치비가 따로 줄로 나오지 않고 각 창 금액에 포함돼서 보여요 (합계는 같아요). 예전처럼 따로 보이게 하려면 설정 → 계산 기준 → '견적서에 설치비 보이기' → '따로 한 줄로'", "아이폰 점검: 발주서·보고서 이미지, 캘린더 파일, 인쇄를 아이폰에 맞게 고쳤어요", "카톡 안에서 열면 '사파리로 열기' 안내가 나와요"], "3.2.13": ["설정 맨 위나 '문의' 버튼에서 만든 사람에게 바로 문의할 수 있어요 (사진·엑셀 파일도 보낼 수 있어요)"], "3.2.14": ["견적서에 '설치비'라는 이름의 추가 항목을 넣어도 설치비를 합칠 때 사라지지 않게 고쳤어요", "로고·도장만 바꿔도 '백업 이후 바뀐 자료'로 알려 줘요", "블라인드만 등록한 가게도 백업 알림이 나와요"], "3.2.15": ["문의에서 답변을 기다리는 동안 '보통 5분 안에 답변드려요'가 보여요"], "3.2.16": ["백업하는 동안 자료가 바뀌면 사진이 어긋난 백업이 '완전 백업'으로 기록되지 않게 고쳤어요", "켜 둔 로고·도장이 백업에서 빠지면 알려 줘요"], "3.2.17": ["문의에서 파일을 보내기 전에 한 번 더 확인해요 (손님 정보가 든 파일은 보내지 마세요)"], "3.2.18": ["사진이 빠진 백업 파일은 되살리기 전에 미리 알려 줘요", "백업 버튼을 두 번 눌러도 한 번만 만들어요", "문의 답변 안내를 '보통 15분 안에'로 바꿨어요"], "3.2.19": ["백업 글을 붙여넣어 되살릴 때 '사진은 들어 있지 않아요'라고 알려 드려요", "문의 채팅에 '밤·휴일엔 답이 늦을 수 있어요' 안내를 넣었어요"], "3.3.0": ["블라인드 '칸 나누기(분할 창)': 한 창을 여러 칸으로 나눠 칸마다 가로와 줄 위치(좌/우)를 넣을 수 있어요", "관리 → 오늘 화면에서 견적·발주·시공·결제·A/S 대기 건수를 한눈에 볼 수 있어요"], "3.3.1": ["견적 화면이 짧아졌어요: 입력이 끝난 창은 한 줄(위치·크기·금액)로 접히고, 누르면 다시 펼쳐져요"], "3.3.2": ["분할 창 발주서에서 줄 위치를 안 고른 칸은 '줄 위치 미정'으로 표시해요", "접힌 창에 확인할 것이 있으면 '확인 필요'로 보여 주고, 고칠 것이 있으면 자동으로 펼쳐요"], "3.3.3": ["새 버전이 준비되면 ‘지금 업데이트’를 눌러야 견적을 계속 작성할 수 있어요."], "3.3.4": ["체험판에 저장할 수 있는 견적이 5건에서 10건으로 늘었어요. 원단은 20개까지 등록할 수 있어요.", "손님용 견적서·이미지·인쇄물과 카톡 글에서 ‘체험판’ 문구를 뺐어요."], "3.4.0": ["보내기 전에 앱이 한 번 더 살펴봐요: 설치가 빠진 줄, 원가보다 싼 줄, 큰 할인 같은 것이 있으면 합계와 함께 물어봐요 (없으면 바로 보내요)", "위치(거실·안방…)를 버튼으로 바로 넣을 수 있어요. 자주 쓰는 위치가 앞에 나와요", "관리 → 오늘에 '단계 확인'이 생겼어요: 설치일이 지난 건, 잔금이 다 들어온 건을 알려 주고, 누르면 다음 단계로 넘겨요 (저절로 바뀌지 않아요)"], "3.4.1": ["예전 견적을 보낼 때도 '보내기 전 확인'(빠진 것 요약)을 거쳐요", "같은 금액이라도 치수·수량·손님이 바뀌면 보내기 전에 다시 확인해요", "고칠 것이 남은 견적서는 견적서 화면에 '미완성'으로 표시돼요"], "3.4.2": ["'고치러 가기'를 누르면 고쳐야 하는 입력칸마다 빨간 테두리와 이유가 보이고, 고친 칸부터 표시가 사라져요", "수량을 1.5처럼 넣으면 실제로 몇 개로 계산되는지 수량 칸 아래에 보여요", "값을 넣은 칸을 벗어날 때 고칠 것이 있으면 바로 빨간 테두리로 알려 드려요", "블라인드 칸 나누기의 계산 설명에 칸마다 실제 넓이, 반올림, 최소 해베가 따로 보여요", "진행 관리의 설치 일정에 '설치 날짜', '설치 시간(선택)' 이름이 보이고 두 칸 크기가 같아졌어요", "창 아래 버튼을 정리했어요. 줄 삭제는 '더 보기' 안으로 옮겼고, 지운 뒤에도 되돌리기가 돼요", "설정 저장 버튼이 설정 화면 아래에 항상 보여요. 모든 자료 지우기는 설정 맨 아래 '위험 구역'으로 옮겼어요", "머리줄의 '가가' 버튼으로 글씨를 바로 크게 볼 수 있어요", "발주서에 넣지 못한 줄(치수나 품목이 빠진 줄)이 있으면 발주서 위에 알려 드려요", "발주서에 한 줄도 실리지 않은 견적은 '발주 단계로 표시'를 눌러도 단계가 바뀌지 않아요", "다른 견적을 열 때 저장하지 않은 내용은 '작성 중이던 견적'에 따로 남아요", "계약·발주·서명된 견적을 고쳐 저장하면 먼저 바뀐 내용을 보여 주고, 발주 뒤에 바뀌면 다시 발주하라고 알려 줘요", "블라인드 1개 금액이 마이너스이거나 너무 작아 0원이 되면 알려 주고 막아요", "'1,,000'처럼 쉼표가 잘못 들어간 숫자는 받지 않아요", "설정 저장할 때 범위를 벗어난 값(계약금 150% 등)은 저장하지 않고 어느 칸인지 알려 줘요", "블라인드 단가표를 넣을 때 이상해 보이는 값(최소해베 99 등)을 먼저 보여 줘요", "백업을 되살리기 전에 이 기기에서 사라지거나 바뀌는 것을 먼저 보여 줘요", "저장이 안 됐을 때는 다시 저장될 때까지 화면 위에 계속 알려 줘요", "단계를 건너뛰거나 되돌릴 때, 받을 돈이 남았는데 완료로 바꿀 때 한 번 물어봐요", "발주서: 치수가 빠진 줄과 이미 발주한 견적은 보내기 전에 확인하고, 추가 항목이 들어가지 않는다고 알려 줘요", "확인 창은 '취소'가 먼저 선택돼 있어요 (실수로 지우거나 바꾸지 않게)", "원가·마진 보기 버튼을 손님께 보여 주는 버튼들과 따로 뒀어요", "스타일 추천: 고른 조건과 다른 점, 금액 범위의 뜻, 예시 사진 표시를 더 분명하게 했어요", "저장 버튼 아래에 '저장됨 / 초안으로만 보관 중 / 저장 실패'를 보여 줘요", "합계가 저장된 금액의 2배 이상이면 저장·보내기 전에 한 번 확인해요", "가로를 넣고 키보드의 '다음'을 누르면 세로로 넘어가요", "원단 고를 때 최근에 고른 원단이 먼저 나와요", "창을 복제하면 새 창의 위치 칸으로 바로 가요", "할인 규칙은 적용 전후 금액을 먼저 보여 줘요", "설치 목록·완료 확인서의 전화번호를 010-0000-0000 모양으로 보여 줘요", "더 새 버전 앱에서 만든 백업에 이 앱이 모르는 자료가 있으면 되살리지 않고 업데이트를 안내해요", "실을 줄이 하나도 없는 발주서는 보낼 수 없어요"], "3.4.3": ["첫 문의를 보내기 전에는 문의 기능이 아무것도 보내지 않아요. 보낼 때와 답장을 확인할 때 무엇이 가는지 문의 창 아래에 적어 두었어요", "'이 기기의 모든 자료 지우기'를 누르면 문의 대화도 이 기기에서 지워져요 (이미 보낸 글은 관리자에게 따로 말씀해 주세요)", "가게 정보나 원단이 아직 예시 그대로면 보내기 전에 한 번 알려 드려요", "수량 100개 이상, 합계 1억 원 이상, 전화번호나 견적일이 이상해 보이면 보내기 전에 물어봐요", "분할 창은 칸 가로를 모두 더해 15m가 넘으면 알려 드려요", "속지가 있는 견적에서 안내 문구의 창 번호가 화면 번호와 같아졌어요", "주름 배수나 세로 추가금을 잘못 넣어 저장이 안 될 때 이유를 알려 드려요", "어두운 화면에서 안 보이던 글자를 고쳤어요 (오류 표시 칸, 다른 창 사용 중 안내, 네이비 디자인 버튼)", "키보드와 화면 읽기 프로그램으로 쓰기 쉬워졌어요 (확인 창, 파일 고르기, 원단 검색, 손님에게 보여 주기)", "문의 창에서 종류를 고를 수 있고, 예전 글을 읽는 중에는 화면이 아래로 내려가지 않아요", "치수 없이 금액만 넣은 블라인드는 견적서에 '치수 미정'으로 나가고, 보내기 전과 계약으로 넘길 때 알려 드려요", "문의 창에서 '보내는 분' 이름을 바꿀 수 있어요 (다음에 보내는 글부터 바뀌어요)", "'글로 보내기' 버튼 이름이 '카톡 글로 보내기'로 바뀌었어요"]};   /* 배포할 때 app/release-notes.json 내용으로 바뀜: {"버전":["바뀐 점",…]} */
 function updNotesHTML(n){return (n||[]).slice(0,4).map(x=>"<li>"+esc(String(x))+"</li>").join("")}
 function showUpdate(){
   const bar=$("updBar"),gate=bar.querySelector("dialog");
@@ -1116,12 +1123,18 @@ function applyUpdate(){
 async function checkUpdate(){if(!window.swReg){dlg("이 화면은 항상 최신 버전으로 열려요. (홈 화면 앱에서만 업데이트 버튼이 필요해요)",{only:true});return}
   toast("확인 중…");try{await window.swReg.update()}catch(e){dlg("인터넷 연결이 없어서 확인하지 못했어요.",{only:true});return}
   setTimeout(()=>{const r=window.swReg;if(r.waiting)showUpdate();else if(r.installing)toast("새 버전을 받는 중이에요. 잠시 후 위에 버튼이 떠요");else toast("최신 버전이에요 ("+APP_VER+")")},1200)}
+/* 3.4.3 (M342-22): 바로 위 글자(label)와 연결이 안 된 입력칸에 이름을 붙임 (화면 읽기 프로그램용. 보이는 화면은 그대로) */
+function linkLabels(root){try{(root||document).querySelectorAll("input,select,textarea").forEach(e=>{if(e.type==="hidden"||e.type==="file"||e.getAttribute("aria-label")||e.getAttribute("aria-labelledby")||e.closest("label")||(e.id&&document.querySelector(`label[for="${CSS.escape(e.id)}"]`)))return;
+  const l=e.parentElement&&[...e.parentElement.children].find(c=>c.tagName==="LABEL"&&!c.htmlFor);if(!l)return;const c=l.cloneNode(true);c.querySelectorAll(".fixMsg").forEach(x=>x.remove());const t=c.textContent.replace(/\s+/g," ").trim();if(t)e.setAttribute("aria-label",t.slice(0,60))})}catch(e){}}
+/* 3.4.3 (M342-18): 파일 고르기 버튼(label)을 키보드로도 누를 수 있게 */
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.matches&&e.target.matches("label[data-fk]")){e.preventDefault();const i=e.target.querySelector("input[type=file]");if(i)i.click()}});
 /* ============ 대화상자 · 알림 ============ */
-function dlg(msg,o={}){return new Promise(res=>{const d=document.createElement("div");d.id="dlg";
-  d.innerHTML=`<div class="box" role="dialog" aria-modal="true"><div class="msg"></div>${o.html||""}${o.input?`<input type="password" ${o.kb==="text"?`autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="${o.ac||"off"}"`:"inputmode=\"numeric\" autocomplete=\"off\""}>`:""}${o.area||o.text!=null?`<textarea rows="7"></textarea>`:""}<div class="btns" style="justify-content:flex-end">${o.only?"":`<button class="no">${o.no||"취소"}</button>`}<button class="p ok">${o.ok||"확인"}</button></div></div>`;
+function dlg(msg,o={}){return new Promise(res=>{const d=document.createElement("div");d.id="dlg";const back=document.activeElement,mid="dlgM"+(dlg.n=(dlg.n||0)+1);   /* 3.4.3 (M342-15): 제목 연결, 초점이 창 밖으로 나가지 않게, 닫으면 누른 버튼으로 초점 돌려놓기 */
+  d.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="${mid}"><div class="msg" id="${mid}"></div>${o.html||""}${o.input?`<input type="password" ${o.kb==="text"?`autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="${o.ac||"off"}"`:"inputmode=\"numeric\" autocomplete=\"off\""}>`:""}${o.area||o.text!=null?`<textarea rows="7"></textarea>`:""}<div class="btns" style="justify-content:flex-end">${o.only?"":`<button class="no">${o.no||"취소"}</button>`}<button class="p ok">${o.ok||"확인"}</button></div></div>`;
   d.querySelector(".msg").textContent=msg;const f=d.querySelector(o.focusOk?"textarea":"input,textarea");if(o.text!=null){f.value=o.text;f.readOnly=true}
-  document.body.appendChild(d);if(f){f.focus();if(o.text!=null)f.select()}else if(o.focusOk)d.querySelector(".ok").focus()
-  const done=v=>{d.remove();res(v)};
+  document.body.appendChild(d);if(f){f.focus();if(o.text!=null)f.select()}else if(o.focusOk||o.only)d.querySelector(".ok").focus()
+  const done=v=>{d.remove();try{if(back&&back.isConnected&&back!==document.body&&!/^(INPUT|TEXTAREA|SELECT)$/.test(back.tagName)&&!document.getElementById("dlg")&&!back.closest("[inert]"))back.focus({preventScroll:true})}catch(e){}res(v)};   /* 입력칸으로는 돌려놓지 않음 (폰 자판이 다시 올라오지 않게) */
+  d.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const L=[...d.querySelectorAll("button,input,select,textarea,a[href],[tabindex]")].filter(x=>!x.disabled&&x.tabIndex>=0&&x.offsetParent!==null);if(!L.length)return;const a=L[0],z=L[L.length-1];if(!d.contains(document.activeElement)){e.preventDefault();a.focus()}else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
   d.querySelector(".ok").onclick=()=>done(o.input||o.area?f.value:true);
   const n=d.querySelector(".no");if(n)n.onclick=()=>done(o.input||o.area?null:false);if(n&&!f&&!o.focusOk)n.focus();   /* 지우기·덮어쓰기처럼 되돌리기 어려운 확인은 '취소'에 초점 */
   d.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();done(o.input||o.area?null:false)}})})}
@@ -1162,6 +1175,13 @@ function innerTm(w){const t=innerT(w.type),hasIn=S.types.some(x=>/쉬폰|속지/
 function tierFor(Hcm){let best=null;(C.tiers||[]).forEach(t=>{if(num(t.from)>0&&Hcm>=num(t.from)&&(!best||num(t.from)>num(best.from)))best=t});return best}
 /* 블라인드 분할 창: 한 창을 2~8칸으로 나눠 칸마다 블라인드 1개 (칸별 가로 w, 줄 위치 s=L/R). 칸이 2개 이상일 때만 분할로 봄 */
 const SP_RULE=1;   /* 분할 계산 규칙 번호. 1 = 칸마다 블라인드 1개. 규칙이 바뀌면 새 번호를 더하고, 저장된 견적은 자기 번호 그대로 계산 (GPT 29차) */
+/* 3.4.3 (M342-13): 창 번호를 화면과 같게 (속지는 번호를 세지 않고 '2번 창 속지'로). 예전에는 검사 문구만 속지까지 세어 번호가 화면과 달랐음 */
+/* 3.4.3 4차 (M342-12): 치수 없이 금액만 넣은 블라인드 — 견적·금액·발주 제외 규칙은 그대로, 표시와 확인만 */
+function noDimB(w){if(!w||w.type!=="B"||w.bl||!(num(w.bprice)>0))return false;const sp=spOf(w);return!(num(w.h)>0)||(sp?sp.some(p=>!(num(p.w)>0)):!(num(w.w)>0))}
+function dimTxt(wt,h,u){const W=String(wt??"").trim(),H=String(h??"").trim(),hw=num(W)>0,hh=num(H)>0;   /* 0, 00, 0.0 도 미정 (noDimB·발주 제외와 같은 기준) */
+  return hw&&hh?`${W}*${H}${u}`:!hw&&!hh?"치수 미정":hw?`가로 ${W}${u} · 세로 미정`:`가로 미정 · 세로 ${H}${u}`}
+function wnOf(ws,i){let no=0,kn=0;for(let j=0;j<=i&&j<ws.length;j++){const w=ws[j];if(w&&w.inner)kn++;else{no++;kn=0}}const w=ws[i];return w&&w.inner?`${no||1}번 창 속지${kn>1?kn:""}`:`${no}번 창`}
+function wiOf(msg){const ws=Q.wins;let hit=-1,len=0;for(let i=0;i<ws.length;i++){const l=wnOf(ws,i);if(msg.startsWith(l)&&l.length>len&&!/^[\d]/.test(msg.slice(l.length))&&!(!ws[i].inner&&msg.slice(l.length).startsWith(" 속지"))){hit=i;len=l.length}}return hit}
 function spOf(w){return w&&w.type==="B"&&!w.inner&&Array.isArray(w.sp)&&w.sp.length>=2?w.sp:null}
 function spSum(w){const sp=spOf(w);if(!sp)return w.w;if(sp.some(p=>!String(p.w??"").trim()))return sp.every(p=>!String(p.w??"").trim())?"":String(+sp.reduce((a,p)=>a+num(p.w),0).toFixed(3));return String(+sp.reduce((a,p)=>a+num(p.w),0).toFixed(3))}
 const spSide=s=>s==="L"?"왼쪽":s==="R"?"오른쪽":"";
@@ -1189,7 +1209,7 @@ function calcWindow(w){
     if(!num(w.bprice))return r;const bp=rv()>=2?fixedPrice(w.bprice):num(w.bprice);
     r.lines.push({name:`블라인드 ${w.bname||""} ${n}칸 × ${qty}`,price:bp*n*qty,cost:num(w.bcost)*n*qty});r.price=bp*n*qty;r.cost=num(w.bcost)*n*qty;r.ok=true;
     r.calc=`${n}칸: 칸당 ${won(bp)} × ${n}${qty>1?` × ${qty}개`:""}`;
-    r.spec=`(${wT})*${w.h||"?"}${w.u} 블라인드${w.bname?" "+w.bname:""} ${n}칸 분할${sideT}${qty>1?` × ${qty}개`:""}`;return r}
+    r.spec=`${num(w.h)>0?`(${wT})*${w.h}${w.u}`:`가로 (${wT})${w.u} · 세로 미정`} 블라인드${w.bname?" "+w.bname:""} ${n}칸 분할${sideT}${qty>1?` × ${qty}개`:""}`;return r}
   if(r.blind&&w.bl){                             // 블라인드: 해베 × ㎡단가 (사장님 2026-12-08)
     const b=w.bl,fr=!!w.bfr&&num(b.fr)>0||!num(b.gen),m2=fr?num(b.fr):num(b.gen);
     if(!W||!H||!m2)return r;
@@ -1207,7 +1227,7 @@ function calcWindow(w){
     const bp=rv()>=2?fixedPrice(w.bprice):num(w.bprice);   // 직접 적은 금액 = 부가세 별도 (규칙 2부터)
     r.lines.push({name:`블라인드 ${w.bname||""} × ${qty}`,price:bp*qty,cost:num(w.bcost)*qty});r.price=bp*qty;r.cost=num(w.bcost)*qty;
     r.ok=true;r.calc=`1개 ${won(bp)}${vatF()!==1&&rv()>=2?` (별도 ${won(num(w.bprice))} × ${+vatF().toFixed(3)})`:""}${qty>1?` × ${qty}개`:""}`;
-    r.spec=`${w.w||"?"}*${w.h||"?"}${w.u} 블라인드${w.bname?" "+w.bname:""}${qty>1?` × ${qty}개`:""}`;return r}
+    r.spec=`${dimTxt(w.w,w.h,w.u)} 블라인드${w.bname?" "+w.bname:""}${qty>1?` × ${qty}개`:""}`;return r}
   if(!w.tm){const t0=S.types[w.type]||S.types[0];w.tm={name:t0.name,mult:t0.mult}}const f=w.fab, t=w.tm;
   if(!W||!f)return r;
   const pokCm=num(C.pokCm)||150, need=W*num(t.mult);
@@ -1220,7 +1240,7 @@ function calcWindow(w){
   if(r.hx)add(`세로 ${num(f.hMax)}cm 넘음 ${r.hx.n*10}cm ${r.pok}폭 × ${won(r.hx.p)}`,r.pok*r.hx.p,r.pok*r.hx.c);
   if(r.tier&&r.tAdd)add(`세로 ${num(r.tier.from)}cm↑ ${r.pok}폭 × ${won(r.tAdd)}`,r.pok*r.tAdd,r.pok*num(r.tier.cost));
   r.ok=true;
-  r.calc=`${+W.toFixed(1)}cm × ${+num(t.mult)}배 = ${Math.round(need)}cm ÷ ${pokCm} → ${r.pok}폭 × ${won(r.unit)}${vatF()!==1&&(ov||pp.base)?` (별도 ${won(num(w.pokOverride)||pp.base)} × ${+vatF().toFixed(3)})`:""}${r.hx?` · 세로 추가 폭당 ${won(r.hx.p)}`:r.tier&&r.tAdd?` · 세로 추가 폭당 ${won(r.tAdd)}`:""}${qty>1?` × ${qty}개`:""}`;
+  r.calc=`${+W.toFixed(2)}cm × ${+num(t.mult)}배 = ${+need.toFixed(2)}cm ÷ ${pokCm} → ${Math.abs(need/pokCm-Math.round(need/pokCm))>1e-9?"올림 ":""}${r.pok}폭 × ${won(r.unit)}${vatF()!==1&&(ov||pp.base)?` (별도 ${won(num(w.pokOverride)||pp.base)} × ${+vatF().toFixed(3)})`:""}${r.hx?` · 세로 추가 폭당 ${won(r.hx.p)}`:r.tier&&r.tAdd?` · 세로 추가 폭당 ${won(r.tAdd)}`:""}${qty>1?` × ${qty}개`:""}`;
   r.spec=`${w.w}*${w.h||"?"}${w.u}(${f.code||f.name}) ${t.mult}배 ${t.name} · ${r.pok}폭${qty>1?` × ${qty}개`:""}`;
   return r;
 }
@@ -1239,14 +1259,15 @@ function calcAll(){syncC();
 function validate(R){
   const out=[];
   if(!Q.cust.name.trim())out.push(["warn","받는 분 이름이 비어 있어요."]);
-  Q.wins.forEach((w,i)=>{const n=`${i+1}번 창${w.room?`(${w.room})`:""}`,W=num(w.w),H=num(w.h),mm=w.u!=="cm",toCm=v=>num(v)*(mm?.1:1),T=(k,s,j)=>({i,k,s,j}),dec=v=>/\.\d*[1-9]/.test(String(v??""));   /* T: 이 오류가 어느 입력칸 것인지 (고치러 가기 표시용. 문구에서 찾지 않음) */
+  Q.wins.forEach((w,i)=>{const n=`${wnOf(Q.wins,i)}${w.room?`(${w.room})`:""}`,W=num(w.w),H=num(w.h),mm=w.u!=="cm",toCm=v=>num(v)*(mm?.1:1),T=(k,s,j)=>({i,k,s,j}),dec=v=>/\.\d*[1-9]/.test(String(v??""));   /* T: 이 오류가 어느 입력칸 것인지 (고치러 가기 표시용. 문구에서 찾지 않음) */
     if([w.bprice,w.pokOverride].some(dec))out.push(["err",`${n}: 금액에 소수점이 있어요. 원 단위로 넣어 주세요.`,[dec(w.bprice)&&T("bprice","소수점 불가"),dec(w.pokOverride)&&T("pokOverride","소수점 불가")].filter(Boolean)]);
     if(w.type==="B"&&!badNum(w.bprice)){const bp=num(w.bprice);if(bp<0)out.push(["err",`${n}: 1개 금액이 마이너스예요.`,[T("bprice","마이너스 불가")]]);
       else if(bp>0&&!(rv()>=2?fixedPrice(w.bprice):bp))out.push(["err",`${n}: 1개 금액 ${w.bprice}원이 너무 작아 0원으로 계산돼요.${w.bl?" 지금은 단가표로 계산한 금액이 대신 들어가 있어요.":""} 금액을 확인해 주세요.`,[T("bprice","너무 작아요")]])}   /* 직접 넣은 금액이 마이너스이거나 반올림으로 0원이 되면 막음 (자동 금액으로 몰래 바뀌는 것 포함). 계산식은 그대로 */
     if(!w.room.trim())out.push(["warn",`${n}: 위치(거실, 안방 등)가 비어 있어요.`]);if(w.bl&&typeof w.bl==="object"&&/견적\s*때\s*확인|\d[\d,]*\s*[~～∼〜]\s*\d[\d,]*(?![\d,])(?!\s*(cm|mm|m\b|㎝|㎜))/.test(String(w.bl.memo||"")))out.push(["warn",`${n}: ${w.bl.name||"블라인드"} 단가가 범위이거나 확인이 필요한 제품이에요 (${String(w.bl.memo).slice(0,60)}). 금액을 확인하고 필요하면 1개 금액을 직접 넣어 주세요.`]);   /* 단가표 메모에 범위·확인 표시가 있으면 알림 */
     const SPV=spOf(w);if(SPV&&(w.spr==null?1:w.spr)!==1)out.push(["err",`${n}: 더 새 버전 앱에서 만든 분할 창이에요. 앱을 업데이트한 뒤 열어 주세요.`]);
     if(SPV){SPV.forEach((p,j)=>{const v=String(p.w??"").trim(),P=num(v),nm=`${n}: ${j+1}칸 가로`;if(!v||!(P>0)||badNum(v))out.push(["err",`${nm}를 ${v&&badNum(v)?"숫자로 ":""}넣어 주세요.`,[T("spw",v&&badNum(v)?"숫자만 입력":"칸 가로 입력 필요",j)]]);
-      else if(mm&&P<500)out.push([P<300?"err":"warn",`${nm} ${P}mm(${P/10}cm)가 맞나요? cm로 적으셨으면 ${P*10}으로 고쳐 주세요.`,[T("spw","너무 작아요",j)]]);else if(toCm(P)>1500)out.push(["err",`${nm} ${P}${w.u}는 15m가 넘어요. 단위(${w.u})나 자릿수를 확인해 주세요.`,[T("spw","15m 초과",j)]]);else if(!mm&&P<50)out.push(["warn",`${nm} ${P}cm, 50cm보다 작아요. mm로 적으신 건 아닌지 확인해 주세요.`])});if(!H)out.push(["err",`${n}: 분할 창은 세로가 있어야 해요.`,[T("h","세로 입력 필요")]])}
+      else if(mm&&P<500)out.push([P<300?"err":"warn",`${nm} ${P}mm(${P/10}cm)가 맞나요? cm로 적으셨으면 ${P*10}으로 고쳐 주세요.`,[T("spw","너무 작아요",j)]]);else if(toCm(P)>1500)out.push(["err",`${nm} ${P}${w.u}는 15m가 넘어요. 단위(${w.u})나 자릿수를 확인해 주세요.`,[T("spw","15m 초과",j)]]);else if(!mm&&P<50)out.push(["warn",`${nm} ${P}cm, 50cm보다 작아요. mm로 적으신 건 아닌지 확인해 주세요.`])});if(!H)out.push(["err",`${n}: 분할 창은 세로가 있어야 해요.`,[T("h","세로 입력 필요")]]);
+      const tot=SPV.reduce((a,p)=>a+(badNum(p.w)?0:Math.max(0,num(p.w))),0);if(toCm(tot)>1500&&SPV.every(p=>!(toCm(num(p.w))>1500)))out.push(["err",`${n}: 칸 가로를 모두 더하면 ${+tot.toFixed(1)}${w.u}로 15m가 넘어요. 단위(${w.u})나 자릿수를 확인해 주세요.`,SPV.map((p,j)=>T("spw","합계 15m 초과",j))])}   /* 3.4.3 (M342-06): 한 창과 같은 15m 한도를 칸 합계에도 (금액 계산은 그대로) */
     if(!W&&w.type!=="B")out.push(["err",`${n}: 가로를 넣어 주세요.`,[T("w","가로 입력 필요")]]);
     else if(SPV){}
     else if(mm&&W>0&&W<500)out.push([W<300?"err":"warn",`${n}: 가로 ${W}mm(${W/10}cm)가 맞나요? cm로 적으셨으면 ${W*10}으로 고쳐 주세요.`,[T("w","너무 작아요")]]);
@@ -1264,9 +1285,9 @@ function validate(R){
 
   });
   Q.extras.forEach((e,i)=>{if(e.name&&!num(e.price)&&!(e.opt===true&&e.on!==true))out.push(["warn",`추가 항목 "${e.name}" 금액이 0원이에요.`])});
-  Q.wins.forEach((w,i)=>{const n=`${i+1}번 창`,q=String(w.qty??"").trim();if(q!==""&&!(num(q)>=1))out.push(["err",`${n}: 수량이 ${q}예요. 1 이상으로 넣어 주세요. (지금은 견적에서 빠져 있어요)`,[{i,k:"qty",s:"1 이상"}]]);else if(q!==""&&num(q)%1)out.push(["warn",`${n}: 수량 ${q}를 ${Math.round(num(q))}개로 계산했어요.`]);
+  Q.wins.forEach((w,i)=>{const n=`${wnOf(Q.wins,i)}`,q=String(w.qty??"").trim();if(q!==""&&!(num(q)>=1))out.push(["err",`${n}: 수량이 ${q}예요. 1 이상으로 넣어 주세요. ${!badNum(q)&&Math.round(num(q))>=1?`(지금은 ${Math.round(num(q))}개로 계산돼 있어요)`:"(지금은 견적에서 빠져 있어요)"}`,[{i,k:"qty",s:"1 이상"}]]);   /* 3.4.3 3차 (M342-10): 0.5~0.99는 반올림해 1개로 계산되므로 문구를 실제 계산과 맞춤. 계산·차단은 그대로 */else if(q!==""&&num(q)%1)out.push(["warn",`${n}: 수량 ${q}를 ${Math.round(num(q))}개로 계산했어요.`]);
     if(num(w.w)<0||num(w.h)<0)out.push(["err",`${n}: 치수에 마이너스가 있어요.`,[num(w.w)<0&&{i,k:"w",s:"마이너스 불가"},num(w.h)<0&&{i,k:"h",s:"마이너스 불가"}].filter(Boolean)])});
-  Q.wins.forEach((w,i)=>{[["w","가로"],["h","세로"],["qty","수량"],["bprice","1개 금액"],["pokOverride","1폭 단가"]].forEach(([k,l])=>{if(badNum(w[k]))out.push(["err",`${i+1}번 창: ${l} "${w[k]}"에 숫자가 아닌 글자가 있어요. 숫자만 넣어 주세요.`,[{i,k,s:"숫자만 입력"}]])})});
+  Q.wins.forEach((w,i)=>{[["w","가로"],["h","세로"],["qty","수량"],["bprice","1개 금액"],["pokOverride","1폭 단가"]].forEach(([k,l])=>{if(badNum(w[k]))out.push(["err",`${wnOf(Q.wins,i)}: ${l} "${w[k]}"에 숫자가 아닌 글자가 있어요. 숫자만 넣어 주세요.`,[{i,k,s:"숫자만 입력"}]])})});
   Q.extras.forEach((e,i)=>{const n=`추가 항목 "${e.name||i+1}"`;[["qty","수량"],["price","판매가"],["cost","원가"]].forEach(([k,l])=>{if(badNum(e[k]))out.push(["err",`${n}: ${l}에 숫자가 아닌 글자가 있어요.${k==="cost"&&!ownerOpen?" 사장님 화면을 열어 고쳐 주세요.":""}`,[{e:i,k,s:"숫자만 입력"}]])});
     const q=String(e.qty??"").trim();if(q!==""&&!(num(q)>0))out.push(["err",`${n}: 수량이 ${q}예요. (견적에서 빠져 있어요)`,[{e:i,k:"qty",s:"1 이상"}]]);if(num(e.price)<0)out.push(["warn",`${n}: 판매가가 마이너스예요.`])});
   const TD=s=>[{g:"dVal",s}];if(badNum(Q.dVal))out.push(["err","할인 칸에 숫자가 아닌 글자가 있어요.",TD("숫자만 입력")]);
@@ -1274,11 +1295,21 @@ function validate(R){
   if(Q.dType==="pct"&&num(Q.dVal)>100)out.push(["err","할인율이 100%를 넘어요.",TD("100% 이하")]);
   if(R.grand<=0&&Q.wins.some(w=>w.fab||w.bl||num(w.bprice)))out.push(["err","견적 금액이 0원이에요."]);
   if(![R.grand,R.total,...R.wins.map(r=>r.price)].every(Number.isFinite))out.push(["err","계산 결과가 숫자가 아니에요. 설정(배수·해베 소수점 등)을 확인해 주세요."]);
-  Q.wins.forEach((w,i)=>{const r=R.wins[i];if((w.fab||w.bl)&&num(w.w)&&num(w.h)&&!(r.price>0))out.push(["err",`${i+1}번 창: 원단·치수는 있는데 금액이 0원이에요. 단가표나 설정을 확인해 주세요.`])});
+  Q.wins.forEach((w,i)=>{const r=R.wins[i];if((w.fab||w.bl)&&num(w.w)&&num(w.h)&&!(r.price>0))out.push(["err",`${wnOf(Q.wins,i)}: 원단·치수는 있는데 금액이 0원이에요. 단가표나 설정을 확인해 주세요.`])});
   if(R.disc0<0)out.push(["err","할인에 마이너스 금액이 들어가 있어요. (계산에서는 0으로 봤어요)",TD("마이너스 불가")]);
   if(R.disc0>R.sub&&R.sub>0)out.push(["err",`할인(${won(R.disc0)})이 합계(${won(R.sub)})보다 커요. (계산에서는 합계까지만 뺐어요)`,TD("합계보다 커요")]);
   if(R.disc>R.sub*.3&&R.sub&&R.disc0<=R.sub)out.push(["warn",`할인이 ${Math.round(R.disc/R.sub*100)}%예요. 맞는지 확인해 주세요.`]);
   if(R.margin<0&&R.total)out.push(["err","원가보다 싸게 견적이 나왔어요. (사장님 화면에서 확인)"]);
+  /* 3.4.3 (M342-04·09): 막지는 않고 보내기 전에 한 번 묻기만 함. 한도·금액 계산은 바꾸지 않음 */
+  Q.wins.forEach((w,i)=>{const q=String(w.qty??"").trim();if(q!==""&&!badNum(q)&&Math.round(num(q))>=100)out.push(["warn",`${wnOf(Q.wins,i)}: 수량이 ${Math.round(num(q)).toLocaleString()}개예요. 맞는지 확인해 주세요.`,[{i,k:"qty",s:"수량 확인"}]])});
+  Q.extras.forEach((e,i)=>{const q=String(e.qty??"").trim();if(e.name&&q!==""&&!badNum(q)&&num(q)>=1000)out.push(["warn",`추가 항목 "${e.name}": 수량이 ${num(q).toLocaleString()}개예요. 맞는지 확인해 주세요.`,[{e:i,k:"qty",s:"수량 확인"}]])});
+  if(Number.isFinite(R.grand)&&R.grand>=1e8)out.push(["warn",`합계가 ${won(R.grand)}으로 1억 원이 넘어요. 수량이나 금액 자릿수를 확인해 주세요.`]);
+  {const d=txt(Q.cust.date).trim(),t=Date.parse(d+"T00:00:00"),far=Number.isFinite(t)?Math.abs(t-Date.now())/864e5:0;
+    if(!d)out.push(["warn","견적일이 비어 있어요.",[{g:"cDate",s:"날짜 확인"}]]);else if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(t))out.push(["warn",`견적일 "${d.slice(0,20)}"을 날짜로 읽지 못했어요.`,[{g:"cDate",s:"날짜 확인"}]]);else if(far>366)out.push(["warn",`견적일 ${d}이 오늘과 1년 넘게 차이 나요. 연도를 확인해 주세요.`,[{g:"cDate",s:"연도 확인"}]])}
+  Q.wins.forEach((w,i)=>{if(w.type==="B"||!w.fab||!w.tm)return;const m=num(w.tm.mult);if(m>10||(m>0&&m<1))out.push(["warn",`${wnOf(Q.wins,i)}: 주름 배수가 ${m}배예요 (${txt(w.tm.name)}). 맞는지 확인해 주세요.`])});
+  {const R2=R.wins;Q.wins.forEach((w,i)=>{const r=R2[i];if(r&&r.ok&&!r.blind&&num(r.tAdd)>=100000)out.push(["warn",`${wnOf(Q.wins,i)}: 세로 추가금이 1폭당 ${won(num(r.tAdd))}이에요. 설정의 세로 추가금이 맞는지 확인해 주세요.`])})}
+  Q.wins.forEach((w,i)=>{if(noDimB(w)&&R.wins[i]&&R.wins[i].ok)out.push(["warn",`${wnOf(Q.wins,i)}${w.room?`(${w.room})`:""}: 치수 없이 금액만 넣은 블라인드예요. 견적서에는 '미정'으로 나가고 발주서에는 빠져요.`])});
+  {const ph=txt(Q.cust.phone).trim(),dg=digits(ph);if(ph&&(dg.length<9||dg.length>12||/[^\d\s()+.\-~,/]/.test(ph)))out.push(["warn",`연락처 "${ph.slice(0,30)}"의 자릿수나 글자를 확인해 주세요.`,[{g:"cPhone",s:"번호 확인"}]])}
   return out;
 }
 
@@ -1313,13 +1344,13 @@ function renderWins(){
       <div><label>세로 (${w.u})</label><input data-k="h" enterkeyhint="done" inputmode="${w.u==="cm"?"decimal":"numeric"}" value="${esc(w.h)}" placeholder="${w.u==="mm"?"2340":"234"}"></div>
       <div style="flex:0 0 72px"><label>수량</label><input data-k="qty" inputmode="numeric" value="${esc(w.qty)}"></div></div>
     ${w.type==="B"?`${spBox(w)}<label>블라인드 제품</label>
-    <div class="pick"><input data-k="blq" value="${w.bl?esc((w.bl.cat?w.bl.cat+"  ":"")+w.bl.name):""}" placeholder="제품 이름 검색 (예: 콤비, 우드)" autocomplete="off" aria-label="블라인드 검색"><div class="plist hidden"></div></div>
+    <div class="pick"><input data-k="blq" value="${w.bl?esc((w.bl.cat?w.bl.cat+"  ":"")+w.bl.name):""}" placeholder="제품 이름 검색 (예: 콤비, 우드)" autocomplete="off" aria-label="블라인드 검색" role="combobox" aria-autocomplete="list" aria-expanded="false"><div class="plist hidden"></div></div>
     ${w.bl?`<div class="row" style="align-items:flex-end"><div><label>㎡ 원가</label><select data-k="bfr">${num(w.bl.gen)?`<option value="" ${!w.bfr?"selected":""}>일반 ${won(w.bl.gen)}</option>`:""}${num(w.bl.fr)?`<option value="1" ${w.bfr||!num(w.bl.gen)?"selected":""}>방염 ${won(w.bl.fr)}</option>`:""}</select></div>
       <div><label>${spOf(w)?"1칸 금액":"1개 금액"} <span class="mini">(${rv()>=2?"부가세 별도":"입력한 그대로"}) · 비우면 자동</span></label><input data-k="bprice" inputmode="numeric" value="${esc(w.bprice)}" placeholder="자동"></div></div>`
     :`<label>또는 직접 입력 (제품 이름·색상)</label><input data-k="bname" value="${esc(w.bname)}" placeholder="단가표에 없는 제품">
       <div class="row"><div><label>${spOf(w)?"1칸 금액":"1개 금액"} <span class="mini">(${rv()>=2?"부가세 별도":"입력한 그대로"})</span></label><input data-k="bprice" inputmode="numeric" value="${esc(w.bprice)}"></div><div class="own"><label>1개 원가</label><input data-k="bcost" inputmode="numeric" value="${esc(w.bcost)}"></div></div>`}`:`
     <label>원단</label>
-    <div class="pick"><input data-k="fabq" value="${f?esc((f.code?f.code+"  ":"")+f.name):""}" placeholder="코드나 이름 검색 (예: 32번)" autocomplete="off" aria-label="원단 검색"><div class="plist hidden"></div></div>`}
+    <div class="pick"><input data-k="fabq" value="${f?esc((f.code?f.code+"  ":"")+f.name):""}" placeholder="코드나 이름 검색 (예: 32번)" autocomplete="off" aria-label="원단 검색" role="combobox" aria-autocomplete="list" aria-expanded="false"><div class="plist hidden"></div></div>`}
     ${w.type==="B"?"":`<div><label>1폭 단가 직접 입력 <span class="mini">(부가세 별도)</span></label><input data-k="pokOverride" inputmode="numeric" value="${esc(w.pokOverride||"")}" placeholder="자동"><div class="mini" style="margin-top:3px">부가세 별도 금액으로 넣어요. 비워 두면 단가표대로 계산해요.</div></div>`}
     <div class="res"><div class="mini" data-out="calc"></div><b data-out="price"></b></div>
     <div class="phrow"><div class="phs" data-phs>${phStrip(w)}</div><button class="sm" data-act="phadd">${Array.isArray(w.ph)&&w.ph.length?"+ 사진":"실측 사진"}</button></div>
@@ -1385,8 +1416,11 @@ $("wins").addEventListener("click",async e=>{const b=e.target.closest("[data-act
   renderWins();render();});
 $("wins").addEventListener("keydown",e=>{if(e.target.dataset.k!=="fabq"&&e.target.dataset.k!=="blq")return;const list=e.target.parentElement.querySelector(".plist"),items=[...list.querySelectorAll("[data-c]")];
   let a=items.findIndex(x=>x.classList.contains("act"));
-  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();a=(a+(e.key==="ArrowDown"?1:-1)+items.length)%items.length;items.forEach((x,k)=>x.classList.toggle("act",k===a));items[a]?.scrollIntoView({block:"nearest"})}
+  if(e.key==="Escape"&&!list.classList.contains("hidden")){e.preventDefault();e.stopPropagation();pHide(list);return}if(e.key==="Tab"){pHide(list);return}   /* 3.4.3 (M342-21): Esc·Tab으로 목록 닫기, 화면 읽기 프로그램에 목록·고른 줄 알림 */
+  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&items.length){e.preventDefault();a=(a+(e.key==="ArrowDown"?1:-1)+items.length)%items.length;items.forEach((x,k)=>{x.classList.toggle("act",k===a);x.setAttribute("aria-selected",k===a?"true":"false")});items[a]?.scrollIntoView({block:"nearest"});if(items[a])e.target.setAttribute("aria-activedescendant",items[a].id)}
   if(e.key==="Enter"&&!e.isComposing&&items.length){e.preventDefault();(items[a<0?0:a]).dispatchEvent(new Event("mousedown"))}});
+function pHide(list){list.classList.add("hidden");const i=list.parentElement&&list.parentElement.querySelector("input");if(i){i.setAttribute("aria-expanded","false");i.removeAttribute("aria-activedescendant")}}
+function pShow(list){list.classList.remove("hidden");list.setAttribute("role","listbox");if(!list.id)list.id="pl"+(pShow.n=(pShow.n||0)+1);list.querySelectorAll("[data-c]").forEach((d,k)=>{d.setAttribute("role","option");d.id=list.id+"o"+k;d.setAttribute("aria-selected","false")});const i=list.parentElement&&list.parentElement.querySelector("input");if(i){i.setAttribute("aria-expanded","true");i.setAttribute("aria-controls",list.id)}}
 function fabMatch(q){const toks=String(q).toLowerCase().split(/\s+/).filter(Boolean).map(norm);
   let list=FAB.map((f,k)=>({f,k}));
   if(toks.length){const whole=norm(q),sc=f=>{const c=norm(f.code),n=norm(f.name);return c===whole?0:c.startsWith(whole)?1:c.includes(whole)?2:(c+n).includes(whole)?3:4};
@@ -1401,11 +1435,11 @@ function showPick(box,q){syncC();const list=box.querySelector(".plist"),hits=fab
     top.map(({f,k})=>`<div data-c="${k}"><span>${f.book?`<span class="mini">${esc(f.book)}</span> `:""}<b>${hl(f.code,q)}</b> ${hl(f.name,q)}</span><span class="pr">${(()=>{const pp=pokPrice(f);return pp.v?`1폭 ${won(pp.v)}`:"가격 없음"})()}</span></div>`).join("")+
     (hits.length>50?`<div class="mini" style="cursor:default">외 ${hits.length-50}개 · 더 입력해서 좁혀 보세요</div>`:"")+
     (!hits.length?`<div class="mini" style="cursor:default">찾는 원단이 없어요. '원단' 화면에서 추가하세요.</div>`:"");
-  list.classList.remove("hidden");
-  list.querySelectorAll("[data-c]").forEach(d=>{const pickIt=async ev=>{ev.preventDefault();const f=FAB[+d.dataset.c],i=+box.dataset.i,o=Q.wins[i].fab;list.classList.add("hidden");
+  pShow(list);
+  list.querySelectorAll("[data-c]").forEach(d=>{const pickIt=async ev=>{ev.preventDefault();const f=FAB[+d.dataset.c],i=+box.dataset.i,o=Q.wins[i].fab;pHide(list);
     if(o&&o.code===f.code&&(o.book||"")===(f.book||"")&&FAB_P.some(c=>num(o[c])!==num(f[c]))&&!await dlg("이 견적에 들어 있는 같은 원단과 지금 단가표 가격이 달라요.\n새 가격으로 바꿀까요?",{ok:"새 가격으로",no:"그대로 두기"})){renderWins();render();return}
     Q.wins[i].fab=fabSnap(f);USE[f.code]=(USE[f.code]||0)+1;LS.set("fabuse",USE);fabRecAdd(f);
-    list.classList.add("hidden");renderWins();render();};d.addEventListener("mousedown",pickIt);tapOnly(d,pickIt)});}
+    pHide(list);renderWins();render();};d.addEventListener("mousedown",pickIt);tapOnly(d,pickIt)});}
 function bldMatch(q){const toks=String(q).toLowerCase().split(/\s+/).filter(Boolean).map(norm);let list=BLD.map((b,k)=>({b,k}));
   if(toks.length)list=list.filter(({b})=>{const h=norm((b.cat||"")+" "+b.name+" "+(b.memo||"")+(num(b.fr)?" 방염":""));return toks.every(t=>h.includes(t))});const wq=norm(q);if(wq)list.sort((x,y)=>(norm(x.b.name)===wq?0:norm(x.b.name).startsWith(wq)?1:2)-(norm(y.b.name)===wq?0:norm(y.b.name).startsWith(wq)?1:2));return list}
 function showBPick(box,q){const list=box.querySelector(".plist"),hits=bldMatch(q),top=hits.slice(0,60);
@@ -1413,10 +1447,10 @@ function showBPick(box,q){const list=box.querySelector(".plist"),hits=bldMatch(q
     top.map(({b,k})=>`<div data-c="${k}"><span><span class="mini">${esc(b.cat||"")}</span> <b>${hl(b.name,q)}</b></span><span class="pr">${[num(b.gen)?`일반 ${won(b.gen)}`:"",num(b.fr)?`방염 ${won(b.fr)}`:""].filter(Boolean).join(" · ")}/㎡</span></div>`).join("")+
     (hits.length>60?`<div class="mini" style="cursor:default">외 ${hits.length-60}개 · 더 입력해서 좁혀 보세요</div>`:"")+
     (!hits.length?`<div class="mini" style="cursor:default">찾는 제품이 없어요. '원단' 화면 아래 블라인드 단가표에서 추가하세요.</div>`:"");
-  list.classList.remove("hidden");
+  pShow(list);
   list.querySelectorAll("[data-c]").forEach(d=>{const pickIt=ev=>{ev.preventDefault();const b=BLD[+d.dataset.c],i=+box.dataset.i;
-    Q.wins[i].bl={...b};Q.wins[i].bfr=!num(b.gen);Q.wins[i].bprice="";list.classList.add("hidden");renderWins();render();};d.addEventListener("mousedown",pickIt);tapOnly(d,pickIt)});}
-document.addEventListener("pointerdown",e=>{if(!e.target.closest(".pick"))document.querySelectorAll(".plist").forEach(l=>l.classList.add("hidden"))});
+    Q.wins[i].bl={...b};Q.wins[i].bfr=!num(b.gen);Q.wins[i].bprice="";pHide(list);renderWins();render();};d.addEventListener("mousedown",pickIt);tapOnly(d,pickIt)});}
+document.addEventListener("pointerdown",e=>{if(!e.target.closest(".pick"))document.querySelectorAll(".plist").forEach(l=>pHide(l))});
 function addWin(){const last=Q.wins[Q.wins.length-1],u=S.sizeUnit==="cm"?"cm":"mm";let h=last?last.h:"";
   if(last&&last.u!==u&&num(h)>0){const v=num(h)*(last.u==="mm"?.1:10);h=String(Math.round(v*10)/10)}   // 앞 창과 단위가 다르면 세로를 새 단위로 바꿔서 채움
   {const nw=blankWin({h,u});Q.wins.push(nw);collOthers(nw.id)}renderWins();render();
@@ -1424,7 +1458,7 @@ function addWin(){const last=Q.wins[Q.wins.length-1],u=S.sizeUnit==="cm"?"cm":"m
 function addExtra(){Q.extras.push({name:"",qty:1,price:"",cost:""});renderExtras();render()}
 function renderExtras(){$("exHint").classList.toggle("hidden",Q.extras.length>0);
   $("extras").innerHTML=Q.extras.map((e,i)=>`<div class="win" data-e="${i}">
-   <div class="hd"><input data-x="name" value="${esc(e.name)}" placeholder="항목 이름"><button class="sm x" data-xdel>삭제</button></div>
+   <div class="hd"><input data-x="name" value="${esc(e.name)}" placeholder="항목 이름" aria-label="추가 항목 이름"><button class="sm x" data-xdel>삭제</button></div>
    <div class="row"><div style="flex:0 0 72px"><label>수량</label><input data-x="qty" inputmode="numeric" value="${esc(e.qty)}"></div>
    <div><label>판매가 (1개) <span class="mini">(부가세 별도)</span></label><input data-x="price" inputmode="numeric" value="${esc(e.price)}"></div>
    <div class="own"><label>원가 (1개)</label><input data-x="cost" inputmode="numeric" value="${esc(e.cost)}"></div></div>
@@ -1460,7 +1494,7 @@ function render(){clearTimeout(RTM);setTimeout(saveStateDraw,0);if(JSON.stringif
   if(Q.rvAsk){const bx=$("rvBox");if(bx){$("totals").innerHTML="";$("totals").appendChild(bx)}}   /* 규칙을 고르기 전에는 합계를 보여 주지 않음 */
   $("sumbarTotal").textContent=Q.rvAsk?"규칙 선택 필요":won(R.grand);
   const v=validate(R),ck=$("checks");paintFix(v);
-  {const mk={};v.forEach(x=>{const m=/^(\d+)번 창/.exec(x[1]);if(m){const k=+m[1]-1;if(x[0]==="err")mk[k]="err";else if(!mk[k])mk[k]="warn"}});document.querySelectorAll("#wins .win").forEach(box=>{const i=+box.dataset.i,w=Q.wins[i],st=mk[i]||"";if(st==="err"&&w&&COLL.has(w.id)){COLL.delete(w.id);box.classList.remove("col")}   /* 고칠 것이 있는 창은 접지 않음 */
+  {const mk={};v.forEach(x=>{const k=wiOf(String(x[1]));if(k>=0){if(x[0]==="err")mk[k]="err";else if(!mk[k])mk[k]="warn"}});document.querySelectorAll("#wins .win").forEach(box=>{const i=+box.dataset.i,w=Q.wins[i],st=mk[i]||"";if(st==="err"&&w&&COLL.has(w.id)){COLL.delete(w.id);box.classList.remove("col")}   /* 고칠 것이 있는 창은 접지 않음 */
     const c=box.querySelector(".wsC");if(c){c.textContent=st==="warn"?"확인 필요":"펼치기";c.classList.toggle("wsW",st==="warn")}})}
   ck.classList.toggle("hidden",!v.length||!R.grand&&!Q.wins.some(w=>num(w.w)||num(w.h)||w.fab||w.bl));
   ck.innerHTML=`<h2 style="color:var(--amber)">확인해 주세요 (${v.length})</h2><ul style="margin:0;padding-left:18px">${v.map(([l,m])=>`<li class="${l}">${esc(m)}</li>`).join("")}</ul>`;
@@ -1511,7 +1545,7 @@ function dispRows(R){const rows=sheetRows(R);if((S.instIn==null||S.instIn===""?1
   const res=out.filter((r,j)=>!(j>=k&&j<k+nI));const sm=a=>a.reduce((t,r)=>t+num(r[2]),0);
   return sm(res)===sm(rows)?res:rows}   // 줄 합계가 하나라도 다르면 원래 표시로
 function sheetRows(R){const rows=[];
-  Q.wins.forEach((w,i)=>{const r=R.wins[i];if(r.ok)rows.push([w.room||"창",r.spec,r.price,`${i+1}번 창 ${w.room||""} · ${r.spec}`])});
+  Q.wins.forEach((w,i)=>{const r=R.wins[i];if(r.ok)rows.push([(w.room||"창")+(w.inner?" 속지":""),r.spec,r.price,`${wnOf(Q.wins,i)} ${w.room||""} · ${r.spec}`])   /* 3.4.3 3차 (M342-13): 손님용 견적서에서도 속지 줄을 구분 (금액 그대로) */});
   if(R.iF&&(R.instN||R.blindN))rows.push(["설치비",`무료 (거래처)${R.instN?` · 커튼 ${R.instN}개`:""}${R.blindN?` · 블라인드 ${R.blindN}개`:""}`,0]);
   if(R.instC)rows.push(["설치비",`커튼 ${R.instN}개 × ${won(C.instPrice)}`,R.instC]);
   if(R.instB)rows.push(["설치비",`블라인드 ${R.blindN}개 × ${won(C.blindInst)}`,R.instB]);
@@ -1578,11 +1612,18 @@ function askRv(){dlg("예전 버전에서 만든 견적이라 계산 규칙을 �
 /* 보내기 전 자동 검산: 틀린 건 아니지만 한 번 볼 만한 것만 모아서 보여 줌 (없으면 묻지 않음, 같은 내용은 한 번만 물음) */
 const SEND_OK=new Set();
 function sendNotes(R){const out=validate(R).filter(x=>x[0]==="warn").map(x=>["warn",x[1]]);
-  Q.wins.forEach((w,i)=>{const r=R.wins[i];if(!r||!r.ok)return;const n=`${i+1}번 창${w.room?`(${w.room})`:""}`;
+  Q.wins.forEach((w,i)=>{const r=R.wins[i];if(!r||!r.ok)return;const n=`${wnOf(Q.wins,i)}${w.room?`(${w.room})`:""}`;
     if(r.cost>0&&r.price<r.cost)out.push(["note",`${n}: 판매가(${won(r.price)})가 원가보다 낮아요.`]);
     const sp=spOf(w);if(sp){const k=sp.filter(p=>!p.s).length;if(k)out.push(["note",`${n}: 분할 ${sp.length}칸 중 ${k}칸은 줄 위치를 안 골랐어요. (발주서에 '줄 위치 미정'으로 나와요)`])}});
   const ok=Q.wins.filter((w,i)=>!w.inner&&R.wins[i]&&R.wins[i].ok),noI=ok.filter(w=>!w.inst).length;if(!R.iF&&noI&&noI<ok.length)out.push(["note",`설치가 빠진 줄이 ${noI}개 있어요. (전체 ${ok.length}줄)`]);
+  /* 3.4.3 (M342-03): 예시(샘플) 가게 정보·예시 단가가 손님에게 나가기 전에 한 번 알림. 막지 않고, 설정·저장 견적은 바꾸지 않음 */
+  const SS=SAMPLE_SETTINGS,sm=[["shopName","가게 이름"],["shopPhone","가게 전화"],["owner","대표자"],["bizNo","사업자번호"],["shopAddr","주소"],["account","계좌"]].filter(([k])=>txt(C[k]).trim()&&txt(C[k]).trim()===SS[k]).map(x=>x[1]);
+  if(!sm.length&&txt(C.note).trim()===SS.note&&noteOkGet()!==SS.note)out.push(["note","견적서 아래 안내 문구가 처음 들어 있던 예시 그대로예요 ('제작 약관을 검토하였으며…'). 가게에서 쓰는 문구가 맞는지 확인해 주세요. (설정 → 가게 정보 → 안내 문구)","noteDef"]);   /* 3.4.3 2차: 가게 정보는 실제인데 안내 문구만 예시인 경우. 문구 자체는 바꾸지 않음. '이대로 보내기'를 한 번 누르면 이 기기에서는 문구가 바뀔 때까지 다시 묻지 않음 */
+  if(sm.length)out.push(["note",`가게 정보가 아직 예시 그대로예요 (${sm.join("·")}${txt(C.note).trim()===SS.note?" · 아래 안내 문구":""}). 손님에게 예시 정보가 나가요. 설정 → 가게 정보에서 고쳐 주세요.`]);
+  const sf=Q.wins.filter((w,i)=>R.wins[i]&&R.wins[i].ok&&(w.type==="B"?w.bl&&w.bl.memo==="샘플"&&/^샘플 /.test(txt(w.bl.name)):!!w.fab&&!w.fab.book&&/^샘플[A-F] \d\d번$/.test(txt(w.fab.code)))).length;
+  if(sf)out.push(["note",`예시(샘플) 원단·제품이 ${sf}줄 들어 있어요. 실제 단가가 아니에요.`]);
   return out}
+const noteOkGet=()=>{try{return localStorage.getItem("cqui_noteOk")||""}catch(e){return""}};
 function sendSig(R,N){const{memo,...cu}=Q.cust||{},rest=[Q.did||0,Q.vat,Q.rv,Q.txm,Q.dType,Q.dVal,Q.round,Q.extras];   /* 3.4.1: 같은 합계라도 치수·수량·칸·줄 위치·손님·규칙이 바뀌면 다시 물어봄 (메모만 바뀐 것은 다시 안 물어봄) */
   return JSON.stringify([N.map(x=>x[1]),R.grand,S.vat,R.wins.map(r=>r&&r.price),cu,rest,Q.wins.map(w=>{const{note,...o}=w;return o})])}
 async function checkBeforeSend(){if(checkBeforeSend.busy)return false;checkBeforeSend.busy=true;try{return await checkBeforeSend0()}finally{checkBeforeSend.busy=false}}
@@ -1591,7 +1632,7 @@ async function checkBeforeSend0(){if(Q.rvAsk){askRv();return false}const errs=va
   else if(!errs.length&&Q.legacy!=null){const g=calcAll().grand;if(g!==Q.legacy&&!await dlg(`저장할 때 금액과 지금 계산이 달라요.\n저장 금액 ${won(Q.legacy)}, 지금 계산 ${won(g)}.\n지금 금액으로 보내도 저장함의 원래 견적은 그대로 두어요. 바꾸려면 '저장'을 눌러 주세요.`,{ok:"지금 금액으로 보내기"}))return false}
   if(!errs.length){const R=calcAll(),N=sendNotes(R);if(!N.length)return true;const sig=sendSig(R,N);if(SEND_OK.has(sig))return true;
     const go1=await dlg(`보내기 전에 한 번 확인해 주세요 (${N.length}가지)\n\n${N.map(x=>"• "+x[1]).join("\n")}\n\n합계 ${won(R.grand)}`,{ok:"이대로 보내기",no:"고치러 가기"});
-    if(go1){SEND_OK.add(sig);return true}goFix(N);return false}
+    if(go1){SEND_OK.add(sig);if(N.some(x=>x[2]==="noteDef"))try{localStorage.setItem("cqui_noteOk",SAMPLE_SETTINGS.note)}catch(e){}return true}goFix(N);return false}
   await dlg("고쳐야 보낼 수 있어요:\n\n"+errs.map(x=>"• "+x[1]).join("\n"),{only:true,ok:"고치러 가기"});goFix(errs);return false}
 async function shareText(){if(!await checkBeforeSend())return;if(!await lockGate())return;autoSave();const t=quoteText();
   if(navigator.share&&!inFrame){try{await navigator.share({text:t});return}catch(e){if(e.name==="AbortError")return}}
@@ -1626,7 +1667,7 @@ async function doPrint(){if(!await checkBeforeSend())return;if(inFrame){dlg("이
 function freshSaved(){let raw=null;try{raw=localStorage.getItem("cq_saved2")}catch(e){return SAVED}if(raw==null)return[];const cur=LS.get("saved2",null);return Array.isArray(cur)?cur.filter(q=>q&&typeof q==="object").map(q=>fixQuote(q)):SAVED}   // 다른 창에서 저장한 견적을 덮어쓰지 않게 저장 직전에 다시 읽음
 function autoSave(){if(Q.rvAsk||(Q.ambig&&(Q.id||!Q.rvPicked))||(Q.legacy!=null&&Q.legacy!==calcAll().grand))return;if(Q.wins.some(w=>w.fab||w.bl||num(w.bprice)))saveQuote(true)}   // 예전 버전 견적은 직접 '저장'을 누르기 전까지 원본 유지
 function qDiff(a,b){const d=w=>w&&typeof w==="object"?`${tx(w.room)} ${tx(w.w)}×${tx(w.h)}${w.u==="cm"?"cm":""} ${w.type!=="B"&&w.type!=null?(w.tm&&typeof w.tm==="object"?tx(w.tm.name)+" "+num(w.tm.mult)+"배":"종류"+tx(w.type))+(w.inst===false?" 설치없음":"")+(w.inner?" 속지있음":"")+(w.bfr?" 방염":""):""}${Array.isArray(w.sp)&&w.sp.length>=2?" 분할("+w.sp.map(p=>tx(p&&p.w)+(p&&p.s?p.s:"")).join("+")+")":""} ${num(w.pokOverride)?"1폭 "+won(num(w.pokOverride))+" ":""}${w.pid!=null?"속지 ":""}${w.type==="B"?(w.bl&&w.bl.name||tx(w.bname)||"블라인드"):(w.fab&&(w.fab.code||w.fab.name)||"")}${num(w.bprice)?" "+won(num(w.bprice)):""}${num(w.qty)>1?" ×"+num(w.qty):""}`.trim():"(없음)",out=[];
-  const A=Array.isArray(a.wins)?a.wins:[],B=Array.isArray(b.wins)?b.wins:[];for(let i=0;i<Math.max(A.length,B.length);i++){const x=d(A[i]),y=d(B[i]);if(x!==y)out.push(`${i+1}번 창: ${x} → ${y}`)}
+  const A=Array.isArray(a.wins)?a.wins:[],B=Array.isArray(b.wins)?b.wins:[];for(let i=0;i<Math.max(A.length,B.length);i++){const x=d(A[i]),y=d(B[i]);if(x!==y)out.push(`${wnOf(Q.wins,i)}: ${x} → ${y}`)}
   const ex=q=>(Array.isArray(q.extras)?q.extras:[]).map(e=>`${tx(e.name)} ${tx(e.price)}${num(e.qty)>1?"×"+num(e.qty):""}${e.opt===true&&e.on!==true?"(안 고름)":""}`).join(", ");
   const opt=q=>`부가세 ${tx(q.vat)} · 할인 ${tx(q.dVal)||0}${q.dType==="pct"?"%":"원"} · 끝자리 ${tx(q.round)} · 설치 ${tx(q.cust&&q.cust.inst)||"기본"}${q.instFree===true?" · 설치비 무료(거래처)":""}`;if(opt(a)!==opt(b))out.push(`견적 조건: ${opt(a)} → ${opt(b)}`);if(ex(a)!==ex(b))out.push(`추가 항목: ${ex(a)||"없음"} → ${ex(b)||"없음"}`);
   if(tx(a.cust&&a.cust.name)!==tx(b.cust&&b.cust.name))out.push(`손님: ${tx(a.cust&&a.cust.name)} → ${tx(b.cust&&b.cust.name)}`);
@@ -1703,7 +1744,7 @@ function editFabric(k){const f=k>=0?FAB[k]:{book:"",code:"",name:"",width:"",maC
    <div class="row" style="align-items:flex-end"><div><label>폭당 공급가</label><input id="fe_pokSup" placeholder="단가표 '폭당 금액'" inputmode="numeric" value="${v0("pokSup")}"></div><div><label>최대 높이 (cm)</label><input id="fe_hMax" inputmode="numeric" value="${v0("hMax")}"></div><div><label>10cm당 원가</label><input id="fe_hAdd" inputmode="numeric" value="${v0("hAdd")}"></div></div>
    <div class="mini">폭당 공급가를 넣으면 손님 1폭 = (폭당 공급가 + 수공비 ${won(S.procPerPok??9000)}) × 2.2 (부가세 별도면 × 2). 최대 높이를 넘으면 10cm마다 원가 × 2.2를 폭마다 더해요 (이 원단은 설정의 세로 추가금 대신).</div>
    <label>메모 (색상·공급처)</label><input id="fe_memo" value="${esc(f.memo)}">
-   <label>견본 사진 <span class="mini">손님께 보여 주기 화면에 나와요</span></label><div style="display:flex;gap:10px;align-items:center"><span id="fe_imgv" class="mini">${f.img?"사진 있음":"사진 없음"}</span><label class="fbtn">사진 고르기<input type="file" id="fe_imgf" accept="image/*" hidden></label>${f.img?`<button class="sm ghost" id="fe_imgx">사진 빼기</button>`:""}</div>
+   <label>견본 사진 <span class="mini">손님께 보여 주기 화면에 나와요</span></label><div style="display:flex;gap:10px;align-items:center"><span id="fe_imgv" class="mini">${f.img?"사진 있음":"사진 없음"}</span><label tabindex="0" role="button" data-fk class="fbtn">사진 고르기<input type="file" id="fe_imgf" accept="image/*" hidden></label>${f.img?`<button class="sm ghost" id="fe_imgx">사진 빼기</button>`:""}</div>
    <label>스타일 태그 <span class="mini">손님 '스타일 추천'에 나와요 (분위기·색은 여러 개, 빛 가림은 하나)</span></label><div id="fe_tg">${feTgHtml(f)}</div>
    <div class="btns"><button class="p" id="fe_save">저장</button>${k>=0?`<button class="x" id="fe_del">삭제</button>`:""}<button class="ghost" id="fe_close">닫기</button></div>`;
   box.classList.remove("hidden");box.scrollIntoView({behavior:"smooth",block:"center"});$("fe_code").focus();
@@ -1925,7 +1966,11 @@ function renderSettings0(){showLastBk();renderSec();$("verNow").textContent=APP_
 $("tierList").addEventListener("input",e=>{const r=e.target.closest("[data-tr]");if(!r)return;S.tiers[+r.dataset.tr][e.target.dataset.tk]=num(e.target.value);
   const keep=S.tiers;$("tierExplain").textContent="";S.tiers=keep;});
 $("tierList").addEventListener("change",()=>{renderTiers();persistS()});
-function persistS(){if(S.types.some(t=>!(num(t.mult)>0)))return;if(LS.set("settings2",S)){toast("바로 저장했어요");render()}}   // 추가금 표·주름 종류는 고치면 바로 저장
+function persistS(){   /* 3.4.3 (M342-05·07): 저장이 안 될 때 이유를 말해 줌 (전에는 말없이 저장만 안 됨). 마이너스 추가금은 저장하지 않음. 한도는 새로 만들지 않고 이상해 보이면 알리기만 함 */
+  if(S.types.some(t=>!(num(t.mult)>0))){toast("주름 배수는 0보다 커야 해요. 고칠 때까지 저장하지 않아요");return}
+  if((S.tiers||[]).some(t=>num(t.add)<0||num(t.cost)<0||num(t.from)<0)){toast("세로 추가금에 마이너스가 있어요. 고칠 때까지 저장하지 않아요");return}
+  if(LS.set("settings2",S)){const big=S.types.find(t=>num(t.mult)>10),fr=(S.tiers||[]).map(t=>num(t.from)),dup=fr.find((x,i)=>fr.indexOf(x)!==i);
+    const hi=(S.tiers||[]).find(t=>num(t.add)>=100000);toast(big?`저장했어요. '${txt(big.name)}' 배수 ${num(big.mult)}배가 맞는지 확인해 주세요`:hi?`저장했어요. 세로 ${num(hi.from)}cm 추가금 ${won(num(hi.add))}(1폭당)이 맞는지 확인해 주세요`:dup!=null?`저장했어요. 세로 ${dup}cm 기준이 두 줄이에요. 한 줄만 쓰여요`:"바로 저장했어요");render()}}   // 추가금 표·주름 종류는 고치면 바로 저장
 $("tierList").addEventListener("click",e=>{if(e.target.matches("[data-trdel]")){S.tiers.splice(+e.target.closest("[data-tr]").dataset.tr,1);renderTiers();persistS()}});
 $("typeList").addEventListener("input",e=>{const r=e.target.closest("[data-t]");if(!r)return;const t=S.types[+r.dataset.t];t[e.target.dataset.tk]=e.target.dataset.tk==="mult"?num(e.target.value):e.target.value});
 $("typeList").addEventListener("change",()=>persistS());
@@ -2126,9 +2171,11 @@ function buildRestore(t){const bad=m=>{const e=new Error(m);e.msg=m;throw e};let
   const nJ={};Object.entries(fixJobs(d.JOBS||{})).forEach(([k,j])=>{if(idMap[k]!=null)nJ[String(idMap[k])]=j});   /* 견적 번호표가 바뀐 견적은 진행 기록을 붙이지 않음 (엉뚱한 견적에 붙지 않게) */
   const nM={};Object.entries(d.M||{}).forEach(([k,v])=>{if(/^[\w-]{1,40}$/.test(k)&&okImg(v))nM[k]=v});
   return{OLD:nOld,S:nS,FAB:nF,BLD:d.BLD?structuredClone(d.BLD):BLD,SAVED:nSaved,Q:nQ,USE:isObj(d.USE)?d.USE:USE,qseq:qs,at:d.at||null,JOBS:d.JOBS!=null?nJ:JOBS,STOCK:d.STOCK!=null?fixStock(d.STOCK):STOCK,M:nM,hasJ:d.JOBS!=null,X:(()=>{const X=isObj(d.X)?d.X:{},o={};const okA=(a,f)=>Array.isArray(a)&&a.every(f);if(okA(X.bundles,b=>isObj(b)&&typeof b.name==="string"&&Array.isArray(b.items)))o.bundles=X.bundles;if(okA(X.drules,isObj))o.drules=X.drules;if(okA(X.msgtpl,m=>isObj(m)&&typeof m.t==="string"))o.msgtpl=X.msgtpl;if(okA(X.cktpl,x=>typeof x==="string"))o.cktpl=X.cktpl;if(isObj(X.gallery))o.gallery=X.gallery;if(Array.isArray(X.exp))o.exp=fixExp(X.exp);if(Array.isArray(X.loans))o.loans=fixLoans(X.loans);return o})()}}
-async function resetAll(){if(!await dlg("이 기기의 단가표·설정·저장 견적·사진·서명·진행/입금 기록을 모두 지우고 처음 상태로 돌릴까요?\n\n되돌릴 수 없어요. 먼저 '지금 백업하기'로 백업 파일을 저장해 두세요.",{ok:"모두 지우기",no:"취소"}))return;
+function fbHas(){try{return Object.keys(localStorage).some(k=>/^cqfb_(room|msgs|sent)$/.test(k))}catch(e){return false}}   /* 이 기기에서 문의를 보낸 적이 있는지 */
+function fbWipe(){try{Object.keys(localStorage).filter(k=>/^cqfb_/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}try{sessionStorage.removeItem("cqfb_draft")}catch(e){}try{if(window.cqFeedback&&cqFeedback.reset)cqFeedback.reset()}catch(e){}}   /* 3.4.3 (M342-02): 문의 대화·초안·기기 번호도 이 기기에서 지움 */
+async function resetAll(){if(!await dlg("이 기기의 단가표·설정·저장 견적·사진·서명·진행/입금 기록"+(fbHas()?"·문의 대화를":"을")+" 모두 지우고 처음 상태로 돌릴까요?\n\n되돌릴 수 없어요. 먼저 '지금 백업하기'로 백업 파일을 저장해 두세요."+(fbHas()?"\n\n관리자에게 이미 보낸 문의 글은 이 버튼으로 지워지지 않아요. 지우고 싶으면 관리자에게 따로 말씀해 주세요.":""),{ok:"모두 지우기",no:"취소"}))return;
   if(!stillOwn())return;const g1=genNow()+1;
-  clearUndo();["oldDrafts","settings2","fabrics2","blinds1","draft3","draft3Meta","fabuse","lastBackup","lastBkInfo","lastBkPart","draftTabs","draftSup","rjournal","jobs","stock","fabUndo","bundles","drules","msgtpl","cktpl","gallery","exp","loans","recentS"].forEach(LS.del);mClear();BAD_KEYS=[];LS.set("saved2",[]);try{Object.keys(localStorage).filter(k=>/^cq_(draftT_|bad_)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}BAD_KEYS=[];if(LS.set("gen",g1))GEN0=g1;takeLock();   /* 지운 뒤에 번호를 바꿔 다른 창이 옛 내용을 다시 쓰지 못하게 (지우기를 먼저 해서 저장 공간이 꽉 차도 됨). 손님 자료가 남지 않게 예전 버전의 창별 초안·격리본까지 지움. 저장함은 빈 목록으로 써서 다른 창이 되살리지 않게 */S=structuredClone(SAMPLE_SETTINGS);LS.set("settings2",S);FAB=sampleFabrics();BLD=sampleBlinds();SAVED=[];USE={};Q=blankQuote();OLD=[];JOBS={};STOCK=[];reloadX();boot()}
+  clearUndo();["oldDrafts","settings2","fabrics2","blinds1","draft3","draft3Meta","fabuse","lastBackup","lastBkInfo","lastBkPart","draftTabs","draftSup","rjournal","jobs","stock","fabUndo","bundles","drules","msgtpl","cktpl","gallery","exp","loans","recentS","fabRec"].forEach(LS.del);fbWipe();mClear();BAD_KEYS=[];LS.set("saved2",[]);try{Object.keys(localStorage).filter(k=>/^cq_(draftT_|bad_)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}BAD_KEYS=[];if(LS.set("gen",g1))GEN0=g1;takeLock();   /* 지운 뒤에 번호를 바꿔 다른 창이 옛 내용을 다시 쓰지 못하게 (지우기를 먼저 해서 저장 공간이 꽉 차도 됨). 손님 자료가 남지 않게 예전 버전의 창별 초안·격리본까지 지움. 저장함은 빈 목록으로 써서 다른 창이 되살리지 않게 */S=structuredClone(SAMPLE_SETTINGS);LS.set("settings2",S);FAB=sampleFabrics();BLD=sampleBlinds();SAVED=[];USE={};Q=blankQuote();OLD=[];JOBS={};STOCK=[];reloadX();boot()}
 
 /* ============ 탭 ============ */
 const TABS=[["quote","견적",'<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/>'],["fabric","원단",'<path d="M5 4h14v16H5z"/><path d="M9 4v16M15 4v16"/>'],
@@ -2244,7 +2291,7 @@ async function addPhotos(files){const w=Q.wins[PH_WIN];if(!w||!files.length)retu
   if(!n){dlg("사진을 넣지 못했어요. (사진 형식이 다르거나 저장 공간이 부족할 수 있어요)",{only:true});return}
   if(Q.wins[PH_WIN]!==w)return;w.ph=ids;renderWins();render();toast(`사진 ${n}장을 넣었어요`)}
 async function viewPhoto(i,k){const w=Q.wins[i];if(!w||!Array.isArray(w.ph))return;const id=w.ph[k],d0=await mGet(id),d=typeof d0==="string"&&IMG_OK.test(d0)?d0:null;
-  setTimeout(()=>{const mb=$("phMark");if(mb)mb.onclick=()=>{document.querySelector("#dlg .ok").click();markPhoto(i,k)}},0);const y=await dlg(`${i+1}번 창${w.room?` (${w.room})`:""} 사진 ${k+1}/${w.ph.length}`,{html:(d?`<img class="shot" src="${d}" alt="실측 사진"><div class="btns"><button class="sm" id="phMark">화살표·치수 표시 / 자르기</button></div>`:`<div class="mini">이 기기에서 사진을 찾지 못했어요. (백업 글로 옮긴 자료면 사진은 빠져 있어요)</div>`),ok:"닫기",no:"이 사진 빼기"});
+  setTimeout(()=>{const mb=$("phMark");if(mb)mb.onclick=()=>{document.querySelector("#dlg .ok").click();markPhoto(i,k)}},0);const y=await dlg(`${wnOf(Q.wins,i)}${w.room?` (${w.room})`:""} 사진 ${k+1}/${w.ph.length}`,{html:(d?`<img class="shot" src="${d}" alt="실측 사진"><div class="btns"><button class="sm" id="phMark">화살표·치수 표시 / 자르기</button></div>`:`<div class="mini">이 기기에서 사진을 찾지 못했어요. (백업 글로 옮긴 자료면 사진은 빠져 있어요)</div>`),ok:"닫기",no:"이 사진 빼기"});
   if(y===false){if(!await dlg("이 사진을 창에서 뺄까요?",{ok:"빼기"}))return;if(Q.wins[i]!==w)return;w.ph=w.ph.filter((x,j)=>j!==k);renderWins();render()}}
 
 /* ---------- 서명 ---------- */
@@ -2313,6 +2360,7 @@ async function payDlg(rec,preset){const p=dlg("입금 기록",{html:`<div class=
 async function setStatus(rec,st){const j0=jobOf(rec.id);if(st===(j0?j0.st:"quote"))return;
   if(st==="cancel"&&!await dlg(`${rec.cust.name||"이 견적"}을 취소로 바꿀까요? 통계의 계약에서 빠져요.`,{ok:"취소로 바꾸기",no:"그대로",focusNo:true}))return;
   {const cur=j0?j0.st:"quote",m=[];if(st!=="cancel"&&cur!=="cancel"){const d=ST_I[st]-ST_I[cur];if(d>1)m.push(`${ST_N[cur]} → ${ST_N[st]}: 중간 단계(${ST.slice(ST_I[cur]+1,ST_I[st]).map(x=>x[1]).join("·")})를 건너뛰어요.`);else if(d<0)m.push(`${ST_N[cur]} → ${ST_N[st]}: 이전 단계로 되돌려요.`)}
+    if(isDeal(st)&&!isDeal(cur)){const k=(rec.wins||[]).filter(noDimB).length;if(k)m.push(`치수 없이 금액만 넣은 블라인드가 ${k}줄 있어요. 발주서에는 빠지니 치수를 확인해 주세요.`)}   /* 계약으로 넘길 때 한 번 확인 (취소하면 단계 그대로) */
     if(st==="done"){const bal=num(rec.grand)-paidOf(j0);if(bal>0)m.push(`받을 돈 ${won(bal)}이 남아 있어요. (입금 기록 기준)`)}
     if(m.length&&!await dlg(`${m.join("\n")}\n\n${ST_N[st]} 단계로 바꿀까요?`,{ok:`${ST_N[st]}로 바꾸기`,no:"취소",focusNo:true}))return}   /* 단계 건너뛰기·되돌리기·미수 완료는 한 번 확인 (취소 기본) */
   if(setJob(rec.id,j=>{j.st=st;if(isDeal(st)&&!j.cd)j.cd=today();j.hist.push({st,t:Date.now()})}))toast(`${ST_N[st]} 단계로 바꿨어요`);renderJob();if(CUR==="saved")renderManage()}
@@ -2352,7 +2400,7 @@ async function exportIcs(recs,mode){recs=recs.filter(r=>{const j=jobOf(r.id);ret
 
 /* ---------- 발주서 (금액 없이 규격·수량만) ---------- */
 let ORD_RECS=[],ORD_NAME=false;
-function orderGroups(recs){const G=new Map();G.skip=[];G.n=[];let RI=0;const sk=(rec,w,i,why)=>G.skip.push(`${rec.no?rec.no+" ":""}${i+1}번 창${txt(w.room)?"("+txt(w.room)+")":""}: ${why}`);const put=(k,x)=>{if(!G.has(k))G.set(k,[]);G.get(k).push(x);G.n[RI]=(G.n[RI]||0)+1};   /* G.n[i]: i번째 견적에서 발주서에 실제로 실린 줄 수 */
+function orderGroups(recs){const G=new Map();G.skip=[];G.n=[];let RI=0;const sk=(rec,w,i,why)=>G.skip.push(`${rec.no?rec.no+" ":""}${wnOf(rec.wins||[],i)}${txt(w.room)?"("+txt(w.room)+")":""}: ${why}`);const put=(k,x)=>{if(!G.has(k))G.set(k,[]);G.get(k).push(x);G.n[RI]=(G.n[RI]||0)+1};   /* G.n[i]: i번째 견적에서 발주서에 실제로 실린 줄 수 */
   recs.forEach((rec,ri)=>{RI=ri;const ws=(rec.wins||[]).filter(w=>w&&typeof w==="object");ws.forEach((w,i)=>{const sz=`가로 ${txt(w.w)||"?"} × 세로 ${txt(w.h)||"?"}${w.u==="cm"?"cm":"mm"}`,q=Math.max(1,Math.round(num(w.qty)||1)),who=`${rec.no||""}${ORD_NAME&&txt(rec.cust.name)?" "+txt(rec.cust.name):""}`;
     if(w.type==="B"){if(!w.bl&&!num(w.bprice)){sk(rec,w,i,"블라인드 제품이 없어요");return}{const s0=spOf(w);if(!num(w.h)||(s0?s0.some(p=>!num(p.w)):!num(w.w))){sk(rec,w,i,!num(w.h)?"세로가 비어 있어요":"가로가 비어 있어요");return}}const nm=w.bl?`${w.bl.cat?w.bl.cat+" ":""}${w.bl.name}${(!!w.bfr&&num(w.bl.fr)>0)||!num(w.bl.gen)?" (방염)":""}`:(txt(w.bname)||"블라인드(직접 입력)");const sp=spOf(w);if(sp){sp.forEach((p,j)=>put("블라인드"+(w.bl&&w.bl.cat?" · "+w.bl.cat:""),{who,room:`${txt(w.room)} ${j+1}/${sp.length}칸`.trim(),nm,sz:`가로 ${txt(p.w)||"?"} × 세로 ${txt(w.h)||"?"}${w.u==="cm"?"cm":"mm"}`,etc:spSide(p.s)?"줄 "+spSide(p.s):"줄 위치 미정",q,note:txt(w.note)}));return}put("블라인드"+(w.bl&&w.bl.cat?" · "+w.bl.cat:""),{who,room:txt(w.room),nm,sz,etc:"",q,note:txt(w.note)});return}
     if(!w.fab||!num(w.w)||!num(w.h)){sk(rec,w,i,!w.fab?"원단이 없어요":!num(w.w)?"가로가 비어 있어요":"세로가 비어 있어요");return}const t=w.tm||{name:"",mult:1},pc=Math.ceil(toCmW(w)*num(t.mult)/(num((rec.ps||S).pokCm)||150)-1e-9);
@@ -2486,9 +2534,9 @@ renderDoc=function(){if(RPT&&!CMP.length&&!ORD_RECS.length){$("docTitle").textCo
 const showOrder0=showOrder;showOrder=function(recs){CMP=[];RPT=null;showOrder0(recs)};function signReportCur(){if(RPT)signReport(RPT)}
 $("docOpts").addEventListener("click",e=>{const b=e.target.closest("[data-cpick]");if(!b)return;const r=recOf(+b.dataset.cpick);if(r)pickCompare(r)});
 async function shareDoc(){if(!await orderGate())return;const t=RPT&&!CMP.length&&!ORD_RECS.length?`[${S.shopName}] 설치 완료 확인\n${txt(RPT.cust.name)}님 (${RPT.no})\n설치일 ${(jobOf(RPT.id)||{}).idt||today()}${warrEnd(jobOf(RPT.id))?"\n보증 "+warrEnd(jobOf(RPT.id))+"까지":""}\n문의: ${S.shopPhone}`:CMP.length&&!ORD_RECS.length?compareText():orderText();if(navigator.share&&!inFrame){try{await navigator.share({text:t});return}catch(e){if(e.name==="AbortError")return}}try{await navigator.clipboard.writeText(t);toast("복사했어요. 카톡에 붙여넣으세요")}catch(e){dlg("아래 글을 복사해서 보내세요",{text:t,only:true})}}
-async function docImage(){if(!await orderGate())return;try{await loadScript("lib/html2canvas.min.js")}catch(e){dlg("이미지로 만들려면 인터넷 연결이 필요해요. '글로 보내기'를 써 주세요.",{only:true});return}
+async function docImage(){if(!await orderGate())return;try{await loadScript("lib/html2canvas.min.js")}catch(e){dlg("이미지로 만들려면 인터넷 연결이 필요해요. '카톡 글로 보내기'를 써 주세요.",{only:true});return}
   toast("이미지 만드는 중…");const el=$("docView"),ow=el.style.width;el.style.width="720px";let c;try{c=await html2canvas(el,{scale:imgScale(el),backgroundColor:"#ffffff",windowWidth:800})}finally{el.style.width=ow}
-  const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob||blob.size<100){dlg("이미지를 만들지 못했어요. 다시 눌러 주세요.\n안 되면 '글로 보내기'를 써 주세요.",{only:true});return}   /* 빈 파일이 나가지 않게 */
+  const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob||blob.size<100){dlg("이미지를 만들지 못했어요. 다시 눌러 주세요.\n안 되면 '카톡 글로 보내기'를 써 주세요.",{only:true});return}   /* 빈 파일이 나가지 않게 */
   const name=(CMP.length&&!ORD_RECS.length?"compare":RPT&&!ORD_RECS.length?"report":"order")+"-"+today()+".png",file=new File([blob],name,{type:"image/png"});
   if(IOS&&!inFrame){await iosImgDlg(blob,file,"이미지예요.");return}
   if(!inFrame&&navigator.canShare&&navigator.canShare({files:[file]})){const u0=URL.createObjectURL(blob);await shareFile(file,"이미지가 준비됐어요. 아래 '보내기'를 눌러 주세요.",`<img class="shot" src="${u0}" alt="문서 이미지">`);setTimeout(()=>URL.revokeObjectURL(u0),60000);return}
@@ -2644,7 +2692,7 @@ const FEATURES=[
  ["견적 만들기","모든 창에 같은 원단","창 하나에 원단을 고른 뒤 '더 보기' → '이 설정을 다른 창에도 똑같이'를 누르면 다른 창에도 같은 원단·주름이 들어가요.","quote|창문","일괄 전체 적용"],
  ["견적 만들기","속커튼 (속지)","창의 '+속지'를 누르면 같은 크기로 속커튼 줄이 생겨요. 겉지 크기를 바꾸면 속지도 따라가요.","quote|창문","속지 이중"],
  ["견적 만들기","창 복사 · 붙여넣기 · 순서 바꾸기","창 '더 보기'에서 복사, 위로·아래로 옮기기, 줄 삭제를 할 수 있어요. 복사한 창은 다른 견적에서 '복사한 창 붙여넣기'로 넣어요.","quote|창문","복사 순서 이동"],
- ["견적 만들기","실측 사진 · 그리기","창마다 사진을 찍어 두고 화살표·치수·글씨를 그릴 수 있어요. 사진은 이 기기에만 저장되고 백업 파일에 같이 들어가요.","quote|창문","사진 카메라 실측 메모"],
+ ["견적 만들기","실측 사진 · 그리기","창마다 사진을 찍어 두고 화살표·치수·글씨를 그릴 수 있어요. 사진은 이 기기에 저장되고 백업 파일에 같이 들어가요.","quote|창문","사진 카메라 실측 메모"],
  ["견적 만들기","추가 항목 · 묶음 상품","레일, 철거비 같은 것은 '추가 항목'에 넣어요. 자주 쓰는 묶음은 '묶음 상품 넣기'로 한 번에 넣어요.","quote|추가 항목","레일 철거 부자재 묶음"],
  ["견적 만들기","할인 · 할인 규칙","'할인 · 부가세' 칸에서 금액이나 %로 할인해요. '할인 규칙 수정'에 정해 두면 '할인 규칙 적용' 한 번으로 들어가요.","quote|할인 · 부가세","할인 에누리 규칙"],
  ["견적 만들기","부가세 포함 · 별도","'할인 · 부가세' 칸에서 고르면 견적서 표시와 금액 계산이 바뀌어요.","quote|할인 · 부가세","부가세 VAT 별도 포함"],
@@ -2655,7 +2703,7 @@ const FEATURES=[
  ["견적 만들기","새 견적 · 되돌리기","'새 견적'을 누르면 비워져요. 실수로 비웠으면 바로 뒤 '되돌리기'로 살려요.","quote|새 견적","초기화 비우기 되돌리기"],
  ["견적서 보내기","견적서 보기","'견적서 보기 · 보내기'를 누르면 손님에게 갈 견적서가 나와요.","sheet","견적서 미리보기"],
  ["견적서 보내기","카톡 글로 보내기","견적서 화면에서 '카톡 글로 보내기'를 누르면 글로 정리돼서 카톡에 붙일 수 있어요.","sheet|카톡 글로 보내기","카카오톡 문자"],
- ["견적서 보내기","이미지 · PDF로 보내기","'이미지로 보내기'는 사진 한 장, 'PDF · 인쇄'는 PDF 파일로 만들어요.","sheet|이미지로 보내기","사진 pdf 인쇄 프린트"],
+ ["견적서 보내기","이미지 · PDF로 보내기","'이미지로 보내기'는 사진 한 장으로 만들어요. 'PDF · 인쇄'를 누르면 인쇄 창이 열리고, 거기서 PDF로 저장하거나 프린터로 뽑아요.","sheet|이미지로 보내기","사진 pdf 인쇄 프린트"],
  ["견적서 보내기","손님께 보여 주기","견적 화면 '손님께 보여 주기'를 누르면 원가 없이 큰 글씨 화면이 나와요. 창 사진에 원단 색을 입혀 보여 줄 수도 있어요.","quote|손님께 보여 주기","프레젠테이션 색 입혀 보기"],
  ["견적서 보내기","손님 스타일 추천","견적 화면 '스타일 추천'을 누르고 손님이 방·분위기·색·빛 가림·가격대를 고르면, 태그를 넣어 둔 원단 중 3~5개를 사진과 함께 추천해요. 창 크기를 넣으면 '약 80~110만원'처럼 금액 범위가 나오고, 누르면 바로 견적에 들어가요.","quote|스타일 추천","추천 분위기 모던 내추럴 색 암막 예산 상담"],
  ["원단 단가표","스타일 태그 · 견본 사진","원단 화면 '스타일 태그·사진'에서 원단마다 분위기·색·빛 가림을 누르고 사진을 넣어요. 태그가 있는 원단만 손님 추천에 나와요. 단가표 파일에 '스타일' 칸이 있으면 같이 들어가요.","fabric|스타일 태그·사진","태그 사진 견본 추천"],
@@ -2674,7 +2722,7 @@ const FEATURES=[
  ["관리","하루 마감","오늘 화면 맨 아래 '오늘 마감'에 오늘 들어온 돈(방법별)과 나간 돈이 나와요. '마감 글 복사'로 남겨 둘 수 있어요.","saved:today|오늘 마감","마감 정산 시재"],
  ["관리","저장한 견적 찾기","관리 → 견적에서 이름·주소·견적번호로 찾고, 단계별로 걸러 봐요.","saved:list","저장함 검색"],
  ["관리","손님 목록","관리 → 손님에 같은 전화번호끼리 모여요. 견적 이력, 계약 금액, 받을 돈이 나와요.","saved:cust","고객 손님 명단"],
- ["관리","일정 · 동선","관리 → 일정 달력에서 날짜를 누르면 그날 설치 순서를 정하고 네이버·카카오 지도로 열어요.","saved:cal","달력 일정 동선 지도"],
+ ["관리","일정 · 동선","관리 → 일정 달력에서 날짜를 누르면 그날 설치 순서를 정하고 네이버·카카오 지도로 열어요. 누르면 손님 주소가 그 지도 서비스로 넘어가요.","saved:cal","달력 일정 동선 지도"],
  ["관리","재고","관리 → 발주·재고에서 레일·부속 같은 재고를 적어 두면 부족할 때 표시해요.","saved:ord|재고","재고 부족"],
  ["관리","샘플 대여","관리 → 발주·재고 → 샘플 대여에 빌려준 샘플 책을 적어요. 돌려받을 날이 지나면 '오늘' 화면에 나와요.","saved:ord|샘플 대여","샘플북 대여 반납"],
  ["돈 관리","지출 적기","관리 → 지출·외상에서 원단값, 부자재, 기름값 같은 나간 돈을 적어요. 통계에서 실제로 남은 돈을 보여 줘요.","saved:exp|지출·매입","지출 경비 매입 비용"],
@@ -2696,7 +2744,7 @@ const FEATURES=[
  ["설정","문자 문구 · 할 일 목록","설정 → 작업 도구에서 문자 문구, 설치 할 일 목록, 할인 규칙, 묶음 상품을 고쳐요.","set|작업 도구","문구 템플릿 체크리스트"],
  ["설정","시공 사례 · 후기","설정 → 시공 사례 · 후기에 사진과 손님 후기를 모아 두면 손님께 보여 줄 때 나와요.","set|시공 사례","후기 포트폴리오"],
  ["설정","앱 잠금 (비밀번호)","설정 → 보안에서 켜면 앱을 열 때 비밀번호를 물어요. 기본은 꺼져 있어요.","set|보안","잠금 비밀번호 PIN"],
- ["설정","백업 파일 암호","설정 → 보안에서 켜면 백업 파일을 암호로 잠가요. 암호를 잊으면 되살릴 수 없어요.","set|보안","백업 암호화"],
+ ["설정","백업 파일 암호","설정 → 보안에서 켜면 백업 파일을 암호로 잠가요. 백업 파일에는 손님 정보·사진·서명·원가가 모두 들어가니 켜 두는 것을 권해요. 암호를 잊으면 그 백업 파일은 열 수 없어요.","set|보안","백업 암호화"],
  ["설정","폰 바꿀 때 (자료 옮기기)","설정 맨 위 '백업 · 폰 바꿀 때'에서 옛 폰은 '지금 백업하기' → 파일에 저장(iCloud Drive), 새 폰은 '새 폰에서 불러오기'. 사진까지 옮겨져요.","set|백업","폰 교체 기기 변경 새폰 아이폰 옮기기 이전 분실"],
  ["설정","백업 파일 저장 · 되살리기","설정 → 백업에서 '백업 파일 저장'을 일주일에 한 번 해 주세요. 휴대폰을 바꾸면 '파일에서 불러오기'로 되살려요.","set|백업","백업 복원 휴대폰 교체"],
  ["설정","업데이트","새 버전이 나오면 위에 '업데이트' 안내가 떠요. 설정 → 앱 버전 → '업데이트 확인'으로도 확인해요.","set|앱 버전","업데이트 버전"],
@@ -2792,17 +2840,21 @@ async function exportQuotesCSV(){const H=["견적번호","견적일","받는 분
 let PV=0,PVS=[];
 async function present(){if(Q.rvAsk){askRv();return}closeOwner();const R=calcAll();PVS=[];Q.wins.forEach((w,i)=>{const r=R.wins[i];if(!r.ok)return;PVS.push({w,i,r})});if(!PVS.length){toast("금액이 나온 창이 없어요");return}
   const ids=[...GAL.ph];PVS.forEach(({w})=>{if(Array.isArray(w.ph))ids.push(...w.ph);if(w.fab&&w.fab.img)ids.push(w.fab.img)});await Promise.all(ids.map(mGet));
-  PV=0;let d=$("present");if(!d){d=document.createElement("div");d.id="present";document.body.appendChild(d)}d.classList.remove("hidden");drawPresent()}
-function drawPresent(){const d=$("present"),R=calcAll(),last=PV>=PVS.length;let body;
+  PV=0;let d=$("present");if(!d){d=document.createElement("div");d.id="present";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","손님에게 보여 주기");document.body.appendChild(d);
+    d.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("dlg")){e.preventDefault();closePresent();return}if(e.key!=="Tab")return;const L=[...d.querySelectorAll("button,input,a[href]")].filter(x=>!x.disabled&&x.offsetParent!==null);if(!L.length)return;const a=L[0],z=L[L.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}})}   /* 3.4.3 (M342-19): 손님 화면도 대화창으로 알리고, 초점을 안에 두고, Esc로 닫고, 닫으면 누른 버튼으로 돌아감 */
+  PVRET=document.activeElement;d.classList.remove("hidden");drawPresent(true)}
+let PVRET=null;
+function drawPresent(first){const d=$("present"),R=calcAll(),last=PV>=PVS.length;let body;const pf=first===true?"next":d.contains(document.activeElement)?(document.activeElement.dataset.pf||""):null;
   if(last)body=`<div class="pvc"><div class="pvt">${esc(Q.cust.name||"")} ${esc(Q.cust.suffix||"님")} 견적</div>${PVS.map(({w,r})=>`<div class="tot"><span>${esc(w.room||"창")}${w.inner?" (속지)":""}</span><span>${won(r.price)}</span></div>`).join("")}${R.inst?`<div class="tot"><span>설치비</span><span>${won(R.inst)}</span></div>`:""}${R.disc?`<div class="tot"><span>할인</span><span>−${won(R.disc)}</span></div>`:""}${Q.extras.some(e=>e.opt===true)?`<div class="pvopt"><b>골라 넣을 수 있는 것</b>${Q.extras.map((e,k)=>e.opt===true?`<label class="chk"><input type="checkbox" data-pvo="${k}" ${e.on?"checked":""}> ${esc(e.name||"선택 항목")} <span class="mini">+${won(R.ex[k].p||Math.round(num(e.price)*(num(e.qty)||1)*(vatF()===1?1:vatF())))}</span></label>`:"").join("")}</div>`:""}<div class="tot big"><span>합계</span><span>${won(R.grand)}</span></div><div class="mini" style="text-align:right">${esc(vatLine(R))}</div>${GAL.ph.length||GAL.rv.length?`<div class="pvgal"><b>시공 사례</b><div class="pvgp">${GAL.ph.map(id=>MED.get(id)?`<img src="${medSrc(id)}" alt="">`:"").join("")}</div>${GAL.rv.map(r=>`<p>“${esc(r.t)}” <span class="mini">${esc(r.by)}</span></p>`).join("")}</div>`:""}</div>`;
   else{const{w,r,i}=PVS[PV],ph=Array.isArray(w.ph)&&w.ph.length?medSrc(w.ph[0]):null,sw=w.fab&&w.fab.img?medSrc(w.fab.img):null,nm=w.type==="B"?(w.bl?w.bl.name:w.bname||"블라인드"):(w.fab?`${w.fab.code||""} ${w.fab.name||""}`:"");
     body=`<div class="pvc">${ph?`<img class="pvph" src="${ph}" alt="창 사진">`:`<div class="pvph none">사진 없음</div>`}<div class="pvt">${esc(w.room||"창")}${w.inner?" (속지)":""}</div>
      <div class="pvrow">${sw?`<img class="pvsw" src="${sw}" alt="원단 견본">`:""}<div><b>${esc(nm.trim())}</b><div class="mini">${esc(w.w)}×${esc(w.h)}${esc(w.u)}${w.type!=="B"&&w.tm?` · ${esc(w.tm.name)}`:""}${r.qty>1?` · ${r.qty}개`:""}</div></div></div>
      <div class="tot big"><span>금액</span><span>${won(r.price)}</span></div>${ph?`<div class="btns"><button class="sm" onclick="overlayTool(${i})">이 사진에 색 입혀 보기</button></div>`:""}</div>`}
-  d.innerHTML=`<div class="pvbar"><span>${last?"합계":`${PV+1} / ${PVS.length}`}</span><button class="sm" onclick="closePresent()">닫기</button></div>${body}<div class="pvnav"><button ${PV?"":"disabled"} onclick="pvGo(-1)">‹ 이전</button><button class="p" ${last?"disabled":""} onclick="pvGo(1)">${PV===PVS.length-1?"합계 보기":"다음 ›"}</button></div>`}
+  d.innerHTML=`<div class="pvbar"><span>${last?"합계":`${PV+1} / ${PVS.length}`}</span><button class="sm" data-pf="close" onclick="closePresent()">닫기</button></div>${body}<div class="pvnav"><button data-pf="prev" ${PV?"":"disabled"} onclick="pvGo(-1)">‹ 이전</button><button class="p" data-pf="next" ${last?"disabled":""} onclick="pvGo(1)">${PV===PVS.length-1?"합계 보기":"다음 ›"}</button></div>`;
+  if(pf!=null){const pick=k=>{const b=d.querySelector(`[data-pf="${k}"]`);return b&&!b.disabled?b:null},b=(pf&&pick(pf))||pick("next")||pick("prev")||pick("close");if(b)try{b.focus({preventScroll:true})}catch(e){}}}   /* 다시 그려도 초점이 화면 밖으로 사라지지 않게 */
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.pvo;if(k==null)return;const x=Q.extras[+k];if(!x)return;x.on=e.target.checked;renderExtras();render();drawPresent()});
 function pvGo(k){PV=Math.max(0,Math.min(PVS.length,PV+k));drawPresent()}
-function closePresent(){const d=$("present");if(d)d.classList.add("hidden")}
+function closePresent(){const d=$("present");if(d&&!d.classList.contains("hidden")){d.classList.add("hidden");const b=PVRET;PVRET=null;try{if(b&&b.isConnected&&!/^(INPUT|TEXTAREA|SELECT)$/.test(b.tagName)&&!b.closest("[inert]"))b.focus({preventScroll:true})}catch(e){}}}
 /* ============ 손님 스타일 추천 (v3.2: 인터넷·AI 없이, 사장님이 넣은 원단 태그로 추천) ============
    원단마다 f.tg = "mo,be,bo" 처럼 짧은 코드 글자 (백업·되살리기 검사가 글자만 받으므로 배열 대신 글자).
    추천은 금액 계산을 바꾸지 않음: 가격 범위는 지금 계산 규칙(calcAll)을 그대로 써서 '임시 견적'으로 계산하고 버림. */
@@ -2978,7 +3030,7 @@ function renderTagBox(force){const b=$("tagBox");if(!b||b.classList.contains("hi
   b.innerHTML=`<h2>스타일 태그·사진 <span class="chip">추천에 나오는 원단 ${done}개 · 사진 ${ph}개</span></h2>
    <div class="mini">손님 '스타일 추천'에는 태그가 하나라도 있는 원단만 나와요. 많이 쓰는 원단 20~30개부터 넣어 주세요. 누르면 바로 저장돼요. (분위기·색은 여러 개, 빛 가림은 하나)</div>${done<6?`<div class="tnote">지금 추천에 나오는 원단이 ${done}개예요. 6개 넘게 넣어야 손님께 고를 거리가 생겨요.</div>`:""}<div class="mini">견본 사진(📷)을 넣으면 추천 화면에 실제 사진이 나오고, '분위기' 질문 그림도 그 사진으로 바뀌어요.</div>
    <div class="row" style="align-items:center;margin-top:8px"><div><input id="tagQ" placeholder="코드나 이름으로 찾기" value="${esc(TAGQ)}" autocomplete="off"></div><label class="chk" style="flex:0 0 auto"><input type="checkbox" id="tagNone" ${TAGNONE?"checked":""}> 태그 없는 것만</label></div>
-   <div class="tlist">${top.map(x=>`<div class="trow"><label class="tph" aria-label="견본 사진 넣기">${x.f.img?`<img data-ti="${esc(x.f.img)}" alt="">`:swSvg(swCol(x.f))}<span>📷</span><input type="file" accept="image/*" data-tp="${x.k}" hidden></label>
+   <div class="tlist">${top.map(x=>`<div class="trow"><label tabindex="0" role="button" data-fk class="tph" aria-label="견본 사진 넣기">${x.f.img?`<img data-ti="${esc(x.f.img)}" alt="">`:swSvg(swCol(x.f))}<span>📷</span><input type="file" accept="image/*" data-tp="${x.k}" hidden></label>
      <div class="tmain"><b>${esc(x.f.name||"")}</b> <span class="mini">${esc([x.f.book,x.f.code].filter(Boolean).join(" · "))}</span>
      <div class="tg"><span class="tl">분위기</span>${chips(x,"mood")}</div><div class="tg"><span class="tl">색</span>${chips(x,"tone")}</div><div class="tg"><span class="tl">빛</span>${chips(x,"light")}</div></div></div>`).join("")||`<div class="mini" style="padding:10px 0">맞는 원단이 없어요.</div>`}</div>
    ${hits.length>top.length?`<div class="mini">${hits.length}개 중 ${top.length}개만 보여요. 찾기로 좁혀 주세요.</div>`:""}
@@ -3023,7 +3075,7 @@ async function fabImgPick(file,cb){if(!file)return;try{const d=await shrink(file
 /* ---------- 되돌리기 (창 삭제·한 번에 적용·묶음·새 견적 등) ---------- */
 const UNDO=[];
 function pushUndo(label){UNDO.push({q:structuredClone(Q),label,did:Q.did});if(UNDO.length>20)UNDO.shift();showUndo(label)}
-function showUndo(label){let u=$("undoBar");if(!u){u=document.createElement("div");u.id="undoBar";document.body.appendChild(u)}u.innerHTML=`<span>${esc(label)}</span><button onclick="undo()">되돌리기</button>`;u.classList.add("on");clearTimeout(showUndo.t);showUndo.t=setTimeout(()=>u.classList.remove("on"),7000)}
+function showUndo(label){let u=$("undoBar");if(!u){u=document.createElement("div");u.id="undoBar";u.setAttribute("role","status");u.setAttribute("aria-live","polite");document.body.appendChild(u)}u.innerHTML=`<span>${esc(label)}</span><button onclick="undo()">되돌리기</button>`;u.classList.add("on");clearTimeout(showUndo.t);showUndo.t=setTimeout(()=>u.classList.remove("on"),7000)}
 function undo(){const x=UNDO.pop();const u=$("undoBar");if(u)u.classList.remove("on");if(!x)return;if(x.q&&Q&&x.q.id!=null&&x.q.id===Q.id)["base","sv","savedAt","grand","snap","revs","id","no","ps","rv","txm"].forEach(k=>{if(k in Q)x.q[k]=Q[k];else delete x.q[k]});const fx=FIXSET.size&&FIX_DID===x.q.did;Q=x.q;syncC();bindCust();renderWins();renderExtras();if(fx)fixMark(validate(calcAll()).filter(e=>e[0]==="err"));render();toast("되돌렸어요")}   /* 되돌리면 칸 번호가 달라질 수 있어, 표시 중이었다면 지금 오류 기준으로 다시 표시 */
 
 /* ---------- 방 단위 빠른 추가 ---------- */
@@ -3054,7 +3106,7 @@ function moveWin(i,d){const w=Q.wins[i];if(!w)return;const grpOf2=x=>x.inner?[x]
 
 /* ---------- 모든 창에 한 번에 적용 ---------- */
 async function applyAll(i){const w=Q.wins[i];if(!w||w.type==="B"){toast("커튼 창에서 써 주세요");return}const tg=Q.wins.filter(x=>x!==w&&x.type!=="B"&&!!x.inner===!!w.inner);if(!tg.length){toast("적용할 다른 창이 없어요");return}
-  const p=dlg(`${i+1}번 창의 설정을 ${w.inner?"다른 속지":"다른 겉지"} ${tg.length}개에 똑같이 넣어요.`,{html:`<label class="chk"><input type="checkbox" id="aaT" checked> 주름 종류 (${esc(w.tm?w.tm.name:"")})</label><label class="chk"><input type="checkbox" id="aaF" ${w.fab?"checked":"disabled"}> 원단 (${esc(w.fab?(w.fab.code||w.fab.name):"없음")})</label><label class="chk"><input type="checkbox" id="aaI"> 설치 체크 (${w.inst?"설치함":"설치 안 함"})</label>`,ok:"적용"});const T=$("aaT"),F=$("aaF"),I=$("aaI");if(!await p)return;
+  const p=dlg(`${wnOf(Q.wins,i)}의 설정을 ${w.inner?"다른 속지":"다른 겉지"} ${tg.length}개에 똑같이 넣어요.`,{html:`<label class="chk"><input type="checkbox" id="aaT" checked> 주름 종류 (${esc(w.tm?w.tm.name:"")})</label><label class="chk"><input type="checkbox" id="aaF" ${w.fab?"checked":"disabled"}> 원단 (${esc(w.fab?(w.fab.code||w.fab.name):"없음")})</label><label class="chk"><input type="checkbox" id="aaI"> 설치 체크 (${w.inst?"설치함":"설치 안 함"})</label>`,ok:"적용"});const T=$("aaT"),F=$("aaF"),I=$("aaI");if(!await p)return;
   pushUndo("모든 창에 적용");tg.forEach(x=>{if(T.checked){x.type=w.type;x.tm=structuredClone(w.tm)}if(F.checked&&w.fab)x.fab=structuredClone(w.fab);if(I.checked)x.inst=w.inst});renderWins();render();toast(`${tg.length}개 창에 적용했어요`)}
 
 /* ---------- 창 복사 → 다른 견적(다른 손님)에 붙여넣기 ---------- */
@@ -3191,6 +3243,7 @@ function undoSnap(){if(LS.set("fabUndo",{t:Date.now(),FAB}))return true;LS.del("
 function showFabUndo(){const u=LS.get("fabUndo",null),b=$("fabUndoBtn");if(!b)return;const okU=u&&typeof u==="object"&&Array.isArray(u.FAB);b.classList.toggle("hidden",!okU);if(okU){const d=new Date(num(u.t));b.textContent=`마지막 단가표 변경 되돌리기 (${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())} 전으로)`}}
 async function fabUndo(){const u=LS.get("fabUndo",null);if(!u||!Array.isArray(u.FAB))return;if(!await dlg(`원단 단가표를 마지막으로 바꾸기 전(${u.FAB.length}개)으로 되돌릴까요?\n지금 ${FAB.length}개 → ${u.FAB.length}개. 저장한 견적 금액은 바뀌지 않아요.\n그 뒤에 넣은 스타일 태그·사진도 그때로 돌아가요.`,{ok:"되돌리기"}))return;
   const nF=u.FAB.filter(f=>f&&typeof f==="object"&&!Array.isArray(f));if(!LS.set("fabrics2",nF))return;FAB=nF;LS.del("fabUndo");showFabUndo();renderFabrics();toast("되돌렸어요")}
+{const wl=(f,id)=>function(){const r=f.apply(this,arguments);linkLabels($(id));return r};renderWins=window.renderWins=wl(renderWins,"wins");renderExtras=window.renderExtras=wl(renderExtras,"extras");renderSettings=window.renderSettings=wl(renderSettings,"tab-set");renderTiers=window.renderTiers=wl(renderTiers,"tierList")}   /* 3.4.3 (M342-22): 다시 그릴 때마다 입력칸 이름 연결 (글자 칠 때마다는 아님) */
 function boot(){cleanNums();applyLook();migrateOld();resolveDraft();if(!OWN)setTimeout(()=>blockTab(genNow()!==GEN0?"reset":WLERR?"wlerr":"other"),0);
   showCredit();trialBoot();initFold();bkNag();firstRunHint();updDone();kakaoHint();if(BAD_KEYS.length&&!boot.told){boot.told=1;setTimeout(async()=>{if(await dlg("저장된 자료 일부("+BAD_KEYS.join(", ")+")를 읽지 못했어요. 원본은 따로 보관해 두었어요.\n샘플로 새로 시작할까요? (백업 글이 있으면 '취소' 후 설정에서 되살리기)",{ok:"새로 시작"}))BAD_KEYS=[]},0)}$("hdrShop").textContent=S.shopName;bindCust();renderWins();renderExtras();go("quote");render();loadBrand();bootFollow();if(!boot.gc){boot.gc=1;setTimeout(()=>mGC().catch(()=>{}),8000);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}}
 $("bkFile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;let t;try{t=await f.text()}catch(err){dlg("파일을 읽지 못했어요. iCloud에서 아직 내려받는 중이면 잠시 뒤 다시 해 주세요.",{only:true});return}t=await maybeDecrypt(t);if(t==null)return;restore(t)});
@@ -3215,7 +3268,7 @@ async function startApp(){if(WL){const l=lockNow(),myN=(()=>{try{const v=session
 startApp();
 }
 </script>
-<script>function fbTxt(){const tab=(document.querySelector("section[id^=tab-]:not(.hidden)")||{}).id||"";return"[커튼견적 맛보기 의견]\n버전 3.4.2 · 화면 "+tab.replace("tab-","")+" · "+(window.innerWidth+"x"+window.innerHeight)+"\n\n불편했던 점 / 틀린 금액 / 있었으면 하는 기능:\n"}
+<script>function fbTxt(){const tab=(document.querySelector("section[id^=tab-]:not(.hidden)")||{}).id||"";return"[커튼견적 맛보기 의견]\n버전 3.4.3 · 화면 "+tab.replace("tab-","")+" · "+(window.innerWidth+"x"+window.innerHeight)+"\n\n불편했던 점 / 틀린 금액 / 있었으면 하는 기능:\n"}
 function fbCopy(t,m){const o=document.querySelector("#fbBox .ok");const done=()=>{if(o)o.textContent=m};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{if(o)o.textContent=t});else if(o)o.textContent=t}
 function fbShare(){const t=fbTxt();if(navigator.share)navigator.share({text:t}).catch(()=>{});else fbCopy(t,"양식을 복사했어요. 카톡 대화창에 붙여넣어 보내 주세요.")}
 function betaFb(){const to="sun12341";if(!to){fbShare();return}let b=document.getElementById("fbBox");if(b)b.remove();b=document.createElement("div");b.id="fbBox";b.innerHTML='<div class="in" role="dialog" aria-modal="true" aria-label="의견 보내기"><h3>의견 보내기</h3>써 보시고 불편한 점이나 틀린 금액을 알려 주시면 고쳐서 업데이트해 드려요.<ol><li>카카오톡에서 ID <b>'+to+'</b> 를 친구 추가해 주세요 (만든 사람이에요).</li><li>아래 \'의견 양식 보내기\'를 눌러 그 대화방에 보내 주세요.</li></ol><div class="row"><button class="g" onclick="fbCopy(\''+to+'\',\'카카오톡 ID를 복사했어요\')">ID 복사</button><button class="p" onclick="fbShare()">의견 양식 보내기</button><button class="g" onclick="fbClose()">닫기</button></div><div class="ok"></div></div>';b.addEventListener("click",e=>{if(e.target===b)fbClose()});b.addEventListener("keydown",e=>{if(e.key==="Escape")fbClose()});FB_RET=document.activeElement;document.querySelectorAll("body>*:not(#fbBox):not(script)").forEach(x=>{if(!x.inert){x.inert=true;x.dataset.fbi=1}});document.body.appendChild(b);b.querySelector(".p").focus()}
@@ -3228,10 +3281,14 @@ const API="https://daol-quote.pages.dev/api/fb",KC="cqfb_cid",KR="cqfb_room",KS=
 const ls={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const T=m=>{try{if(typeof toast==="function")toast(m)}catch(e){}};
-const ver=()=>"3.4.2";   // 빌드 때 채움 (앱 스크립트 안 값은 밖에서 안 보임)
+const ver=()=>"3.4.3";   // 빌드 때 채움 (앱 스크립트 안 값은 밖에서 안 보임)
 const cred=()=>"만든이: 전범선 · 문의: 카카오톡 ID sun12341";
 function cid(){let c=ls.g(KC,"");if(typeof c==="string"&&/^[A-Za-z0-9]{32}$/.test(c))return c;const a="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789",r=new Uint8Array(32);crypto.getRandomValues(r);c=[...r].map(x=>a[x%a.length]).join("");ls.s(KC,c);return c}
 const room=()=>{const n=ls.g(KR,0);return n>0?n:0};
+const KT="cqfb_sent";
+/* 3.4.3 (M342-01): 문의를 한 번이라도 보낸 기기만 서버에 확인하러 감. 보내기 전에는 기기 번호(cid)를 만들지도, 보내지도 않음 */
+const active=()=>room()>0||!!ls.g(KT,0)||msgs().length>0;
+const cidNow=()=>{const c=ls.g(KC,"");return typeof c==="string"?c:""};
 const msgs=()=>{const m=ls.g(KM,[]);return Array.isArray(m)?m:[]};   // 말풍선 {k:"me"|"re",id,t,b,f:[파일이름],pend}
 const scr=()=>((document.querySelector("section[id^=tab-]:not(.hidden)")||{}).id||"").replace("tab-","").slice(0,20);
 const kakao={maker:window.openMaker,beta:window.betaFb};
@@ -3249,13 +3306,13 @@ function readFile(file){return new Promise((ok,no)=>{if(!file){no(new Error("파
   if(file.size>6e6){no(new Error("파일이 너무 커요 (6MB까지)"));return}
   const mt={pdf:"application/pdf",csv:"text/csv",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",xls:"application/vnd.ms-excel"}[ext.toLowerCase()]||"application/octet-stream";
   const r=new FileReader();r.onload=()=>{const d=String(r.result).replace(/^data:[^;]*;base64,/,"data:"+mt+";base64,");ok({data:d,name:(file.name||"파일."+ext).slice(-60),img:""})};r.onerror=()=>no(new Error("파일을 못 읽었어요"));r.readAsDataURL(file)})}
-async function post(text,file,hp,name){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),60000);
-  try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cid:cid(),to:room(),text,file:file?file.data:"",fname:file?file.name:"",hp:hp||"",name:name||"",ver:ver(),screen:scr(),size:innerWidth+"x"+innerHeight}),signal:ctl.signal,cache:"no-store",credentials:"omit"});
-    let j={};try{j=await r.json()}catch(e){}return j&&j.ok?j:{ok:false,why:(j&&j.why)||("http"+r.status)}}catch(e){return{ok:false,why:"net"}}finally{clearTimeout(tm)}}
+async function post(text,file,hp,name){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),60000),me=cid();
+  try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cid:me,to:room(),text,file:file?file.data:"",fname:file?file.name:"",hp:hp||"",name:name||"",ver:ver(),screen:scr(),size:innerWidth+"x"+innerHeight}),signal:ctl.signal,cache:"no-store",credentials:"omit"});
+    let j={};try{j=await r.json()}catch(e){}if(cidNow()!==me)return{ok:false,why:"reset"};return j&&j.ok?j:{ok:false,why:(j&&j.why)||("http"+r.status)}}catch(e){return{ok:false,why:"net"}}finally{clearTimeout(tm)}}
 let busy=false,again=false,last=0,shown=new Set();
-async function poll(force){if(busy){if(force)again=true;return}if(!force&&Date.now()-last<6e4)return;busy=true;last=Date.now();
+async function poll(force){if(!(room()>0))return;   /* 3.4.3 2차: 유효한 방 번호가 있을 때만 확인하러 감 (보낸 표시·예전 대화만 있으면 0건). 이력 보존(active)과 조회 허용을 분리 */if(busy){if(force)again=true;return}if(!force&&Date.now()-last<6e4)return;busy=true;last=Date.now();const me=cid();
   try{const seen=[...shown].filter(x=>/^\d+$/.test(x)).slice(-40);
-    const r=await fetch(API+"?cid="+cid()+"&n="+room()+(seen.length?"&seen="+seen.join(","):""),{cache:"no-store",credentials:"omit"});const j=await r.json();if(!j||!j.ok||!Array.isArray(j.m))return;
+    const r=await fetch(API+"?cid="+me+"&n="+room()+(seen.length?"&seen="+seen.join(","):""),{cache:"no-store",credentials:"omit"});const j=await r.json();if(!j||!j.ok||!Array.isArray(j.m))return;if(cidNow()!==me)return;   /* 기다리는 동안 이 기기 자료를 지웠으면(전체 지우기) 늦게 온 답을 다시 저장하지 않음 */
     if(j.room>0)ls.s(KR,j.room);shown.clear();
     const before=unseen(),srv=j.m.map(y=>({k:y.k==="re"?"re":"me",id:String(y.id),t:Date.parse(y.t)||0,b:String(y.b||"").slice(0,3000),f:Array.isArray(y.f)?y.f.slice(0,5):[]}));
     const pend=msgs().filter(x=>x.pend&&!srv.some(y=>y.k==="me"&&y.b===x.b&&Math.abs(y.t-x.t)<36e5)&&Date.now()-x.t<36e5);   // 방금 보낸 글이 아직 안 보이면 잠깐 남김
@@ -3264,26 +3321,26 @@ async function poll(force){if(busy){if(force)again=true;return}if(!force&&Date.n
 function unseen(){const s=new Set(ls.g(KS,[]));return msgs().filter(m=>m.k==="re"&&!s.has(m.id)).length}
 function badge(){const k=unseen();[document.getElementById("mkBtn"),document.getElementById("fbxV"),...document.querySelectorAll("#betaBar button")].forEach(b=>{if(!b)return;if(k)b.dataset.fbn=k;else delete b.dataset.fbn});
   let bn=document.getElementById("fbxBan");if(k&&!document.getElementById("fbx")){if(!bn){bn=document.createElement("button");bn.id="fbxBan";bn.type="button";bn.onclick=open;document.body.appendChild(bn)}bn.textContent="💬 관리자 메시지 "+k+"개 · 눌러서 보기"}else if(bn)bn.remove()}
-function markSeen(){const ids=msgs().filter(m=>m.k==="re").map(m=>m.id);const s=new Set(ls.g(KS,[]));ids.forEach(i=>{if(!s.has(i))shown.add(i)});ls.s(KS,ids.slice(-500));badge()}
-let RET=null,FILE=null;
+function markSeen(){const ids=msgs().filter(m=>m.k==="re").map(m=>m.id);const s=new Set(ls.g(KS,[]));ids.forEach(i=>{if(!s.has(i))shown.add(i)});if(ids.length||s.size)ls.s(KS,ids.slice(-500));badge()}   /* 문의 전에는 이 기기에 문의 관련 기록을 만들지 않음 */
+let RET=null,FILE=null,DISC=null;
 const esc=e=>{if(e.key==="Escape"&&document.getElementById("fbx"))close()};document.addEventListener("keydown",esc);
-function close(){const b=document.getElementById("fbx");if(b)b.remove();FILE=null;document.querySelectorAll("[data-fbxi]").forEach(x=>{x.inert=false;delete x.dataset.fbxi});if(RET&&RET.focus)RET.focus();RET=null;badge()}
+function close(){const b=document.getElementById("fbx");if(b)b.remove();FILE=null;DISC=null;document.querySelectorAll("[data-fbxi]").forEach(x=>{x.inert=false;delete x.dataset.fbxi});if(RET&&RET.focus)RET.focus();RET=null;badge()}
 const day=t=>new Date(t).toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"short"}),hm=t=>new Date(t).toLocaleTimeString("ko-KR",{hour:"numeric",minute:"2-digit"});
-function draw(){const box=document.querySelector("#fbx .chat");if(!box)return;const M=msgs();let d="",h="";
+function draw(){const box=document.querySelector("#fbx .chat");if(!box)return;if(DISC)DISC();const M=msgs();let d="",h="";const first=!box.dataset.dr,away=!first&&box.scrollHeight-box.scrollTop-box.clientHeight>80,keep=box.scrollTop,sig=JSON.stringify([M,ls.g(KW,false)]);if(box.dataset.sig===sig){markSeen();return}   /* 3.4.3 (M342-25): 바뀐 것이 없으면 다시 그리지 않고, 위쪽을 읽는 중이면 맨 아래로 끌어내리지 않음 */
   if(!M.length)h='<div class="emp">궁금한 점, 불편한 점, 틀린 금액, 있었으면 하는 기능을 편하게 보내 주세요.<br><b>관리자에게 바로 가고<\/b>, 답장도 여기로 와요.<br>엑셀·사진·PDF 파일도 보낼 수 있어요.<\/div>';
   M.forEach(m=>{const dd=day(m.t);if(dd!==d){d=dd;h+='<div class="day">'+E(dd)+'<\/div>'}
     const fl=(m.f||[]).map(n=>'<span class="fi">📎 '+E(n)+'<\/span>').join("");
     h+='<div class="b '+(m.k==="re"?"re":"me")+'">'+(m.k==="re"?'<span class="who">관리자<\/span>':'')+'<div class="bb">'+(E(m.b).replace(/\n/g,"<br>"))+fl+'<\/div><span class="tm">'+(m.pend?"보내는 중…":E(hm(m.t)))+'<\/span><\/div>'});
-  if(ls.g(KW,false))h+='<div class="b re typing"><span class="who">관리자<\/span><div class="bb">답변 준비 중<span class="dots"><i>.<\/i><i>.<\/i><i>.<\/i><\/span><div class="eta">보통 15분 안에 답변드려요 (밤·휴일엔 늦을 수 있어요)<\/div><\/div><\/div>';
-  box.innerHTML=h;box.scrollTop=box.scrollHeight;markSeen()}
+  if(ls.g(KW,false))h+='<div class="b re typing"><span class="who">관리자<\/span><div class="bb">답변 준비 중<span class="dots"><i>.<\/i><i>.<\/i><i>.<\/i><\/span><div class="eta">확인하는 대로 답변드려요 (밤·휴일엔 늦을 수 있어요)<\/div><\/div><\/div>';
+  box.innerHTML=h;box.dataset.dr=1;box.dataset.sig=sig;box.scrollTop=away?keep:box.scrollHeight;markSeen()}
 function open(){close();RET=document.activeElement;const named=!!ls.g("cqfb_name","")||room()>0;
   const b=document.createElement("div");b.id="fbx";
   b.innerHTML='<div class="in" role="dialog" aria-modal="true" aria-label="문의 채팅"><div class="top"><div><h3>문의<\/h3><div class="mini">관리자와 1:1 대화'+(cred()?' · '+E(cred().split(" · ")[0])+' · 버전 '+E(ver()):'')+'<\/div><\/div><button class="x" id="fbxC" aria-label="닫기">닫기<\/button><\/div>'+
     '<div class="chat" role="log" aria-live="polite"><\/div><div class="msg" id="fbxM" role="status"><\/div>'+
-    (named?'':'<input id="fbxN" maxlength="20" autocomplete="name" placeholder="보내는 분 (선택, 예: 홍길동 커튼)">')+
+    (named?'<div class="nm" id="fbxNB"><\/div>':'<input id="fbxN" maxlength="20" autocomplete="name" placeholder="보내는 분 (선택, 예: 홍길동 커튼)">')+
     '<input id="fbxH" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp"><div id="fbxP"><\/div>'+
-    '<div class="cmp"><label class="ph2" aria-label="파일 붙이기 (사진·엑셀·PDF)">📎<input id="fbxF" type="file" accept="image/*,.xlsx,.xls,.csv,.pdf,.numbers,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"><\/label><textarea id="fbxT" rows="1" maxlength="2000" placeholder="메시지 입력"><\/textarea><button class="p" id="fbxS">보내기<\/button><\/div>'+
-    '<div class="foot"><span class="mini">보낸 글·파일은 관리자에게 전달돼요. 손님 이름·전화·주소가 든 견적서·백업 파일은 보내지 마세요.<\/span><button class="lk" id="fbxK">카카오톡으로<\/button><\/div><\/div>';
+    '<div class="cat" role="group" aria-label="문의 종류 (선택)">'+["오류","금액 확인","사용법","기능 제안"].map(c=>'<button type="button" data-c="'+c+'" aria-pressed="false">'+c+'<\/button>').join("")+'<\/div><div class="cmp"><label class="ph2" aria-label="파일 붙이기 (사진·엑셀·PDF)">📎<input id="fbxF" type="file" accept="image/*,.xlsx,.xls,.csv,.pdf,.numbers,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"><\/label><textarea id="fbxT" rows="1" maxlength="2000" placeholder="메시지 입력"><\/textarea><button class="p" id="fbxS">보내기<\/button><\/div>'+
+    '<div class="foot"><span class="mini" id="fbxD"><\/span><button class="lk" id="fbxK">카카오톡으로<\/button><\/div><\/div>';
   b.addEventListener("click",e=>{if(e.target===b)close()});
   document.querySelectorAll("body>*:not(#fbx):not(script)").forEach(x=>{if(!x.inert){x.inert=true;x.dataset.fbxi=1}});document.body.appendChild(b);badge();
   const t=b.querySelector("#fbxT"),m=b.querySelector("#fbxM"),f=b.querySelector("#fbxF"),pv=b.querySelector("#fbxP"),sb=b.querySelector("#fbxS");
@@ -3291,20 +3348,35 @@ function open(){close();RET=document.activeElement;const named=!!ls.g("cqfb_name
   try{const dr=sessionStorage.getItem("cqfb_draft");if(dr){t.value=dr;grow()}}catch(e){}t.addEventListener("input",()=>{grow();try{sessionStorage.setItem("cqfb_draft",t.value)}catch(e){}});
   f.addEventListener("change",async()=>{const fl=f.files&&f.files[0];f.value="";if(!fl)return;pv.textContent="파일 준비 중…";try{FILE=await readFile(fl);
       pv.innerHTML=(FILE.img?'<img alt="붙인 사진" src="'+FILE.img+'">':'<span class="fi">📎 '+E(FILE.name)+'<\/span>')+'<button class="sx" type="button">빼기<\/button>';pv.querySelector(".sx").onclick=()=>{FILE=null;pv.textContent=""}}catch(e){FILE=null;pv.textContent=e.message||"파일을 못 붙였어요"}});
-  b.querySelector("#fbxC").onclick=close;b.querySelector("#fbxK").onclick=()=>{const v=t.value.trim();close();kakaoSend(v)};
-  sb.onclick=async()=>{const v=t.value.trim(),fl=FILE;if(!v&&!fl){m.textContent="내용을 적거나 파일을 붙여 주세요";t.focus();return}
-    if(fl&&!confirm("이 파일을 관리자에게 보낼까요?\n\n"+fl.name+"\n\n손님 이름·전화·주소가 들어 있으면 보내지 마세요."))return;
+  b.querySelector("#fbxC").onclick=close;b.querySelector("#fbxK").onclick=()=>{const v=t.value.trim();if(FILE&&!confirm("붙인 파일은 카카오톡으로 같이 가지 않아요.\n글만 넘어가니, 파일은 카카오톡에서 직접 붙여 주세요.\n\n계속할까요?"))return;close();kakaoSend((CAT?"["+CAT+"] ":"")+v)};   /* 3.4.3: 파일이 빠지는 것을 미리 알림 */
+  /* 3.4.3 4차: 보내는 분 이름을 이 기기에서만 바꿈 (서버에 아무것도 보내지 않음. 다음에 보내는 글부터 반영, 문의방·기기 번호·지난 글은 그대로) */
+  const nb=b.querySelector("#fbxNB"),nmClean=v=>String(v==null?"":v).replace(/[\u0000-\u001f\[\]`<>]/g,"").trim().slice(0,20);
+  const nmView=()=>{if(!nb)return;const cur=ls.g("cqfb_name","");nb.innerHTML='<span>보내는 분: <b>'+E(cur||"(이름 없음)")+'<\/b><\/span><button type="button" class="lk" id="fbxNE">바꾸기<\/button>';nb.querySelector("#fbxNE").onclick=nmEdit};
+  const nmEdit=()=>{const cur=ls.g("cqfb_name","");nb.innerHTML='<input id="fbxNI" maxlength="20" autocomplete="name" aria-label="보내는 분 이름"><button type="button" class="lk" id="fbxNS">저장<\/button><button type="button" class="lk" id="fbxNX">취소<\/button><div class="mini">다음에 보내는 글부터 이 이름으로 표시돼요. 지난 글과 문의방은 그대로예요.<\/div>';const i=nb.querySelector("#fbxNI");i.value=cur;i.focus();
+    const save=()=>{const v=nmClean(i.value);if(!v){m.textContent="이름을 적어 주세요 (바꾸지 않으려면 취소)";i.focus();return}if(!ls.s("cqfb_name",v)||ls.g("cqfb_name","")!==v){m.textContent="이름을 저장하지 못했어요. 저장 공간을 확인한 뒤 다시 저장하거나 취소를 눌러 주세요";i.focus();return}m.textContent="";nmView();T("이름을 바꿨어요. 다음 글부터 반영돼요")};   /* 저장 실패: 성공 안내 없음, 적던 이름 유지 */
+    nb.querySelector("#fbxNS").onclick=save;nb.querySelector("#fbxNX").onclick=()=>{m.textContent="";nmView()};i.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();save()}else if(e.key==="Escape"){e.stopPropagation();m.textContent="";nmView()}})};
+  nmView();
+  /* 전송 안내: 실제 동작과 같게. 방이 없으면 보내기 전 전송 0건, 방이 생긴 뒤에는 답장 확인용 자동 조회(기기 구분 번호·문의방 번호·읽은 답장 번호)가 있음. 견적·단가표·쓰는 중인 글·고른 파일은 자동으로 가지 않음 */
+  const disc=()=>{const d=b.querySelector("#fbxD");if(!d)return;const r=room()>0,k=r?"1":"0";if(d.dataset.r===k)return;d.dataset.r=k;d.textContent=(r?"문의방이 있어서, 앱을 켤 때·이 창을 열 때·그 뒤 주기적으로 답장 확인을 위해 기기 구분 번호와 문의방 번호를 자동으로 보내고, 읽은 답장이 있으면 그 답장 번호도 함께 보내요. ":"첫 문의를 보내기 전에는 문의 기능이 아무것도 보내지 않아요. 문의방이 생기면 답장 확인을 위해 기기 구분 번호와 문의방 번호를 자동으로 보내고, 읽은 답장이 있으면 그 답장 번호도 함께 보내요. 새 문의방을 만들 때 브라우저가 보내는 기기·브라우저 정보가 문의방에 기록돼요. ")+"보내기를 누르면 적은 글·붙인 파일·보내는 분 이름과 함께 앱 버전, 화면 이름·크기, 기기 구분 번호가 관리자에게 가요. 견적·단가표·손님 정보, 쓰는 중인 글과 고른 파일은 보내기를 누르기 전에는 가지 않아요. 손님 이름·전화·주소가 든 견적서·백업 파일은 보내지 마세요."};disc();DISC=disc;
+  let CAT="";b.querySelectorAll(".cat button").forEach(c=>c.onclick=()=>{CAT=CAT===c.dataset.c?"":c.dataset.c;b.querySelectorAll(".cat button").forEach(y=>y.setAttribute("aria-pressed",String(y.dataset.c===CAT)))});   /* 문의 종류: 고르면 글 앞에 [종류]만 붙음 (서버는 그대로) */
+  sb.onclick=async()=>{const v0=t.value.trim(),fl=FILE,v=((CAT&&(v0||fl)?"["+CAT+"] ":"")+v0).slice(0,2000);if(!v0&&!fl){m.textContent="내용을 적거나 파일을 붙여 주세요";t.focus();return}
+    {const ni=b.querySelector("#fbxNI");if(ni){m.textContent="이름을 바꾸는 중이에요. 저장이나 취소를 먼저 눌러 주세요";ni.focus();return}}   /* 이름 편집이 끝나기 전에는 예전 이름으로 보내지 않음 */
+    if(fl&&!confirm("이 파일을 관리자에게 보낼까요?\n\n"+fl.name+"\n\n백업 파일이나 손님 이름·전화·주소가 든 파일은 보내지 마세요."))return;
     const nmEl=b.querySelector("#fbxN"),nm=nmEl?nmEl.value.trim().slice(0,20):ls.g("cqfb_name","");if(nmEl)ls.s("cqfb_name",nm);
     sb.disabled=true;m.textContent="";const tmp={k:"me",id:"p"+Date.now(),t:Date.now(),b:v.slice(0,3000),f:fl?[fl.name]:[],pend:1};ls.s(KM,msgs().concat(tmp));draw();
     const r=await post(v,fl,b.querySelector("#fbxH").value,nm);sb.disabled=false;
-    if(r.ok){if(r.n>0)ls.s(KR,r.n);t.value="";grow();FILE=null;pv.textContent="";try{sessionStorage.removeItem("cqfb_draft")}catch(e){}if(nmEl)nmEl.remove();t.focus();last=0;setTimeout(()=>poll(true),400);return}
-    ls.s(KM,msgs().filter(x=>x.id!==tmp.id));draw();m.innerHTML=(r.why==="net"?"인터넷 연결을 확인해 주세요.":r.why==="file"?"이 파일은 못 보내요 (사진·엑셀·PDF·CSV만).":"지금은 바로 보내기가 안 돼요.")+(r.why==="file"?"":' 아래 <b>카카오톡으로<\/b>를 눌러 주세요 (적은 글은 그대로 가요).');if(r.why!=="file")b.querySelector("#fbxK").classList.add("hot")};
+    if(r.ok){if(r.n>0){ls.s(KR,r.n);ls.s(KT,1)}else{ls.s(KM,msgs().filter(x=>x.id!==tmp.id));draw()}   /* 방 번호 없는 성공 응답: 보낸 표시를 남기지 않고, 확인도 하지 않음 */t.value="";grow();FILE=null;pv.textContent="";try{sessionStorage.removeItem("cqfb_draft")}catch(e){}if(nmEl)nmEl.remove();t.focus();last=0;setTimeout(()=>poll(true),400);return}
+    if(r.why==="reset"){close();return}ls.s(KM,msgs().filter(x=>x.id!==tmp.id));draw();m.innerHTML=(r.why==="net"?"인터넷 연결을 확인해 주세요.":r.why==="file"?"이 파일은 못 보내요 (사진·엑셀·PDF·CSV만).":"지금은 바로 보내기가 안 돼요.")+(r.why==="file"?"":' 아래 <b>카카오톡으로<\/b>를 눌러 주세요 (적은 글은 그대로 가요).');if(r.why!=="file")b.querySelector("#fbxK").classList.add("hot")};
   draw();setTimeout(()=>t.focus(),0);poll(true)}
-const st=document.createElement("style");st.textContent='#fbx .eta{font-size:12px;opacity:.7;margin-top:2px}#fbx{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}#fbx .in{background:#fff;color:#1d2420;width:100%;max-width:560px;height:90vh;height:90dvh;display:flex;flex-direction:column;border-radius:18px 18px 0 0;padding:12px 12px calc(8px + env(safe-area-inset-bottom));font-size:16px;line-height:1.5;word-break:keep-all;box-sizing:border-box}#fbx .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}#fbx h3{margin:0;font-size:20px}#fbx .x{min-height:44px;border-radius:10px;padding:0 14px;font-size:15px;background:#fff;border:1px solid #ccc;color:#333;flex:none}#fbx .mini{font-size:12.5px;color:#666}#fbx .chat{flex:1;overflow:auto;background:#eef2f6;border-radius:12px;padding:10px;margin:8px 0 6px;-webkit-overflow-scrolling:touch}#fbx .emp{color:#555;text-align:center;margin:30px 10px;font-size:15px}#fbx .day{text-align:center;font-size:12px;color:#777;margin:10px 0 6px}#fbx .b{display:flex;flex-direction:column;margin:6px 0;max-width:84%}#fbx .b.me{margin-left:auto;align-items:flex-end}#fbx .b.re{align-items:flex-start}#fbx .who{font-size:12px;color:#123a6b;font-weight:700;margin:0 0 2px 4px}#fbx .bb{padding:8px 12px;border-radius:16px;overflow-wrap:anywhere}#fbx .me .bb{background:#123a6b;color:#fff;border-bottom-right-radius:4px}#fbx .re .bb{background:#fff;color:#1d2420;border:1px solid #dde3ea;border-bottom-left-radius:4px}#fbx .fi{display:block;font-size:14px;margin-top:4px;opacity:.95}#fbx .tm{font-size:11px;color:#888;margin:2px 4px 0}#fbx .typing .bb{color:#666}#fbx .dots i{font-style:normal;animation:fbxd 1.2s infinite}#fbx .dots i:nth-child(2){animation-delay:.2s}#fbx .dots i:nth-child(3){animation-delay:.4s}@keyframes fbxd{0%,60%,100%{opacity:.2}30%{opacity:1}}#fbx .msg{color:#a33;font-size:14px}#fbx .msg:not(:empty){margin:0 0 6px}#fbx .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#fbx #fbxN{background:#fff;color:#1d2420;width:100%;box-sizing:border-box;font-size:16px;padding:8px 10px;border-radius:12px;border:1px solid #bbb;margin:0 0 6px;min-height:44px}#fbx #fbxP{display:flex;align-items:center;gap:8px;font-size:14px}#fbx #fbxP:not(:empty){margin:0 0 6px}#fbx #fbxP img{max-height:64px;max-width:120px;border-radius:8px;border:1px solid #ccc}#fbx #fbxP .fi{margin:0}#fbx .sx{min-height:40px;border-radius:10px;padding:0 12px;font-size:14px;background:#fff;border:1px solid #ccc;color:#333}#fbx .cmp{display:flex;gap:6px;align-items:flex-end}#fbx label.ph2{position:relative;flex:none;width:48px;min-height:48px;margin:0;display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid #ccc;border-radius:12px;background:#fff;cursor:pointer}#fbx .ph2 input{position:absolute;opacity:0;width:1px;height:1px}#fbx textarea{flex:1;background:#fff;color:#1d2420;box-sizing:border-box;font-size:16px;padding:11px 10px;border-radius:12px;border:1px solid #bbb;min-height:48px;max-height:140px;resize:none}#fbx textarea:focus,#fbx #fbxN:focus{background:#fff}#fbx .p{flex:none;min-height:48px;border-radius:12px;font-size:16px;font-weight:700;padding:0 14px;background:#123a6b;color:#fff;border:0}#fbx .p:disabled{opacity:.6}#fbx .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}#fbx .lk{background:none;border:0;color:#123a6b;text-decoration:underline;font-size:13.5px;min-height:36px;padding:0 4px;flex:none}#fbx .lk.hot{background:#fee500;color:#191919;text-decoration:none;border-radius:10px;padding:0 12px;font-weight:700;min-height:44px}#fbxBan{position:fixed;left:50%;transform:translateX(-50%);top:calc(88px + env(safe-area-inset-top));z-index:250;background:#123a6b;color:#fff;border:0;border-radius:24px;padding:12px 18px;font-size:16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:48px}[data-fbn]{position:relative}[data-fbn]::after{content:attr(data-fbn);position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#d93025;color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:700;padding:0 4px;box-sizing:border-box}body.dark #fbx .in{background:#171e1b;color:#e6ebe8}body.dark #fbx .chat{background:#0f1513}body.dark #fbx .re .bb{background:#222b27;color:#e6ebe8;border-color:#3a4540}body.dark #fbx .who{color:#9cc3ee}body.dark #fbx .x,body.dark #fbx .sx,body.dark #fbx label.ph2,body.dark #fbx textarea,body.dark #fbx #fbxN,body.dark #fbx textarea:focus,body.dark #fbx #fbxN:focus{background:#222b27;color:#e6ebe8;border-color:#3a4540}body.dark #fbx .mini,body.dark #fbx .tm,body.dark #fbx .day,body.dark #fbx .emp{color:#9aa}body.dark #fbx .lk{color:#9cc3ee}@media print{#fbx,#fbxBan{display:none!important}}';
+const st=document.createElement("style");st.textContent='#fbx .nm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:#444;margin:0 0 6px}#fbx .nm input{flex:1;min-width:120px;font-size:16px;padding:6px 10px;border-radius:10px;border:1px solid #bbb;min-height:40px;background:#fff;color:#1d2420}#fbx .nm .mini{flex-basis:100%}#fbx .cat{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}#fbx .cat button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #bbb;background:#fff;color:#333;font-size:14px}#fbx .cat button[aria-pressed=true]{background:#123a6b;color:#fff;border-color:#123a6b}#fbx .eta{font-size:12px;opacity:.7;margin-top:2px}#fbx{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}#fbx .in{background:#fff;color:#1d2420;width:100%;max-width:560px;height:90vh;height:90dvh;display:flex;flex-direction:column;border-radius:18px 18px 0 0;padding:12px 12px calc(8px + env(safe-area-inset-bottom));font-size:16px;line-height:1.5;word-break:keep-all;box-sizing:border-box}#fbx .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}#fbx h3{margin:0;font-size:20px}#fbx .x{min-height:44px;border-radius:10px;padding:0 14px;font-size:15px;background:#fff;border:1px solid #ccc;color:#333;flex:none}#fbx .mini{font-size:12.5px;color:#666}#fbx .chat{flex:1;overflow:auto;background:#eef2f6;border-radius:12px;padding:10px;margin:8px 0 6px;-webkit-overflow-scrolling:touch}#fbx .emp{color:#555;text-align:center;margin:30px 10px;font-size:15px}#fbx .day{text-align:center;font-size:12px;color:#777;margin:10px 0 6px}#fbx .b{display:flex;flex-direction:column;margin:6px 0;max-width:84%}#fbx .b.me{margin-left:auto;align-items:flex-end}#fbx .b.re{align-items:flex-start}#fbx .who{font-size:12px;color:#123a6b;font-weight:700;margin:0 0 2px 4px}#fbx .bb{padding:8px 12px;border-radius:16px;overflow-wrap:anywhere}#fbx .me .bb{background:#123a6b;color:#fff;border-bottom-right-radius:4px}#fbx .re .bb{background:#fff;color:#1d2420;border:1px solid #dde3ea;border-bottom-left-radius:4px}#fbx .fi{display:block;font-size:14px;margin-top:4px;opacity:.95}#fbx .tm{font-size:11px;color:#888;margin:2px 4px 0}#fbx .typing .bb{color:#666}#fbx .dots i{font-style:normal;animation:fbxd 1.2s infinite}#fbx .dots i:nth-child(2){animation-delay:.2s}#fbx .dots i:nth-child(3){animation-delay:.4s}@keyframes fbxd{0%,60%,100%{opacity:.2}30%{opacity:1}}#fbx .msg{color:#a33;font-size:14px}#fbx .msg:not(:empty){margin:0 0 6px}#fbx .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}#fbx #fbxN{background:#fff;color:#1d2420;width:100%;box-sizing:border-box;font-size:16px;padding:8px 10px;border-radius:12px;border:1px solid #bbb;margin:0 0 6px;min-height:44px}#fbx #fbxP{display:flex;align-items:center;gap:8px;font-size:14px}#fbx #fbxP:not(:empty){margin:0 0 6px}#fbx #fbxP img{max-height:64px;max-width:120px;border-radius:8px;border:1px solid #ccc}#fbx #fbxP .fi{margin:0}#fbx .sx{min-height:40px;border-radius:10px;padding:0 12px;font-size:14px;background:#fff;border:1px solid #ccc;color:#333}#fbx .cmp{display:flex;gap:6px;align-items:flex-end}#fbx label.ph2{position:relative;flex:none;width:48px;min-height:48px;margin:0;display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid #ccc;border-radius:12px;background:#fff;cursor:pointer}#fbx .ph2 input{position:absolute;opacity:0;width:1px;height:1px}#fbx textarea{flex:1;background:#fff;color:#1d2420;box-sizing:border-box;font-size:16px;padding:11px 10px;border-radius:12px;border:1px solid #bbb;min-height:48px;max-height:140px;resize:none}#fbx textarea:focus,#fbx #fbxN:focus{background:#fff}#fbx .p{flex:none;min-height:48px;border-radius:12px;font-size:16px;font-weight:700;padding:0 14px;background:#123a6b;color:#fff;border:0}#fbx .p:disabled{opacity:.6}#fbx .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}#fbx .lk{background:none;border:0;color:#123a6b;text-decoration:underline;font-size:13.5px;min-height:36px;padding:0 4px;flex:none}#fbx .lk.hot{background:#fee500;color:#191919;text-decoration:none;border-radius:10px;padding:0 12px;font-weight:700;min-height:44px}#fbxBan{position:fixed;left:50%;transform:translateX(-50%);top:calc(88px + env(safe-area-inset-top));z-index:250;background:#123a6b;color:#fff;border:0;border-radius:24px;padding:12px 18px;font-size:16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:48px}[data-fbn]{position:relative}[data-fbn]::after{content:attr(data-fbn);position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#d93025;color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:700;padding:0 4px;box-sizing:border-box}body.dark #fbx .in{background:#171e1b;color:#e6ebe8}body.dark #fbx .chat{background:#0f1513}body.dark #fbx .re .bb{background:#222b27;color:#e6ebe8;border-color:#3a4540}body.dark #fbx .who{color:#9cc3ee}body.dark #fbx .x,body.dark #fbx .sx,body.dark #fbx label.ph2,body.dark #fbx textarea,body.dark #fbx #fbxN,body.dark #fbx textarea:focus,body.dark #fbx #fbxN:focus{background:#222b27;color:#e6ebe8;border-color:#3a4540}body.dark #fbx .mini,body.dark #fbx .tm,body.dark #fbx .day,body.dark #fbx .emp{color:#9aa}body.dark #fbx .lk{color:#9cc3ee}@media print{#fbx,#fbxBan{display:none!important}}';
 document.head.appendChild(st);
-window.openMaker=open;window.betaFb=open;window.cqFeedback={open,poll};
-const vb=document.querySelector(".verCard .btns");if(vb&&!document.getElementById("fbxV")){const x=document.createElement("button");x.className="sm";x.id="fbxV";x.type="button";x.textContent="문의 · 의견";x.onclick=open;vb.prepend(x)}   // 설정 '앱 버전 · 문의' 카드에도 같은 창
+/* 3.4.3 (M342-02): 전체 지우기 때 이 기기의 문의 기록·초안·기기 번호를 지움. 서버에 이미 간 글은 여기서 지울 수 없음 (앱이 따로 알림) */
+function reset(){try{Object.keys(localStorage).filter(k=>/^cqfb_/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}try{sessionStorage.removeItem("cqfb_draft")}catch(e){}shown.clear();again=false;last=0;close();badge()}
+window.addEventListener("storage",e=>{if(e.key===KC&&e.newValue==null){try{sessionStorage.removeItem("cqfb_draft")}catch(x){}shown.clear();again=false;close();badge()}});   /* 다른 창에서 지웠으면 이 창의 대화 화면도 닫음 */
+window.openMaker=open;window.betaFb=open;window.cqFeedback={open,poll,reset,active};
+const vb=document.querySelector(".verCard .btns");if(vb&&!document.getElementById("fbxV")){const x=document.createElement("button");x.className="sm";x.id="fbxV";x.type="button";x.textContent="문의";x.onclick=open;vb.prepend(x)}   // 설정 '앱 버전 · 문의' 카드에도 같은 창
 const mk=document.getElementById("mkBtn");if(mk)mk.setAttribute("aria-label","문의 (관리자와 채팅)");
+if(!active())try{localStorage.removeItem(KC)}catch(e){}   /* 예전 버전이 문의 전에 만들어 둔 기기 번호는 지움 (문의한 적 없는 기기) */
 badge();setTimeout(()=>poll(true),2500);setInterval(()=>{if(document.visibilityState!=="visible")return;poll(!!document.getElementById("fbx"))},2e4);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")poll(false)});
 })();
 </script>
